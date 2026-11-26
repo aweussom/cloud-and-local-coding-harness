@@ -13,7 +13,9 @@ As the main agent (section 10, 2026-11-23) they are equally correct too, and Ink
 ordinary facts (2-3 of 5). For the main seat, Inkling on jcbtc's build wins once a session outgrows 131K.**
 On the Mac (section 12, 2026-11-24) the window does not help in practice: Ollama MLX's prefix cache stops holding
 above ~120-180K tokens, so long sessions turn into repeated cold prefills; qwen at 256K matches Inkling up to ~400K
-chars, and at 758K both fail (qwen 1-2/5 after compaction, Inkling on time).
+chars, and at 758K both fail (qwen 1-2/5 after compaction, Inkling on time). **Superseded 2026-11-27:** on Ollama
+0.40.18 the cache holds; Inkling at 1M reads 758K chars 5/5 with no compaction in ~12 min, so for long main-agent
+sessions on the Mac Inkling now wins (quiet 758K still to rerun, brain/todo/1-now/007).
 
 ## Setup
 
@@ -442,6 +444,15 @@ holding and each step becomes a cold prefill of 6-13 minutes. Would change it: a
 cache holds past ~200K tokens (rerun section 12's quiet 758K; it should then finish in ~15 min like the depot run).
 The replay in section 12 shows mlx-lm's cache does hold (7x faster on the same prompts), so the other route is
 mlx-lm once it can parse Inkling's tool calls.
+
+**Update 2026-11-27, Ollama 0.40.18 (section 12, update):** the condition above is met, so the Mac verdict
+reverses for long sessions. 0.40.18 with the re-pulled model holds the prefix cache to the end of an 81-file read
+(replay 3,900 s -> 404 s; no `matched=0` inside a read session). **For the main seat on the Mac, Inkling at 1M is
+the better choice once a session outgrows ~400K chars**: depot 758K is 5/5 with no compaction in 383 + 309 s, where
+qwen at its 256K maximum compacted once and kept 1/5 (depot) and 2/5 (quiet). Below ~400K chars they are equal.
+Provisional on one run: the quiet variant at 758K, which timed out on 0.40.17, has not been rerun on 0.40.18
+(brain/todo/1-now/007). Subagent seat on the Mac unchanged (qwen): section 8's speed comparison was measured on
+0.40.17 and has not been rerun; 0.40.18 is ~2.4x faster for Inkling on the window probe, so that verdict may move too.
 
 - **For switching:** ~~Inkling was more correct (15/15 vs 13/15)~~ (judge error, equal at 15/15), had 0 tool-call errors, and its engine is faster
   (prefill ~4x, decode equal). Prefix caching works.
