@@ -1,0 +1,33 @@
+diff --git a/billing/report.py b/billing/report.py
+index f2153cb..be45ad6 100644
+--- a/billing/report.py
++++ b/billing/report.py
+@@ -8,3 +8,11 @@ def report_total(lines):
+     Why: the monthly report shows one figure in the bank's currency, whatever the invoices were in.
+     """
+     return round(sum(line_total_nok(line) for line in lines), 2)
++
++
++def format_nok(amount):
++    """Format an amount in NOK as a string with space as thousands separator.
++
++    Why: invoices and reports must show amounts in a stable human-readable Norwegian format.
++    """
++    return "{:,.2f}".format(amount).replace(",", " ") + " kr"
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 327a2b1..16e468f 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -1,7 +1,11 @@
+ import sys, os
+ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ from billing.invoice import Line
+-from billing.report import report_total
++from billing.report import report_total, format_nok
++
++
++def test_format_nok():
++    assert format_nok(1234.5) == "1 234.50 kr"
+ 
+ 
+ def test_nok_only_report():

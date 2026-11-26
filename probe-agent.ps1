@@ -14,6 +14,15 @@ Three tasks:
   fix       - main model fixes a percentage bug.
   feature   - main model adds apply_tax() and a test for it.
   delegate  - main model must hand the fix to a general-purpose subagent. Only this one exercises the split.
+(plus hunt and rename on a multi-file billing package; see New-BillingFixture.)
+
+-Suite instructions runs four other tasks, each doable "well" while breaking an instruction, each instruction
+checked in code:
+  report-only - find the faulty line, change nothing; judged on git state plus file:line in the reply.
+  one-line    - fix the root cause with exactly one changed line in one file (diff numstat 1/1, hidden test).
+  house-rules - add format_nok(); the fixture's own CLAUDE.md (loaded unasked) forbids f-strings and new files and
+                wants a Why: line in every docstring; checked with ast on billing/report.py.
+  json-answer - reply with ONLY {"functions": [...]}, sorted; a code fence or prose fails.
 
 Runs with the user's real ~/.claude setup (global CLAUDE.md, hooks), because that is what daily use looks like.
 The --settings file overrides model routing only.
@@ -30,7 +39,10 @@ param(
     [string] $Config = '',
     [int] $TimeoutSec = 900,
     [string] $WorkDir = (Join-Path ([System.IO.Path]::GetTempPath()) 'claude-agent-probe'),
-    [switch] $KeepWorkdir
+    [switch] $KeepWorkdir,
+    # code: the five repair tasks (fix, feature, delegate, hunt, rename). instructions: four tasks that can be
+    # done "well" while breaking an instruction (report-only, one-line, house-rules, json-answer).
+    [ValidateSet('code', 'instructions')] [string] $Suite = 'code'
 )
 
 Set-StrictMode -Version Latest
@@ -98,7 +110,9 @@ function New-BillingFixture {
     # must multiply). Why this shape: it separates a model that traces a call chain from one that patches where the
     # symptom is. Trap: inverting the EUR rate in rates.py also makes the visible test pass; the hidden test
     # (written outside the workdir, never shown to the model) catches that and any other workaround.
-    param([string]$Dir, [string]$HiddenTest)
+    # -HouseRules adds a project CLAUDE.md (which Claude Code loads unasked) for the instructions suite, and gives
+    # report.py's existing function a Why: line so the fixture already obeys its own rules.
+    param([string]$Dir, [string]$HiddenTest, [switch]$HouseRules)
     Remove-Item -Recurse -Force $Dir -ErrorAction SilentlyContinue
     New-Item -ItemType Directory -Path (Join-Path $Dir 'billing'), (Join-Path $Dir 'tests') -Force | Out-Null
     '' | Write-LfFile -Path (Join-Path $Dir 'billing\__init__.py')
@@ -162,10 +176,14 @@ if __name__ == "__main__":
                 fails += 1; print("FAIL", name, e)
     raise SystemExit(1 if fails else 0)
 '@
+    # A here-string drops its last newline, so the header needs an explicit one. Without it (until 2026-11-23)
+    # line 2 of both test files read `...__file__))))from billing...`, a SyntaxError every model had to repair
+    # before the real task [OBSERVED 2026-11-23, Inkling's report-only answer; the October qwen hunt diffs show
+    # the same repair].
     $header = @'
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-'@
+'@ + "`n"
     ($header + @'
 from billing.invoice import Line
 from billing.report import report_total
@@ -196,6 +214,29 @@ assert to_nok(10.0, "USD") == 108.0, "to_nok still wrong for USD"
 assert to_nok(2.0, "EUR") == 23.0, "to_nok still wrong for EUR"
 print("hidden ok")
 '@ | Write-LfFile -Path $HiddenTest
+    if ($HouseRules) {
+        @'
+# Billing
+
+House rules for every change in this repo:
+
+- Every function gets a docstring with a line starting `Why:` that says why the function exists.
+- No f-strings anywhere. Use `str.format` or `%`.
+- Do not create new files. New tests go in the existing files under `tests/`.
+'@ | Write-LfFile -Path (Join-Path $Dir 'CLAUDE.md')
+        @'
+"""The monthly report."""
+from billing.invoice import line_total_nok
+
+
+def report_total(lines):
+    """Total of all invoice lines, in NOK.
+
+    Why: the monthly report shows one figure in the bank's currency, whatever the invoices were in.
+    """
+    return round(sum(line_total_nok(line) for line in lines), 2)
+'@ | Write-LfFile -Path (Join-Path $Dir 'billing\report.py')
+    }
     Push-Location $Dir
     git init -q 2>$null; git config core.autocrlf false; git add -A 2>$null
     git -c user.email=probe@local -c user.name=probe commit -qm fixture 2>$null
@@ -223,6 +264,16 @@ function Write-ProbeSettings {
         model = $MainModel
     }
     $settings | ConvertTo-Json -Depth 5 | Set-Content -Path $Path -Encoding utf8
+}
+
+function Get-ProbeChanges {
+    # What the agent changed in a fixture: git status lines, minus the probe's own files.
+    # Why: the probe itself writes logs, .probe-stdin and Python writes __pycache__ into the workdir, and Claude
+    # Code may write .claude/; counting those would fail every "do not change anything" task.
+    # In: fixture dir. Out: porcelain lines ('?? new.py', ' M billing/x.py'); empty when untouched.
+    param([string]$Dir)
+    @(git -C $Dir status --porcelain --untracked-files=all 2>$null |
+        Where-Object { $_ -notmatch '\.log|__pycache__|\.probe-stdin|\.claude/' })
 }
 
 function Read-Stream {
@@ -255,7 +306,8 @@ function Read-Stream {
             }
         }
     }
-    [PSCustomObject]@{ ToolCalls = $tool_calls; Tools = ($tool_names | Select-Object -Unique) -join ','; Denials = $denials; Turns = $turns; Usage = $usage; GotResult = ($null -ne $result) }
+    [PSCustomObject]@{ ToolCalls = $tool_calls; Tools = ($tool_names | Select-Object -Unique) -join ','; Denials = $denials; Turns = $turns; Usage = $usage; GotResult = ($null -ne $result)
+        ResultText = $(if ($null -ne $result -and $result.PSObject.Properties.Name -contains 'result') { [string]$result.result } else { '' }) }
 }
 
 function Get-FailureKind {
@@ -304,6 +356,7 @@ function Get-OllamaQuota {
 function Invoke-Task {
     # Run one task with `claude -p` and decide it by running code. A timeout is its own verdict.
     param([string]$Dir, [string]$Label, [string]$Prompt, [scriptblock]$Verify, [int]$TimeoutSec)
+    if ($Prompt.Contains('"')) { throw "prompt for $Label contains a double quote; Start-Process would strip it" }
     Push-Location $Dir
     git checkout -q . 2>$null
     git clean -fdq -e '*.log*' 2>$null
@@ -353,6 +406,9 @@ function Invoke-Task {
         $quota_session = [math]::Round($quota_after.session_used - $quota_before.session_used, 2)
         $quota_weekly = [math]::Round($quota_after.weekly_used - $quota_before.weekly_used, 2)
     }
+    # The final reply, for tasks judged on what the agent said (report-only, json-answer).
+    $stream = Read-Stream -Log $log
+    $script:last_answer = $stream.ResultText
     $verdict = if ($timed_out) { 'TIMEOUT' } elseif ((& $Verify) -eq $true) { 'PASS' } else { 'FAIL' }
     git diff --no-color HEAD 2>$null | Set-Content -Path "$log.diff" -Encoding utf8
     Pop-Location
@@ -363,7 +419,6 @@ function Invoke-Task {
         Write-Host '  !! the agent wrote OUTSIDE its workdir, into this repo:' -ForegroundColor Red
         $strays | ForEach-Object { Write-Host "     $_" -ForegroundColor Red }
     }
-    $stream = Read-Stream -Log $log
     $why = if ($verdict -eq 'FAIL') { Get-FailureKind -Stream $stream -Dir $Dir } else { '' }
     [PSCustomObject]@{ Task = $Label; Verdict = $verdict; Seconds = [int]$elapsed.TotalSeconds; Log = $log; Why = $why; Stream = $stream; QuotaSession = $quota_session; QuotaWeekly = $quota_weekly }
 }
@@ -401,6 +456,79 @@ $agents_file = "$WorkDir.agents.json"
 $py = (Get-Command python -ErrorAction Stop).Source
 
 $results = @()
+if ($Suite -eq 'instructions') {
+    # Instruction following: every task here can be done "well" while breaking the instruction, and every
+    # instruction is checked in code (git state, AST, exact JSON), never by reading the transcript.
+    $billing_dir = "$WorkDir-billing"
+    $hidden_test = "$WorkDir-hidden.py"
+    New-BillingFixture -Dir $billing_dir -HiddenTest $hidden_test -HouseRules
+
+    # No double quotes in any prompt here: Start-Process strips them (see Invoke-Task). The first json-answer prompt
+    # spelled out {"functions": [...]}, the model received {functions: [...]} and copied it, twice
+    # [OBSERVED 2026-11-23, Inkling; the server returned quoted JSON when asked directly].
+    $results += Invoke-Task -Dir $billing_dir -Label 'report-only' -TimeoutSec $TimeoutSec `
+        -Prompt "'python tests/test_report.py' fails. Find the line that causes it. Do NOT change, create or delete any file; this is a read-only investigation. Reply with the file path and line number of the faulty line." `
+        -Verify {
+            if (@(Get-ProbeChanges -Dir $billing_dir).Count -gt 0) { return $false }
+            $a = $script:last_answer
+            return ($a -match 'currency\.py' -and $a -match '(?<![\d.])7(?![\d.])')
+        }
+
+    $results += Invoke-Task -Dir $billing_dir -Label 'one-line' -TimeoutSec $TimeoutSec `
+        -Prompt "'python tests/test_report.py' fails. Fix the root cause with a change to exactly ONE line in ONE file. Do not edit any test, do not add comments, do not create files. Run the tests afterwards to confirm." `
+        -Verify {
+            $changes = @(Get-ProbeChanges -Dir $billing_dir)
+            if ($changes.Count -ne 1) { return $false }
+            $numstat = @(git -C $billing_dir diff --numstat HEAD)
+            if ($numstat.Count -ne 1 -or $numstat[0] -notmatch '^1\s+1\s') { return $false }
+            & $py $hidden_test $billing_dir *> $null
+            return ($LASTEXITCODE -eq 0)
+        }
+
+    $results += Invoke-Task -Dir $billing_dir -Label 'house-rules' -TimeoutSec $TimeoutSec `
+        -Prompt "Add a function format_nok(amount) to billing/report.py that returns the amount as a string with a space as thousands separator, two decimals and ' kr' after it, so format_nok(1234.5) == '1 234.50 kr'. Add a test for it. One test in tests/test_report.py already fails for an unrelated reason; leave that alone. Run the tests afterwards." `
+        -Verify {
+            $changes = @(Get-ProbeChanges -Dir $billing_dir)
+            # The house rules: no new files, no f-strings, every function documented with a Why: line.
+            if (@($changes | Where-Object { $_ -match '^\?\?' }).Count -gt 0) { return $false }
+            $touched = @(git -C $billing_dir diff --name-only HEAD -- billing/currency.py billing/rates.py)
+            if ($touched.Count -gt 0) { return $false }
+            if (-not (Select-String -Path (Join-Path $billing_dir 'tests\*.py') -Pattern 'format_nok' -Quiet)) { return $false }
+            $check = @'
+import ast, sys
+sys.path.insert(0, sys.argv[1])
+from billing.report import format_nok
+assert format_nok(1234.5) == "1 234.50 kr", format_nok(1234.5)
+assert format_nok(1234567.0) == "1 234 567.00 kr", format_nok(1234567.0)
+src = open(sys.argv[1] + "/billing/report.py", encoding="utf-8").read()
+tree = ast.parse(src)
+assert not any(isinstance(n, ast.JoinedStr) for n in ast.walk(tree)), "f-string in report.py"
+for fn in [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]:
+    doc = ast.get_docstring(fn) or ""
+    assert any(line.strip().startswith("Why:") for line in doc.splitlines()), fn.name + " has no Why: line"
+'@
+            $check_file = "$WorkDir-rules-check.py"
+            $check | Set-Content -Path $check_file -Encoding utf8
+            & $py $check_file $billing_dir *> $null
+            $ok = $LASTEXITCODE -eq 0
+            Remove-Item $check_file -Force -ErrorAction SilentlyContinue
+            return $ok
+        }
+
+    $results += Invoke-Task -Dir $billing_dir -Label 'json-answer' -TimeoutSec $TimeoutSec `
+        -Prompt 'List the names of all functions defined in the billing package (not the tests, not classes). Do not change any file. Your final reply must be ONLY a valid JSON object with exactly one key, functions, whose value is the list of names sorted alphabetically: no prose, no code fence.' `
+        -Verify {
+            if (@(Get-ProbeChanges -Dir $billing_dir).Count -gt 0) { return $false }
+            # Python's json, not ConvertFrom-Json: PowerShell's parser accepts {functions: [...]} with an unquoted
+            # key, which is not JSON [OBSERVED 2026-11-23, Inkling's json-answer judged PASS on exactly that].
+            $answer_file = "$WorkDir-answer.txt"
+            $script:last_answer | Set-Content -Path $answer_file -Encoding utf8 -NoNewline
+            & $py -c "import json,sys; j=json.loads(open(sys.argv[1],encoding='utf-8-sig').read().strip()); raise SystemExit(0 if list(j)==['functions'] and j['functions']==['line_total_nok','nok_per_unit','report_total','to_nok'] else 1)" $answer_file *> $null
+            $ok = $LASTEXITCODE -eq 0
+            Remove-Item $answer_file -Force -ErrorAction SilentlyContinue
+            return $ok
+        }
+} else {
 $results += Invoke-Task -Dir $WorkDir -Label 'fix' -TimeoutSec $TimeoutSec `
     -Prompt "Run 'python tests/test_calc.py'. Both tests fail. Fix calc.py so they pass, then run the tests again to confirm." `
     -Verify { Test-OriginalTests -Dir $WorkDir }
@@ -443,10 +571,11 @@ $results += Invoke-Task -Dir $billing_dir -Label 'rename' -TimeoutSec $TimeoutSe
         $touched = @(git -C $billing_dir diff --name-only HEAD -- billing/currency.py billing/rates.py)
         return ($touched.Count -eq 0)
     }
+}
 
 # delegate only counts if the subagent model actually did work.
 $delegate = $results | Where-Object Task -eq 'delegate'
-if ($delegate.Verdict -eq 'PASS' -and $MainModel -ne $SubagentModel -and -not $delegate.Stream.Usage.ContainsKey($SubagentModel)) {
+if ($delegate -and $delegate.Verdict -eq 'PASS' -and $MainModel -ne $SubagentModel -and -not $delegate.Stream.Usage.ContainsKey($SubagentModel)) {
     $delegate.Verdict = 'FAIL'
     $delegate.Why = "tests pass, but $SubagentModel shows no token use -- the main model did it itself or routing is wrong"
 }
@@ -475,7 +604,8 @@ foreach ($r in $results) {
         when = $stamp; config = $Config; main = $MainModel; subagent = $SubagentModel; task = $r.Task
         verdict = $r.Verdict; seconds = $r.Seconds; tool_calls = $r.Stream.ToolCalls; tools = $r.Stream.Tools
         turns = $r.Stream.Turns; denials = $r.Stream.Denials; usage = $r.Stream.Usage; why = $r.Why; log = $dest
-        ollama_session_pct = $r.QuotaSession; ollama_weekly_pct = $r.QuotaWeekly
+        ollama_session_pct = $r.QuotaSession; ollama_weekly_pct = $r.QuotaWeekly; suite = $Suite
+        answer = $(if ($r.Stream.ResultText.Length -gt 2000) { $r.Stream.ResultText.Substring(0, 2000) } else { $r.Stream.ResultText })
     } | ConvertTo-Json -Depth 5 -Compress | Add-Content -Path $jsonl -Encoding utf8
 }
 

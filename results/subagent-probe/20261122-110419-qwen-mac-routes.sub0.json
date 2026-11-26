@@ -1,0 +1,916 @@
+{
+  "info": {
+    "id": "ses_dfd505bf5ffetz0eGZgOycMlur",
+    "slug": "eager-cactus",
+    "projectID": "04f30210bd814334c259957836f6ff91d3e8a943",
+    "directory": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+    "path": "",
+    "parentID": "ses_dfd506fd0ffep6MAmbf9240rwd",
+    "title": "Find all HTTP routes in nollama.py (@explore subagent)",
+    "agent": "explore",
+    "model": {
+      "id": "qwen3.8:27b",
+      "providerID": "sub",
+      "variant": "default"
+    },
+    "version": "1.18.30",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 23229,
+      "output": 4190,
+      "reasoning": 0,
+      "cache": {
+        "read": 86036,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "todowrite",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "task",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1795341394954,
+      "updated": 1795341486925
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1795341394966
+        },
+        "agent": "explore",
+        "model": {
+          "providerID": "sub",
+          "modelID": "qwen3.8:27b"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_202afa415001H0247UBgTBN0U7",
+        "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "This is a research-only task — do NOT edit any file. Thoroughness: medium.\n\nIn the repo at C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe, find the file nollama.py (likely at the repo root). It is a Flask server. List EVERY HTTP route the server exposes, including:\n\n1. All Flask routes registered via decorators like @app.route(...), @app.get(...), @app.post(...), @app.put(...), @app.delete(...), @app.patch(...) — capture the path and the full list of HTTP methods (explicit methods in the decorator, and any additional ones like HEAD/OPTIONS implied by defaults; report the explicit methods only, noting defaults if relevant).\n2. Any routes registered imperatively, e.g. app.add_url_rule(...), blueprints, or Flask routes on a second app instance if one exists.\n3. Any catch-all routes or error handlers with URL rules (e.g. @app.errorhandler with a routing rule — note these separately if they're not actual routes).\n\nFor each route report: the exact path string as written in code, the HTTP method(s), and the file path plus line number where it is registered.\n\nReturn your findings as a complete list of routes in the format:\nMETHOD(S) path — nollama.py:LINE (handler function name)\n\nDo not omit any route, including ones on alternate ports, dual-mode routes, or routes defined in helper functions. Verify by searching for '@app.route', 'add_url_rule', '@app.get', '@app.post', '@app.put', '@app.delete', and similar patterns across the whole file (and any other Python files if routes are registered elsewhere — check whether routes exist only in nollama.py or also in other files).",
+          "id": "prt_202afa4180015gmZohtJuLlJyI",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afa415001H0247UBgTBN0U7"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_202afa415001H0247UBgTBN0U7",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 9870,
+          "input": 1488,
+          "output": 191,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 8191
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795341394975,
+          "completed": 1795341399666
+        },
+        "finish": "tool-calls",
+        "id": "msg_202afa41f001v4I7cXET4n8RQE",
+        "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur"
+      },
+      "parts": [
+        {
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-start",
+          "id": "prt_202afacd3001KO75a07L0cZDj3",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afa41f001v4I7cXET4n8RQE"
+        },
+        {
+          "type": "reasoning",
+          "text": "The user wants me to find all HTTP routes in the Flask server nollama.py. Let me start by locating the file and searching for route patterns.\n\nLet me begin by finding nollama.py and searching for route patterns.",
+          "time": {
+            "start": 1795341397205,
+            "end": 1795341397877
+          },
+          "id": "prt_202afacd5001EGhYv65L11rc6k",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afa41f001v4I7cXET4n8RQE"
+        },
+        {
+          "type": "text",
+          "text": "I'll start by locating `nollama.py` and searching for route registration patterns across the repo.",
+          "time": {
+            "start": 1795341397879,
+            "end": 1795341399302
+          },
+          "id": "prt_202afaf7700198U11R0zR0fKv6",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afa41f001v4I7cXET4n8RQE"
+        },
+        {
+          "type": "tool",
+          "tool": "glob",
+          "callID": "call_jwqpe3lm",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "**/nollama.py"
+            },
+            "output": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+            "metadata": {
+              "count": 1,
+              "truncated": false
+            },
+            "title": "",
+            "time": {
+              "start": 1795341398387,
+              "end": 1795341398426
+            }
+          },
+          "id": "prt_202afb16f001AWrY4cDOajX2Ip",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afa41f001v4I7cXET4n8RQE"
+        },
+        {
+          "type": "tool",
+          "tool": "glob",
+          "callID": "call_3sxdy0bg",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "**/*.py"
+            },
+            "output": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\test_npu_vlm_imagesize.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\test_npu_multimodal.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\check_docs.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\qa_vlm.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\benchmark.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_poisoned_gpu.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_npu_pin.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_npu_arch_guard.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_ir_runtime_check.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_seed.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_hf_download.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_scan_sdpa.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_finish_reason_length.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_reload_failure.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_preflight.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_embed_slot.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_cancel_token.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_vlm_penalty_guard.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_stream_tools.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_vlm_state_reset.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_whisper_guard.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\examples\\vision.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\examples\\transcribe.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\examples\\tools.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\examples\\ollama_client.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\examples\\embed_rag.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\examples\\chat_stdlib.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\examples\\chat.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\model-test.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\longrope-recall-probe.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\judge.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\idle-residency-probe.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\hf_download.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\whisper-probe.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\whisper-npu-repro.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\whisper-concurrency.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\whisper-build-set.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\vlm-bench.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\upstream_watch.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\side-lane-probe.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\ram-hog.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\decay-probe.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\bonsai-bench.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\bare-probe.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\agent-loop-test.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\agent-load-probe.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\device-divergence.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\device-divergence-genai.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\export-embed-onnx.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\glimmer-37419-repro.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\archive\\test-dual-device.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\glimmer-export\\run-export.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\nemotron-bench.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\moe-fold-probe.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\model_watch.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\offload-test.py\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\pelican-probe.py",
+            "metadata": {
+              "count": 58,
+              "truncated": false
+            },
+            "title": "",
+            "time": {
+              "start": 1795341398636,
+              "end": 1795341398680
+            }
+          },
+          "id": "prt_202afb268001l3cxqX6DKLlL64",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afa41f001v4I7cXET4n8RQE"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_65gl7o1j",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "@app\\.(route|get|post|put|delete|patch)|add_url_rule|Blueprint|errorhandler",
+              "include": "*.py"
+            },
+            "output": "Found 9 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 5212: @app.route(\"/\")\n\n  Line 5218: @app.route(\"/health\", methods=[\"GET\"])\n\n  Line 5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n\n  Line 5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n\n  Line 5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n\n  Line 5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n\n  Line 5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n",
+            "metadata": {
+              "matches": 9,
+              "truncated": false
+            },
+            "title": "@app\\.(route|get|post|put|delete|patch)|add_url_rule|Blueprint|errorhandler",
+            "time": {
+              "start": 1795341399300,
+              "end": 1795341399346
+            }
+          },
+          "id": "prt_202afb500001tnwfOJftIWkl3f",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afa41f001v4I7cXET4n8RQE"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-finish",
+          "tokens": {
+            "total": 9870,
+            "input": 1488,
+            "output": 191,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 8191
+            }
+          },
+          "cost": 0,
+          "id": "prt_202afb5da001fL5QlQEWwAybLG",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afa41f001v4I7cXET4n8RQE"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_202afa415001H0247UBgTBN0U7",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 11907,
+          "input": 1888,
+          "output": 345,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 9674
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795341399670,
+          "completed": 1795341407329
+        },
+        "finish": "tool-calls",
+        "id": "msg_202afb676001KdE5w7kvzEzept",
+        "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur"
+      },
+      "parts": [
+        {
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-start",
+          "id": "prt_202afbfef001nH81oStMffveQO",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afb676001KdE5w7kvzEzept"
+        },
+        {
+          "type": "reasoning",
+          "text": "The grep found 9 matches in nollama.py. But the CLAUDE.md mentions Ollama's `/api/embed` on both ports, dual-mode routes, etc. Let me search more thoroughly. The grep only matched `@app.route`. Let me search for `@app.get`, `@app.post`, `@app.put`, `@app.delete`, `@app.patch`, `add_url_rule`, `Blueprint` more broadly, and also check if there's a second app instance. The grep pattern included those but only found @app.route. Let me do a more thorough search and also read the file around those lines. Let me also check whether there are multiple Flask apps or a second instance.\n\nLet me search for all Flask-app-related patterns more comprehensively.",
+          "time": {
+            "start": 1795341402097,
+            "end": 1795341404842
+          },
+          "id": "prt_202afbff1001bGplDaG72x5cGz",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afb676001KdE5w7kvzEzept"
+        },
+        {
+          "type": "text",
+          "text": "The initial grep found 9 `@app.route` decorators in `nollama.py`. But I need to be thorough — the docs mention dual-mode routes, two ports, and other patterns. Let me search more broadly and verify there are no `@app.get/post/...`, `add_url_rule`, blueprints, or second app instances.",
+          "time": {
+            "start": 1795341404844,
+            "end": 1795341406997
+          },
+          "id": "prt_202afcaac001SIvFUNecIPBkv7",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afb676001KdE5w7kvzEzept"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_eox287oh",
+          "state": {
+            "status": "completed",
+            "input": {
+              "include": "*.py",
+              "pattern": "add_url_rule|Blueprint|@app\\.(get|post|put|delete|patch)|Flask\\(|errorhandler|catch_all|url_rule"
+            },
+            "output": "Found 2 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 4688: app = Flask(\"NoLlama\",\n\n  Line 5723: ollama_app = Flask(\"NoLlama-Ollama\")\n",
+            "metadata": {
+              "matches": 2,
+              "truncated": false
+            },
+            "title": "add_url_rule|Blueprint|@app\\.(get|post|put|delete|patch)|Flask\\(|errorhandler|catch_all|url_rule",
+            "time": {
+              "start": 1795341406547,
+              "end": 1795341406632
+            }
+          },
+          "id": "prt_202afd150001VwiXyPF1PHtxl3",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afb676001KdE5w7kvzEzept"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_mmrdpar1",
+          "state": {
+            "status": "completed",
+            "input": {
+              "include": "*.py",
+              "pattern": "@app\\.route"
+            },
+            "output": "Found 9 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 5212: @app.route(\"/\")\n\n  Line 5218: @app.route(\"/health\", methods=[\"GET\"])\n\n  Line 5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n\n  Line 5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n\n  Line 5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n\n  Line 5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n\n  Line 5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n",
+            "metadata": {
+              "matches": 9,
+              "truncated": false
+            },
+            "title": "@app\\.route",
+            "time": {
+              "start": 1795341406995,
+              "end": 1795341407035
+            }
+          },
+          "id": "prt_202afd310001JQPH9Hl5dJyZ2p",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afb676001KdE5w7kvzEzept"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-finish",
+          "tokens": {
+            "total": 11907,
+            "input": 1888,
+            "output": 345,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 9674
+            }
+          },
+          "cost": 0,
+          "id": "prt_202afd3cd001gzuEy7Sq8rdPNa",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afb676001KdE5w7kvzEzept"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_202afa415001H0247UBgTBN0U7",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 12294,
+          "input": 488,
+          "output": 249,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 11557
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795341407332,
+          "completed": 1795341411975
+        },
+        "finish": "tool-calls",
+        "id": "msg_202afd464001K4x6UVOnsjOfFq",
+        "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur"
+      },
+      "parts": [
+        {
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-start",
+          "id": "prt_202afd842001tkGHs1iB1Nv10P",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afd464001K4x6UVOnsjOfFq"
+        },
+        {
+          "type": "reasoning",
+          "text": "There's a second app instance `ollama_app = Flask(\"NoLlama-Ollama\")` at line 5723. Routes on it would use `@ollama_app.route` or similar. Let me search for that. Also need to check for routes on ollama_app.",
+          "time": {
+            "start": 1795341408323,
+            "end": 1795341409023
+          },
+          "id": "prt_202afd8430011fAzRPPetc6iyq",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afd464001K4x6UVOnsjOfFq"
+        },
+        {
+          "type": "text",
+          "text": "There's a second Flask app: `ollama_app` at line 5723. Routes on it would use a different prefix. Let me search for that and any other route-registration variants.",
+          "time": {
+            "start": 1795341409025,
+            "end": 1795341411591
+          },
+          "id": "prt_202afdb01001LkVwW9xt3ZI0ZI",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afd464001K4x6UVOnsjOfFq"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_plcbi8k2",
+          "state": {
+            "status": "completed",
+            "input": {
+              "include": "*.py",
+              "pattern": "ollama_app\\.|@ollama_app|\\.route\\(|\\.get\\(|\\.post\\(|\\.put\\(|\\.delete\\(|\\.patch\\("
+            },
+            "output": "Found 100 matches (more matches available)\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\benchmark.py:\n  Line 43: DEFAULT_IMAGES_DIR = os.environ.get(\"NOLLAMA_IMAGES_DIR\", \"\")\n\n  Line 111:                     delta = obj.get(\"choices\", [{}])[0].get(\"delta\", {})\n\n  Line 112:                     content = delta.get(\"content\", \"\")\n\n  Line 113:                     reasoning = delta.get(\"reasoning\", \"\") or delta.get(\"reasoning_content\", \"\")\n\n  Line 153:     text = result.get(\"choices\", [{}])[0].get(\"message\", {}).get(\"content\", \"\")\n\n  Line 155:     usage = result.get(\"usage\") or {}\n\n  Line 156:     completion_tokens = usage.get(\"completion_tokens\")\n\n  Line 168:     return data.get(\"data\", [])\n\n  Line 195:     out[\"server_version\"] = health.get(\"version\")\n\n  Line 196:     out[\"server\"] = health.get(\"provenance\")\n\n  Line 197:     out[\"prompt_cache\"] = health.get(\"prompt_cache_info\")\n\n  Line 199:         name: {k: info.get(k) for k in (\"model\", \"type\", \"device\", \"backend\", \"kv_pool_gb\")}\n\n  Line 200:         for name, info in (health.get(\"devices\") or {}).items()\n\n  Line 201:         if info.get(\"status\") == \"ready\"\n\n  Line 444:     srv = prov.get(\"server\") or {}\n\n  Line 445:     gpu = ((srv.get(\"devices\") or {}).get(\"GPU\") or {}).get(\"name\")\n\n  Line 451:     print(f\"openvino {srv.get('openvino')}, genai {srv.get('openvino_genai')}\")\n\n  Line 452:     print(f\"gpu {gpu}, driver {srv.get('gpu_driver')}\")\n\n  Line 453:     print(f\"prompt cache {srv.get('prompt_cache')}, nollama {srv.get('nollama')}, \"\n\n  Line 454:           f\"{srv.get('platform')}\")\n\n  Line 646:         ids = [m.get(\"id\") for m in models]\n\n  Line 672:         devices = health.get(\"devices\", {})\n\n  Line 674:             if dev_info.get(\"status\") != \"ready\":\n\n  Line 677:             if dev_info.get(\"type\") == \"vlm\":\n\n  Line 679:             elif dev_info.get(\"type\") == \"llm\":\n\n  Line 687:     srv = prov.get(\"server\") or {}\n\n  Line 688:     print(f\"Provenance: openvino {srv.get('openvino')}, genai {srv.get('openvino_genai')}, \"\n\n  Line 689:           f\"gpu driver {srv.get('gpu_driver')}, offload {srv.get('offload_ratio')}, \"\n\n  Line 690:           f\"cache {srv.get('cache_size_gb')}  (server {prov.get('server_version')}; \"\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\check_docs.py:\n  Line 381:     lang = LANG_BY_SUFFIX.get(Path(rel_path).suffix)\n\n  Line 401:     py_files = list(enforced.get(\"python\") or [])\n\n  Line 402:     js_files = list(enforced.get(\"javascript\") or [])\n\n  Line 403:     go_files = list(enforced.get(\"go\") or [])\n\n  Line 437:     if js_files and cfg.get(\"js_syntax_gate\", True) and shutil.which(\"node\"):\n\n  Line 519:     for dir_name in cfg.get(\"diagram_dirs\", [\"docs\"]):\n\n  Line 742:     if cfg.get(\"scan_markdown_diagrams\", True):\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\qa_vlm.py:\n  Line 208:     passes = sum(1 for r in results if r.get(\"verdict\") == \"PASS\")\n\n  Line 209:     fails  = sum(1 for r in results if r.get(\"verdict\") == \"FAIL\")\n\n  Line 210:     errors = sum(1 for r in results if r.get(\"verdict\") == \"ERROR\")\n\n  Line 211:     info   = sum(1 for r in results if r.get(\"verdict\") == \"INFO\")\n\n  Line 212:     times  = [r[\"dt\"] for r in results if r.get(\"dt\") is not None]\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 130:         arch = cfg.get(\"architectures\", [\"\"])[0].lower()\n\n  Line 131:         model_type = cfg.get(\"model_type\", \"\").lower()\n\n  Line 163:             return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\n\n  Line 219:             mtype = json.load(f).get(\"model_type\", \"\").lower()\n\n  Line 222:     fixed_in = NPU_ARCH_SUSPECT.get(mtype, {}).get(str(npu_platform), False)\n\n  Line 295:             model_type = json.load(f).get(\"model_type\")\n\n  Line 376:         role = msg.get(\"role\", \"user\")\n\n  Line 381:         content = msg.get(\"content\") or \"\"\n\n  Line 391:             btype = block.get(\"type\", \"\")\n\n  Line 393:                 msg_text.append(block.get(\"text\", \"\"))\n\n  Line 395:                 url = block.get(\"image_url\", {}).get(\"url\", \"\")\n\n  Line 786:     nested = cfg.get(\"text_config\")\n\n  Line 828:             return json.load(f).get(key)\n\n  Line 977:         if msg.get(\"role\") != \"system\":\n\n  Line 979:         content = msg.get(\"content\")\n\n  Line 1041:         return cfg.get(\"model_type\")\n\n  Line 1065:                 _TUNING_CACHE[TUNING_FILE] = json.load(f).get(\"families\", {})\n\n  Line 1068:     return _TUNING_CACHE[TUNING_FILE].get(fam, {})\n\n  Line 1091:     cap = t.get(\"repetition_penalty_max\")\n\n  Line 1100:                   f\"({_model_family(slot.model_dir)}: {t.get('note', 'model-tuning.json')})\",\n\n  Line 1118:         kv_heads = cfg.get(\"num_key_value_heads\") or heads\n\n  Line 1119:         head_dim = cfg.get(\"head_dim\") or cfg[\"hidden_size\"] // heads\n\n  Line 1134:         if child.get(\"value\") is not None:\n\n  Line 1135:             out[key] = child.get(\"value\")\n\n  Line 1216:     ir_ver = rt.get(\"Runtime_version\")\n\n  Line 1286:     mode = rt.get(\"nncf/weight_compression/mode\")\n\n  Line 1291:             dtype = cfg.get(\"dtype\") or cfg.get(\"torch_dtype\")\n\n  Line 1304:     group_size = rt.get(\"nncf/weight_compression/group_size\")\n\n  Line 1311:     ratio = rt.get(\"nncf/weight_compression/ratio\")\n\n  Line 1317:             backup = rt.get(\"nncf/weight_compression/backup_mode\", \"int8\")\n\n  Line 1321:     if rt.get(\"nncf/weight_compression/awq\") == \"True\":\n\n  Line 1323:     if rt.get(\"nncf/weight_compression/scale_estimation\") == \"True\":\n\n  Line 1351:     if cfg.get(\"model_type\") == \"whisper\":\n\n  Line 1367:         \"architecture\": (cfg.get(\"architectures\") or [None])[0],\n\n  Line 1368:         \"model_type\": cfg.get(\"model_type\"),\n\n  Line 1369:         \"layers\": geo.get(\"num_hidden_layers\"),\n\n  Line 1370:         \"context\": geo.get(\"max_position_embeddings\"),\n\n  Line 1371:         \"experts\": geo.get(\"num_experts\") or geo.get(\"num_local_experts\"),\n\n  Line 1372:         \"experts_active\": geo.get(\"num_experts_per_tok\"),\n\n  Line 1377:         \"openvino_version\": rt.get(\"Runtime_version\"),\n\n  Line 1378:         \"optimum_intel_version\": rt.get(\"optimum/optimum_intel_version\"),\n\n  Line 1379:         \"transformers_version\": rt.get(\"optimum/transformers_version\"),\n\n  Line 1451:         for alias in aliases.get(os.path.realpath(directory), []):\n\n  Line 1589:     p, c = usage.get(\"prompt_tokens\"), usage.get(\"completion_tokens\")\n\n  Line 1612:     p, c = usage.get(\"prompt_tokens\"), usage.get(\"completion_tokens\")\n\n  Line 1872:         fn = t.get(\"function\", t) if isinstance(t, dict) else {}\n\n  Line 1873:         name = fn.get(\"name\")\n\n  Line 1876:         props = (fn.get(\"parameters\") or {}).get(\"properties\") or {}\n\n  Line 1877:         types[name] = {k: (v or {}).get(\"type\", \"string\") for k, v in props.items()}\n\n  Line 1903:     fn = obj.get(\"function\") if isinstance(obj.get(\"function\"), dict) else None\n\n  Line 1904:     name = obj.get(\"name\") or (fn or {}).get(\"name\")\n\n  Line 1905:     if isinstance(obj.get(\"function\"), str):\n\n  Line 1907:     args = obj.get(\"arguments\")\n\n  Line 1909:         args = fn.get(\"arguments\")\n\n  Line 1911:         args = obj.get(\"parameters\")\n\n  Line 1986:         fn = t.get(\"function\", t) if isinstance(t, dict) else {}\n\n  Line 1987:         if fn.get(\"name\"):\n\n  Line 2007:         fn = tc.get(\"function\", {})\n\n  Line 2008:         name = fn.get(\"name\", \"\")\n\n\n(Results truncated. Consider using a more specific path or pattern.)",
+            "metadata": {
+              "matches": 100,
+              "truncated": true
+            },
+            "title": "ollama_app\\.|@ollama_app|\\.route\\(|\\.get\\(|\\.post\\(|\\.put\\(|\\.delete\\(|\\.patch\\(",
+            "time": {
+              "start": 1795341410325,
+              "end": 1795341410657
+            }
+          },
+          "id": "prt_202afe012001GKqG8NLLEHuEiC",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afd464001K4x6UVOnsjOfFq"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_zcvh66zc",
+          "state": {
+            "status": "completed",
+            "input": {
+              "include": "*.py",
+              "pattern": "@.*\\.route|register_url|add_route|\\.before_request|\\.errorhandler|app\\.run|ollama_app\\.run|Werkzeug|WSGI"
+            },
+            "output": "Found 31 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 92: from werkzeug.serving import ThreadedWSGIServer\n\n  Line 5202: @app.before_request\n\n  Line 5212: @app.route(\"/\")\n\n  Line 5218: @app.route(\"/health\", methods=[\"GET\"])\n\n  Line 5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n\n  Line 5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n\n  Line 5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n\n  Line 5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n\n  Line 5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n\n  Line 5727: @ollama_app.before_request\n\n  Line 5733: @ollama_app.route(\"/\")\n\n  Line 5740: @ollama_app.route(\"/api/version\", methods=[\"GET\"])\n\n  Line 5752: @ollama_app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5758: @ollama_app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5764: @ollama_app.route(\"/api/tags\", methods=[\"GET\"])\n\n  Line 5798: @ollama_app.route(\"/api/show\", methods=[\"POST\"])\n\n  Line 5845: @ollama_app.route(\"/api/chat\", methods=[\"POST\"])\n\n  Line 6079: @ollama_app.route(\"/api/generate\", methods=[\"POST\"])\n\n  Line 6209: @ollama_app.route(\"/api/pull\", methods=[\"POST\"])\n\n  Line 6216: @ollama_app.route(\"/api/delete\", methods=[\"DELETE\"])\n\n  Line 6222: @ollama_app.route(\"/api/copy\", methods=[\"POST\"])\n\n  Line 6228: @ollama_app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n\n  Line 6239: class _ExclusiveThreadedWSGIServer(ThreadedWSGIServer):\n\n  Line 6247:             # Werkzeug enables SO_REUSEADDR by default. On Windows that permits\n\n  Line 6270:     Why not app.run(): werkzeug's default server lacks the bind semantics\n\n  Line 6271:     _ExclusiveThreadedWSGIServer exists for (see its server_bind).\n\n  Line 6276:         server = _ExclusiveThreadedWSGIServer(\"::\", port, flask_app)\n\n  Line 6281:         server = _ExclusiveThreadedWSGIServer(\"0.0.0.0\", port, flask_app)\n\n  Line 6916:     # Quiet Flask/Werkzeug startup noise: kills the \"Serving Flask app\" /\n",
+            "metadata": {
+              "matches": 31,
+              "truncated": false
+            },
+            "title": "@.*\\.route|register_url|add_route|\\.before_request|\\.errorhandler|app\\.run|ollama_app\\.run|Werkzeug|WSGI",
+            "time": {
+              "start": 1795341411589,
+              "end": 1795341411635
+            }
+          },
+          "id": "prt_202afe501001bNPDBOLab1wsm3",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afd464001K4x6UVOnsjOfFq"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-finish",
+          "tokens": {
+            "total": 12294,
+            "input": 488,
+            "output": 249,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 11557
+            }
+          },
+          "cost": 0,
+          "id": "prt_202afe5f0001OEs9PCkJXaO6gC",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afd464001K4x6UVOnsjOfFq"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_202afa415001H0247UBgTBN0U7",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 16782,
+          "input": 3408,
+          "output": 1334,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 12040
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795341411978,
+          "completed": 1795341435135
+        },
+        "finish": "tool-calls",
+        "id": "msg_202afe68a001ID0t7qHlHAj4ud",
+        "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur"
+      },
+      "parts": [
+        {
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-start",
+          "id": "prt_202aff709001EISoN3NfIrcUL3",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afe68a001ID0t7qHlHAj4ud"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now I have a comprehensive picture. There are two Flask apps:\n1. `app` (the main app) at line 4688\n2. `ollama_app` at line 5723\n\nLet me list all routes:\n\n**Main `app`:**\n- Line 5202: `@app.before_request` (not a route, it's a before-request hook)\n- Line 5212: `@app.route(\"/\")` — GET/HEAD/... default (no methods specified, so default is GET+OPTIONS+HEAD via Flask's default of GET, and auto-adds HEAD for GET and OPTIONS)\n- Line 5218: `@app.route(\"/health\", methods=[\"GET\"])`\n- Line 5251: `@app.route(\"/v1/models\", methods=[\"GET\"])`\n- Line 5357: `@app.route(\"/v1/embeddings\", methods=[\"POST\"])`\n- Line 5410: `@app.route(\"/api/embed\", methods=[\"POST\"])`\n- Line 5416: `@app.route(\"/api/embeddings\", methods=[\"POST\"])`\n- Line 5422: `@app.route(\"/v1/cancel\", methods=[\"POST\"])`\n- Line 5431: `@app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])`\n- Line 5474: `@app.route(\"/v1/chat/completions\", methods=[\"POST\"])`\n\n**`ollama_app`:**\n- Line 5727: `@ollama_app.before_request` (not a route)\n- Line 5733: `@ollama_app.route(\"/\")` — default methods\n- Line 5740: `@ollama_app.route(\"/api/version\", methods=[\"GET\"])`\n- Line 5752: `@ollama_app.route(\"/api/embed\", methods=[\"POST\"])`\n- Line 5758: `@ollama_app.route(\"/api/embeddings\", methods=[\"POST\"])`\n- Line 5764: `@ollama_app.route(\"/api/tags\", methods=[\"GET\"])`\n- Line 5798: `@ollama_app.route(\"/api/show\", methods=[\"POST\"])`\n- Line 5845: `@ollama_app.route(\"/api/chat\", methods=[\"POST\"])`\n- Line 6079: `@ollama_app.route(\"/api/generate\", methods=[\"POST\"])`\n- Line 6209: `@ollama_app.route(\"/api/pull\", methods=[\"POST\"])`\n- Line 6216: `@ollama_app.route(\"/api/delete\", methods=[\"DELETE\"])`\n- Line 6222: `@ollama_app.route(\"/api/copy\", methods=[\"POST\"])`\n- Line 6228: `@ollama_app.route(\"/v1/chat/completions\", methods=[\"POST\"])`\n\nNow I need to verify the handler function names for each route. The decorator is at the line noted, and the function is one or more lines below (after the decorator and possibly a docstring). Actually, the function def line is right after the decorator line. Let me read the relevant sections to get the handler function names and to confirm there are no other registration patterns.\n\nAlso need to check:\n- Whether there are `errorhandler` registrations (the grep didn't find `errorhandler` matches, so none).\n- The `@app.before_request` and `@ollama_app.before_request` are not routes.\n- Whether there's an errorhandler with routing rules — none found.\n- Whether `methods` is specified for the two bare `route(\"/\")` — need to check; they don't have `methods=` so default.\n\nLet me also double check there are no other Python files that register routes. The grep for `@app.route`/`@ollama_app` only matched nollama.py. Let me also check the `@app.route` without `methods` for line 5212 and 5733 — confirm no methods. And verify there aren't multi-line decorator calls (e.g. `@app.route(...)` spanning lines). Let me read the relevant regions to capture function names precisely.\n\nLet me read the regions:\n- Around 5200-5500 for main app\n- Around 5720-6240 for ollama_app\n\nLet me also check for any `errorhandler` or `@app.errorhandler` more thoroughly — the earlier grep for `errorhandler` found 0 matches. Good. But let me be safe and search once more specifically. Also check for `.route(` used on other objects (like a blueprint variable). The grep for `\\.route\\(` matched only `@app.route` and `@ollama_app.route` plus `before_request`. Actually the second grep matched `@app.route` and `@ollama_app.route` lines. Good.\n\nLet me read the function definitions to get handler names. I'll read two windows.",
+          "time": {
+            "start": 1795341416203,
+            "end": 1795341431269
+          },
+          "id": "prt_202aff70b001LUJEjHWYgp3z86",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afe68a001ID0t7qHlHAj4ud"
+        },
+        {
+          "type": "text",
+          "text": "I now have a full map of route registrations. There are two Flask app instances: `app` (line 4688) and `ollama_app` (line 5723). No `errorhandler` or `add_url_rule`/`Blueprint` found. Let me read the regions to capture exact handler function names and confirm the bare `route(\"/\")` decorators carry no explicit methods.",
+          "time": {
+            "start": 1795341431273,
+            "end": 1795341434796
+          },
+          "id": "prt_202b031e9001w5JnipcL5GnvGi",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afe68a001ID0t7qHlHAj4ud"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_e7jfh261",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "offset": 5195,
+              "limit": 320
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n5195:     print(f\"{datetime.now():%H:%M:%S} [DEBUG/{api_label}] {request.method} {request.path}\"\n5196:           f\"  UA={ua!r}\", flush=True)\n5197:     if body_str:\n5198:         for line in body_str.splitlines():\n5199:             print(f\"  {line}\", flush=True)\n5200: \n5201: \n5202: @app.before_request\n5203: def _debug_openai():\n5204:     \"\"\"Tag --debug dumps from the OpenAI-port app (see _log_request).\"\"\"\n5205:     _log_request(\"OpenAI\")\n5206: \n5207: \n5208: # ---------------------------------------------------------------------------\n5209: # Endpoints\n5210: # ---------------------------------------------------------------------------\n5211: \n5212: @app.route(\"/\")\n5213: def gui():\n5214:     \"\"\"The chat web UI (templates/index.html + static/).\"\"\"\n5215:     return render_template(\"index.html\")\n5216: \n5217: \n5218: @app.route(\"/health\", methods=[\"GET\"])\n5219: def health():\n5220:     \"\"\"Liveness + per-slot state. Contract notes are inline below; the\n5221:     field set is consumed by the web UI status dot and external launchers.\n5222:     ``provenance`` is the runtime/driver/flags block benchmark.py copies into\n5223:     every results file (build_provenance).\"\"\"\n5224:     devices = {}\n5225:     if primary and primary.status != \"not_configured\":\n5226:         devices[primary.device_name.lower()] = primary.info\n5227:     if secondary and secondary.status != \"not_configured\":\n5228:         devices[secondary.device_name.lower()] = secondary.info\n5229:     # prompt_cache stays a bare bool — launcher health checks truth-test\n5230:     # it; the details live in prompt_cache_info (per-slot TTFT\n5231:     # and prewarm state are in each device's info block).\n5232:     result = {\"status\": overall_status(), \"version\": __version__,\n5233:               \"devices\": devices,\n5234:               \"provenance\": PROVENANCE,\n5235:               \"prompt_cache\": PROMPT_CACHE,\n5236:               \"prompt_cache_info\": {\n5237:                   \"enabled\": PROMPT_CACHE,\n5238:                   # pinned --cache-size-gb value; null = auto-sized (the\n5239:                   # resolved size is per-slot: devices[*].kv_pool_gb)\n5240:                   \"pool_gb\": PROMPT_CACHE_GB,\n5241:                   \"auto\": PROMPT_CACHE_GB is None,\n5242:                   \"prewarm_file\": PREWARM_FILE,\n5243:               }}\n5244:     if whisper_slot and whisper_slot.status != \"not_configured\":\n5245:         result[\"whisper\"] = whisper_slot.info\n5246:     if embed_slot and embed_slot.status != \"not_configured\":\n5247:         result[\"embed\"] = embed_slot.info\n5248:     return jsonify(result)\n5249: \n5250: \n5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n5252: def list_models():\n5253:     \"\"\"OpenAI model list. Ids are \"name@DEVICE\" so a dual-mode setup exposes\n5254:     both slots distinctly; _route_request accepts either form back.\n5255: \n5256:     Whisper (\"whisper@DEVICE\") and the embedder (bare name) are listed too,\n5257:     for API clients. The web UI's chat picker (loadModels) keeps only ids of\n5258:     the form f\"{info['model']}@{info['device_name']}\" from /health's\n5259:     `devices`, so a slot that cannot chat must report outside `devices`\n5260:     (as whisper and embed do), and these two id shapes must stay in step.\n5261:     \"\"\"\n5262:     data = []\n5263:     for slot in (primary, secondary):\n5264:         if slot and slot.status == \"ready\":\n5265:             data.append({\n5266:                 \"id\": f\"{slot.model_name}@{slot.device_name}\",\n5267:                 \"object\": \"model\",\n5268:                 \"created\": 0,\n5269:                 \"owned_by\": f\"local-{slot.device_name.lower()}\",\n5270:             })\n5271:     if whisper_slot and whisper_slot.status == \"ready\":\n5272:         data.append({\n5273:             \"id\": f\"whisper@{whisper_slot.device_name}\",\n5274:             \"object\": \"model\",\n5275:             \"created\": 0,\n5276:             \"owned_by\": f\"local-{whisper_slot.device_name.lower()}\",\n5277:         })\n5278:     if embed_slot and embed_slot.status == \"ready\":\n5279:         # Bare name, no @DEVICE: unlike the generative slots this one is never\n5280:         # routed to by name (there is only one), and a RAG client looks its\n5281:         # embedding model up by the exact string it has hard-coded.\n5282:         data.append({\n5283:             \"id\": embed_slot.model_name,\n5284:             \"object\": \"model\",\n5285:             \"created\": 0,\n5286:             \"owned_by\": f\"local-{embed_slot.device_name.lower()}\",\n5287:         })\n5288:     return jsonify({\"object\": \"list\", \"data\": data})\n5289: \n5290: \n5291: def _embed_inputs(body):\n5292:     \"\"\"Pull the texts out of whichever embedding request shape arrived.\n5293: \n5294:     Why: the three clients that matter disagree. OpenAI sends `input` as a\n5295:     string or a list, current Ollama sends `input`, pre-0.3 Ollama sends\n5296:     `prompt` as a single string, and LangChain-shaped callers send `text`.\n5297:     Accepting all four costs four lines and removes a whole class of\n5298:     \"returns 400 and the index stays empty\" reports.\n5299: \n5300:     In: the parsed JSON body. Out: a list of strings, empty when the body\n5301:     carries no recognizable input (the caller turns that into a 400).\n5302:     \"\"\"\n5303:     value = body.get(\"input\", body.get(\"prompt\", body.get(\"text\")))\n5304:     if value is None:\n5305:         return []\n5306:     if isinstance(value, str):\n5307:         return [value]\n5308:     if not isinstance(value, (list, tuple)):\n5309:         return [str(value)]\n5310:     return [v if isinstance(v, str) else str(v) for v in value]\n5311: \n5312: \n5313: def _embed_or_error(body):\n5314:     \"\"\"Run one embedding request. Returns (vectors, None) or (None, response).\n5315: \n5316:     Why a tuple rather than raising: both wire shapes (OpenAI and Ollama)\n5317:     need the same three failure replies with different success envelopes, and\n5318:     an exception here would surface to the client as a Flask HTML 500 page.\n5319: \n5320:     In: the parsed body. Out: 503 when no embedding model is loaded, 400 on\n5321:     an empty input list, 500 with the reason when the pipeline itself fails.\n5322:     \"\"\"\n5323:     if not embed_slot or embed_slot.status != \"ready\":\n5324:         return None, (jsonify({\"error\": {\n5325:             \"message\": \"No embedding model loaded. Start NoLlama with --embed-model-dir.\",\n5326:             \"type\": \"server_error\"}}), 503)\n5327:     texts = _embed_inputs(body)\n5328:     if not texts:\n5329:         return None, (jsonify({\"error\": {\n5330:             \"message\": \"No input provided. Send `input` as a string or a list of strings.\",\n5331:             \"type\": \"invalid_request_error\"}}), 400)\n5332:     print(f\"{datetime.now():%H:%M:%S} <- [{embed_slot.device_name}] \"\n5333:           f\"{len(texts)} texts, {sum(len(t) for t in texts)} chars (embed)\", flush=True)\n5334:     t0 = time.time()\n5335:     try:\n5336:         vectors = embed_slot.embed(texts)\n5337:     except Exception as e:\n5338:         print(f\"{datetime.now():%H:%M:%S} !! [{embed_slot.device_name}] \"\n5339:               f\"embed error: {e}\", flush=True)\n5340:         return None, (jsonify({\"error\": {\n5341:             \"message\": f\"Embedding failed: {e}\", \"type\": \"server_error\"}}), 500)\n5342:     print(f\"{datetime.now():%H:%M:%S} -> [{embed_slot.device_name}] \"\n5343:           f\"{len(vectors)} embeddings in {time.time() - t0:.2f}s\", flush=True)\n5344:     return vectors, None\n5345: \n5346: \n5347: def _embed_token_estimate(texts):\n5348:     \"\"\"Rough prompt_tokens for an embedding usage block: ~4 chars per token.\n5349: \n5350:     Why an estimate is honest here: the embedding pipeline does not report a\n5351:     token count, and clients use this field for logging rather than billing.\n5352:     Named so nobody mistakes it for a measurement.\n5353:     \"\"\"\n5354:     return sum(len(t) for t in texts) // 4\n5355: \n5356: \n5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n5358: def openai_embeddings():\n5359:     \"\"\"OpenAI-compatible embeddings. `data` is index-ordered, as clients assume.\"\"\"\n5360:     body = request.get_json(silent=True) or {}\n5361:     vectors, err = _embed_or_error(body)\n5362:     if err:\n5363:         return err\n5364:     tokens = _embed_token_estimate(_embed_inputs(body))\n5365:     return jsonify({\n5366:         \"object\": \"list\",\n5367:         \"model\": body.get(\"model\") or embed_slot.model_name,\n5368:         \"data\": [{\"object\": \"embedding\", \"index\": i, \"embedding\": v}\n5369:                  for i, v in enumerate(vectors)],\n5370:         \"usage\": {\"prompt_tokens\": tokens, \"total_tokens\": tokens},\n5371:     })\n5372: \n5373: \n5374: def _ollama_embed_body():\n5375:     \"\"\"Ollama /api/embed response: the batch shape, `embeddings` plural.\"\"\"\n5376:     body = request.get_json(silent=True) or {}\n5377:     t0 = time.time()\n5378:     vectors, err = _embed_or_error(body)\n5379:     if err:\n5380:         return err\n5381:     return jsonify({\n5382:         \"model\": body.get(\"model\") or embed_slot.model_name,\n5383:         \"embeddings\": vectors,\n5384:         \"total_duration\": int((time.time() - t0) * 1e9),\n5385:         \"load_duration\": 0,\n5386:         \"prompt_eval_count\": _embed_token_estimate(_embed_inputs(body)),\n5387:     })\n5388: \n5389: \n5390: def _ollama_embeddings_legacy_body():\n5391:     \"\"\"Ollama's pre-0.3 /api/embeddings: one vector, key `embedding` singular.\n5392: \n5393:     Why keep it: it is the shape several RAG clients still send, and the two\n5394:     endpoints differ by one letter — a client on the old path against a\n5395:     server that only serves the new one gets a 404 and reports \"embeddings\n5396:     are broken\" with nothing else to go on.\n5397:     \"\"\"\n5398:     body = request.get_json(silent=True) or {}\n5399:     vectors, err = _embed_or_error(body)\n5400:     if err:\n5401:         return err\n5402:     return jsonify({\"embedding\": vectors[0]})\n5403: \n5404: \n5405: # The Ollama-shaped embedding routes are served on BOTH ports. A RAG client is\n5406: # configured with ONE base URL for chat and embeddings, and with\n5407: # --ollama-port 0 the Ollama port does not exist at all — so without these the\n5408: # client silently gets no vectors. (Mirrors ollama_v1_chat_completions, which\n5409: # serves the OpenAI path on the Ollama port for the same reason.)\n5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n5411: def openai_port_ollama_embed():\n5412:     \"\"\"Ollama batch embeddings on the OpenAI port. See _ollama_embed_body.\"\"\"\n5413:     return _ollama_embed_body()\n5414: \n5415: \n5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n5417: def openai_port_ollama_embeddings_legacy():\n5418:     \"\"\"Legacy single-vector embeddings on the OpenAI port.\"\"\"\n5419:     return _ollama_embeddings_legacy_body()\n5420: \n5421: \n5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n5423: def cancel_generation():\n5424:     \"\"\"Stop any in-progress generation. Returns immediately.\"\"\"\n5425:     for slot in (primary, secondary):\n5426:         if slot:\n5427:             slot.cancel()\n5428:     return jsonify({\"status\": \"ok\"})\n5429: \n5430: \n5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n5432: def audio_transcriptions():\n5433:     \"\"\"OpenAI-compatible speech-to-text. Accepts multipart form with audio file.\"\"\"\n5434:     if not whisper_slot or whisper_slot.status != \"ready\":\n5435:         return openai_error(\n5436:             \"No speech-to-text model loaded. Use --whisper-dir.\", \"server_error\", 503,\n5437:         )\n5438: \n5439:     if \"file\" not in request.files:\n5440:         return openai_error(\"'file' is required (multipart form upload)\")\n5441: \n5442:     audio_file = request.files[\"file\"]\n5443:     language = request.form.get(\"language\")\n5444:     response_format = request.form.get(\"response_format\", \"json\")\n5445: \n5446:     try:\n5447:         audio_samples = _load_audio(audio_file)\n5448:     except Exception as e:\n5449:         return openai_error(f\"Failed to read audio: {e}\")\n5450: \n5451:     duration = len(audio_samples) / 16000\n5452:     lang_tag = f\", lang={language}\" if language else \"\"\n5453:     print(f\"\\n{datetime.now():%H:%M:%S} <- [{whisper_slot.device_name}] \"\n5454:           f\"Whisper {duration:.1f}s audio{lang_tag}\", flush=True)\n5455: \n5456:     t0 = time.perf_counter()\n5457:     try:\n5458:         text = whisper_slot.transcribe(audio_samples, language=language)\n5459:     except Exception as e:\n5460:         print(f\"{datetime.now():%H:%M:%S} !! [{whisper_slot.device_name}] \"\n5461:               f\"Whisper error: {e}\", flush=True)\n5462:         return openai_error(f\"Transcription failed: {e}\", \"server_error\", 500)\n5463: \n5464:     elapsed = time.perf_counter() - t0\n5465:     print(f\"{datetime.now():%H:%M:%S} -> [{whisper_slot.device_name}] \"\n5466:           f\"Whisper {len(text)} chars in {elapsed:.1f}s\", flush=True)\n5467: \n5468:     if response_format == \"text\":\n5469:         return Response(text, mimetype=\"text/plain\")\n5470: \n5471:     return jsonify({\"text\": text})\n5472: \n5473: \n5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n5475: def chat_completions():\n5476:     \"\"\"The main OpenAI chat endpoint — parse, route, gate tools, then pick one\n5477:     of the generation paths. docs/request-flow.mmd is the map of this\n5478:     function; the inline comments below carry the per-branch why.\n5479:     \"\"\"\n5480:     if overall_status() != \"ready\":\n5481:         return openai_error(\n5482:             f\"Server not ready (status: {overall_status()}). \"\n5483:             \"Check GET /health.\", \"server_error\", 503,\n5484:         )\n5485: \n5486:     body = request.get_json(silent=True)\n5487:     if not body:\n5488:         return openai_error(\"Request body must be JSON\")\n5489:     messages = body.get(\"messages\")\n5490:     if not messages:\n5491:         return openai_error(\"'messages' is required\")\n5492: \n5493:     max_tokens = body.get(\"max_tokens\", 4096)\n5494:     temperature = body.get(\"temperature\", 0.0)\n5495:     top_p = body.get(\"top_p\", 1.0)\n5496:     stream = body.get(\"stream\", False)\n5497:     # Opt-in final usage chunk on a stream (OpenAI's stream_options); the\n5498:     # non-streaming reply always carries usage.\n5499:     include_usage = bool((body.get(\"stream_options\") or {}).get(\"include_usage\"))\n5500:     requested_model = body.get(\"model\", \"\")\n5501:     tools = body.get(\"tools\") or []\n5502:     usage = {}  # this request's token counts, filled by the generate call\n5503: \n5504:     # Parse messages\n5505:     try:\n5506:         text_prompt, images, raw_messages = parse_messages(messages, max_dim)\n5507:     except FileNotFoundError as e:\n5508:         return openai_error(str(e))\n5509:     except ValueError as e:\n5510:         return openai_error(str(e))\n5511:     except Exception as e:\n5512:         return openai_error(f\"Failed to parse request: {e}\")\n5513: \n5514:     # Route to device\n\n(Showing lines 5195-5514 of 7199. Use offset=5515 to continue.)\n</content>",
+            "metadata": {
+              "preview": "    print(f\"{datetime.now():%H:%M:%S} [DEBUG/{api_label}] {request.method} {request.path}\"\n          f\"  UA={ua!r}\", flush=True)\n    if body_str:\n        for line in body_str.splitlines():\n            print(f\"  {line}\", flush=True)\n\n\n@app.before_request\ndef _debug_openai():\n    \"\"\"Tag --debug dumps from the OpenAI-port app (see _log_request).\"\"\"\n    _log_request(\"OpenAI\")\n\n\n# ---------------------------------------------------------------------------\n# Endpoints\n# ---------------------------------------------------------------------------\n\n@app.route(\"/\")\ndef gui():\n    \"\"\"The chat web UI (templates/index.html + static/).\"\"\"",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "    print(f\"{datetime.now():%H:%M:%S} [DEBUG/{api_label}] {request.method} {request.path}\"\n          f\"  UA={ua!r}\", flush=True)\n    if body_str:\n        for line in body_str.splitlines():\n            print(f\"  {line}\", flush=True)\n\n\n@app.before_request\ndef _debug_openai():\n    \"\"\"Tag --debug dumps from the OpenAI-port app (see _log_request).\"\"\"\n    _log_request(\"OpenAI\")\n\n\n# ---------------------------------------------------------------------------\n# Endpoints\n# ---------------------------------------------------------------------------\n\n@app.route(\"/\")\ndef gui():\n    \"\"\"The chat web UI (templates/index.html + static/).\"\"\"\n    return render_template(\"index.html\")\n\n\n@app.route(\"/health\", methods=[\"GET\"])\ndef health():\n    \"\"\"Liveness + per-slot state. Contract notes are inline below; the\n    field set is consumed by the web UI status dot and external launchers.\n    ``provenance`` is the runtime/driver/flags block benchmark.py copies into\n    every results file (build_provenance).\"\"\"\n    devices = {}\n    if primary and primary.status != \"not_configured\":\n        devices[primary.device_name.lower()] = primary.info\n    if secondary and secondary.status != \"not_configured\":\n        devices[secondary.device_name.lower()] = secondary.info\n    # prompt_cache stays a bare bool — launcher health checks truth-test\n    # it; the details live in prompt_cache_info (per-slot TTFT\n    # and prewarm state are in each device's info block).\n    result = {\"status\": overall_status(), \"version\": __version__,\n              \"devices\": devices,\n              \"provenance\": PROVENANCE,\n              \"prompt_cache\": PROMPT_CACHE,\n              \"prompt_cache_info\": {\n                  \"enabled\": PROMPT_CACHE,\n                  # pinned --cache-size-gb value; null = auto-sized (the\n                  # resolved size is per-slot: devices[*].kv_pool_gb)\n                  \"pool_gb\": PROMPT_CACHE_GB,\n                  \"auto\": PROMPT_CACHE_GB is None,\n                  \"prewarm_file\": PREWARM_FILE,\n              }}\n    if whisper_slot and whisper_slot.status != \"not_configured\":\n        result[\"whisper\"] = whisper_slot.info\n    if embed_slot and embed_slot.status != \"not_configured\":\n        result[\"embed\"] = embed_slot.info\n    return jsonify(result)\n\n\n@app.route(\"/v1/models\", methods=[\"GET\"])\ndef list_models():\n    \"\"\"OpenAI model list. Ids are \"name@DEVICE\" so a dual-mode setup exposes\n    both slots distinctly; _route_request accepts either form back.\n\n    Whisper (\"whisper@DEVICE\") and the embedder (bare name) are listed too,\n    for API clients. The web UI's chat picker (loadModels) keeps only ids of\n    the form f\"{info['model']}@{info['device_name']}\" from /health's\n    `devices`, so a slot that cannot chat must report outside `devices`\n    (as whisper and embed do), and these two id shapes must stay in step.\n    \"\"\"\n    data = []\n    for slot in (primary, secondary):\n        if slot and slot.status == \"ready\":\n            data.append({\n                \"id\": f\"{slot.model_name}@{slot.device_name}\",\n                \"object\": \"model\",\n                \"created\": 0,\n                \"owned_by\": f\"local-{slot.device_name.lower()}\",\n            })\n    if whisper_slot and whisper_slot.status == \"ready\":\n        data.append({\n            \"id\": f\"whisper@{whisper_slot.device_name}\",\n            \"object\": \"model\",\n            \"created\": 0,\n            \"owned_by\": f\"local-{whisper_slot.device_name.lower()}\",\n        })\n    if embed_slot and embed_slot.status == \"ready\":\n        # Bare name, no @DEVICE: unlike the generative slots this one is never\n        # routed to by name (there is only one), and a RAG client looks its\n        # embedding model up by the exact string it has hard-coded.\n        data.append({\n            \"id\": embed_slot.model_name,\n            \"object\": \"model\",\n            \"created\": 0,\n            \"owned_by\": f\"local-{embed_slot.device_name.lower()}\",\n        })\n    return jsonify({\"object\": \"list\", \"data\": data})\n\n\ndef _embed_inputs(body):\n    \"\"\"Pull the texts out of whichever embedding request shape arrived.\n\n    Why: the three clients that matter disagree. OpenAI sends `input` as a\n    string or a list, current Ollama sends `input`, pre-0.3 Ollama sends\n    `prompt` as a single string, and LangChain-shaped callers send `text`.\n    Accepting all four costs four lines and removes a whole class of\n    \"returns 400 and the index stays empty\" reports.\n\n    In: the parsed JSON body. Out: a list of strings, empty when the body\n    carries no recognizable input (the caller turns that into a 400).\n    \"\"\"\n    value = body.get(\"input\", body.get(\"prompt\", body.get(\"text\")))\n    if value is None:\n        return []\n    if isinstance(value, str):\n        return [value]\n    if not isinstance(value, (list, tuple)):\n        return [str(value)]\n    return [v if isinstance(v, str) else str(v) for v in value]\n\n\ndef _embed_or_error(body):\n    \"\"\"Run one embedding request. Returns (vectors, None) or (None, response).\n\n    Why a tuple rather than raising: both wire shapes (OpenAI and Ollama)\n    need the same three failure replies with different success envelopes, and\n    an exception here would surface to the client as a Flask HTML 500 page.\n\n    In: the parsed body. Out: 503 when no embedding model is loaded, 400 on\n    an empty input list, 500 with the reason when the pipeline itself fails.\n    \"\"\"\n    if not embed_slot or embed_slot.status != \"ready\":\n        return None, (jsonify({\"error\": {\n            \"message\": \"No embedding model loaded. Start NoLlama with --embed-model-dir.\",\n            \"type\": \"server_error\"}}), 503)\n    texts = _embed_inputs(body)\n    if not texts:\n        return None, (jsonify({\"error\": {\n            \"message\": \"No input provided. Send `input` as a string or a list of strings.\",\n            \"type\": \"invalid_request_error\"}}), 400)\n    print(f\"{datetime.now():%H:%M:%S} <- [{embed_slot.device_name}] \"\n          f\"{len(texts)} texts, {sum(len(t) for t in texts)} chars (embed)\", flush=True)\n    t0 = time.time()\n    try:\n        vectors = embed_slot.embed(texts)\n    except Exception as e:\n        print(f\"{datetime.now():%H:%M:%S} !! [{embed_slot.device_name}] \"\n              f\"embed error: {e}\", flush=True)\n        return None, (jsonify({\"error\": {\n            \"message\": f\"Embedding failed: {e}\", \"type\": \"server_error\"}}), 500)\n    print(f\"{datetime.now():%H:%M:%S} -> [{embed_slot.device_name}] \"\n          f\"{len(vectors)} embeddings in {time.time() - t0:.2f}s\", flush=True)\n    return vectors, None\n\n\ndef _embed_token_estimate(texts):\n    \"\"\"Rough prompt_tokens for an embedding usage block: ~4 chars per token.\n\n    Why an estimate is honest here: the embedding pipeline does not report a\n    token count, and clients use this field for logging rather than billing.\n    Named so nobody mistakes it for a measurement.\n    \"\"\"\n    return sum(len(t) for t in texts) // 4\n\n\n@app.route(\"/v1/embeddings\", methods=[\"POST\"])\ndef openai_embeddings():\n    \"\"\"OpenAI-compatible embeddings. `data` is index-ordered, as clients assume.\"\"\"\n    body = request.get_json(silent=True) or {}\n    vectors, err = _embed_or_error(body)\n    if err:\n        return err\n    tokens = _embed_token_estimate(_embed_inputs(body))\n    return jsonify({\n        \"object\": \"list\",\n        \"model\": body.get(\"model\") or embed_slot.model_name,\n        \"data\": [{\"object\": \"embedding\", \"index\": i, \"embedding\": v}\n                 for i, v in enumerate(vectors)],\n        \"usage\": {\"prompt_tokens\": tokens, \"total_tokens\": tokens},\n    })\n\n\ndef _ollama_embed_body():\n    \"\"\"Ollama /api/embed response: the batch shape, `embeddings` plural.\"\"\"\n    body = request.get_json(silent=True) or {}\n    t0 = time.time()\n    vectors, err = _embed_or_error(body)\n    if err:\n        return err\n    return jsonify({\n        \"model\": body.get(\"model\") or embed_slot.model_name,\n        \"embeddings\": vectors,\n        \"total_duration\": int((time.time() - t0) * 1e9),\n        \"load_duration\": 0,\n        \"prompt_eval_count\": _embed_token_estimate(_embed_inputs(body)),\n    })\n\n\ndef _ollama_embeddings_legacy_body():\n    \"\"\"Ollama's pre-0.3 /api/embeddings: one vector, key `embedding` singular.\n\n    Why keep it: it is the shape several RAG clients still send, and the two\n    endpoints differ by one letter — a client on the old path against a\n    server that only serves the new one gets a 404 and reports \"embeddings\n    are broken\" with nothing else to go on.\n    \"\"\"\n    body = request.get_json(silent=True) or {}\n    vectors, err = _embed_or_error(body)\n    if err:\n        return err\n    return jsonify({\"embedding\": vectors[0]})\n\n\n# The Ollama-shaped embedding routes are served on BOTH ports. A RAG client is\n# configured with ONE base URL for chat and embeddings, and with\n# --ollama-port 0 the Ollama port does not exist at all — so without these the\n# client silently gets no vectors. (Mirrors ollama_v1_chat_completions, which\n# serves the OpenAI path on the Ollama port for the same reason.)\n@app.route(\"/api/embed\", methods=[\"POST\"])\ndef openai_port_ollama_embed():\n    \"\"\"Ollama batch embeddings on the OpenAI port. See _ollama_embed_body.\"\"\"\n    return _ollama_embed_body()\n\n\n@app.route(\"/api/embeddings\", methods=[\"POST\"])\ndef openai_port_ollama_embeddings_legacy():\n    \"\"\"Legacy single-vector embeddings on the OpenAI port.\"\"\"\n    return _ollama_embeddings_legacy_body()\n\n\n@app.route(\"/v1/cancel\", methods=[\"POST\"])\ndef cancel_generation():\n    \"\"\"Stop any in-progress generation. Returns immediately.\"\"\"\n    for slot in (primary, secondary):\n        if slot:\n            slot.cancel()\n    return jsonify({\"status\": \"ok\"})\n\n\n@app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\ndef audio_transcriptions():\n    \"\"\"OpenAI-compatible speech-to-text. Accepts multipart form with audio file.\"\"\"\n    if not whisper_slot or whisper_slot.status != \"ready\":\n        return openai_error(\n            \"No speech-to-text model loaded. Use --whisper-dir.\", \"server_error\", 503,\n        )\n\n    if \"file\" not in request.files:\n        return openai_error(\"'file' is required (multipart form upload)\")\n\n    audio_file = request.files[\"file\"]\n    language = request.form.get(\"language\")\n    response_format = request.form.get(\"response_format\", \"json\")\n\n    try:\n        audio_samples = _load_audio(audio_file)\n    except Exception as e:\n        return openai_error(f\"Failed to read audio: {e}\")\n\n    duration = len(audio_samples) / 16000\n    lang_tag = f\", lang={language}\" if language else \"\"\n    print(f\"\\n{datetime.now():%H:%M:%S} <- [{whisper_slot.device_name}] \"\n          f\"Whisper {duration:.1f}s audio{lang_tag}\", flush=True)\n\n    t0 = time.perf_counter()\n    try:\n        text = whisper_slot.transcribe(audio_samples, language=language)\n    except Exception as e:\n        print(f\"{datetime.now():%H:%M:%S} !! [{whisper_slot.device_name}] \"\n              f\"Whisper error: {e}\", flush=True)\n        return openai_error(f\"Transcription failed: {e}\", \"server_error\", 500)\n\n    elapsed = time.perf_counter() - t0\n    print(f\"{datetime.now():%H:%M:%S} -> [{whisper_slot.device_name}] \"\n          f\"Whisper {len(text)} chars in {elapsed:.1f}s\", flush=True)\n\n    if response_format == \"text\":\n        return Response(text, mimetype=\"text/plain\")\n\n    return jsonify({\"text\": text})\n\n\n@app.route(\"/v1/chat/completions\", methods=[\"POST\"])\ndef chat_completions():\n    \"\"\"The main OpenAI chat endpoint — parse, route, gate tools, then pick one\n    of the generation paths. docs/request-flow.mmd is the map of this\n    function; the inline comments below carry the per-branch why.\n    \"\"\"\n    if overall_status() != \"ready\":\n        return openai_error(\n            f\"Server not ready (status: {overall_status()}). \"\n            \"Check GET /health.\", \"server_error\", 503,\n        )\n\n    body = request.get_json(silent=True)\n    if not body:\n        return openai_error(\"Request body must be JSON\")\n    messages = body.get(\"messages\")\n    if not messages:\n        return openai_error(\"'messages' is required\")\n\n    max_tokens = body.get(\"max_tokens\", 4096)\n    temperature = body.get(\"temperature\", 0.0)\n    top_p = body.get(\"top_p\", 1.0)\n    stream = body.get(\"stream\", False)\n    # Opt-in final usage chunk on a stream (OpenAI's stream_options); the\n    # non-streaming reply always carries usage.\n    include_usage = bool((body.get(\"stream_options\") or {}).get(\"include_usage\"))\n    requested_model = body.get(\"model\", \"\")\n    tools = body.get(\"tools\") or []\n    usage = {}  # this request's token counts, filled by the generate call\n\n    # Parse messages\n    try:\n        text_prompt, images, raw_messages = parse_messages(messages, max_dim)\n    except FileNotFoundError as e:\n        return openai_error(str(e))\n    except ValueError as e:\n        return openai_error(str(e))\n    except Exception as e:\n        return openai_error(f\"Failed to parse request: {e}\")\n\n    # Route to device",
+                "lineStart": 5195,
+                "lineEnd": 5514,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795341433864,
+              "end": 1795341433907
+            }
+          },
+          "id": "prt_202b03c00001iYx707U76JjVIa",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afe68a001ID0t7qHlHAj4ud"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_qftv3zfu",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "offset": 5720,
+              "limit": 540
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n5720: # Ollama-compatible API (port 11434)\n5721: # ---------------------------------------------------------------------------\n5722: \n5723: ollama_app = Flask(\"NoLlama-Ollama\")\n5724: ollama_app.config[\"MAX_CONTENT_LENGTH\"] = MAX_REQUEST_BYTES\n5725: \n5726: \n5727: @ollama_app.before_request\n5728: def _debug_ollama():\n5729:     \"\"\"Tag --debug dumps from the Ollama-port app (see _log_request).\"\"\"\n5730:     _log_request(\"Ollama\")\n5731: \n5732: \n5733: @ollama_app.route(\"/\")\n5734: def ollama_health():\n5735:     \"\"\"The exact plain-text string Ollama serves at / — clients (and our own\n5736:     _identify_ollama) probe for it verbatim.\"\"\"\n5737:     return \"Ollama is running\"\n5738: \n5739: \n5740: @ollama_app.route(\"/api/version\", methods=[\"GET\"])\n5741: def ollama_version():\n5742:     \"\"\"Two callers, two answers. --vscode-compat gets a plausible Ollama\n5743:     version because VS Code validates the field (see VSCODE_OLLAMA_VERSION);\n5744:     everyone else gets our real version, prefixed so no client mistakes us\n5745:     for Ollama. It used to report a hardcoded \"nollama-0.1.0\" here, which\n5746:     stopped being true a long time ago.\n5747:     \"\"\"\n5748:     version = VSCODE_OLLAMA_VERSION if vscode_compat else f\"nollama-{__version__}\"\n5749:     return jsonify({\"version\": version})\n5750: \n5751: \n5752: @ollama_app.route(\"/api/embed\", methods=[\"POST\"])\n5753: def ollama_embed():\n5754:     \"\"\"Ollama batch embeddings. See _ollama_embed_body for the wire shape.\"\"\"\n5755:     return _ollama_embed_body()\n5756: \n5757: \n5758: @ollama_app.route(\"/api/embeddings\", methods=[\"POST\"])\n5759: def ollama_embeddings_legacy():\n5760:     \"\"\"Legacy single-vector embeddings. See _ollama_embeddings_legacy_body.\"\"\"\n5761:     return _ollama_embeddings_legacy_body()\n5762: \n5763: \n5764: @ollama_app.route(\"/api/tags\", methods=[\"GET\"])\n5765: def ollama_tags():\n5766:     \"\"\"Ollama's model list. Names are bare (no @DEVICE): Ollama clients echo\n5767:     the name straight back in requests, and Copilot's picker shows it.\"\"\"\n5768:     models = []\n5769:     for slot in (primary, secondary):\n5770:         if slot and slot.status == \"ready\":\n5771:             models.append({\n5772:                 \"name\": slot.model_name,\n5773:                 \"model\": slot.model_name,\n5774:                 \"size\": slot.info.get(\"size\", 0),\n5775:                 \"details\": {\n5776:                     \"family\": slot.model_name.split(\"-\")[0],\n5777:                     \"parameter_size\": \"\",\n5778:                     \"quantization_level\": \"int4\",\n5779:                 },\n5780:             })\n5781:     if embed_slot and embed_slot.status == \"ready\":\n5782:         # A RAG client looks its embedding model up in this list by a name it\n5783:         # has hard-coded, and downloads it from ollama.com when the name is\n5784:         # absent — so --embed-name exists to make that string match.\n5785:         models.append({\n5786:             \"name\": embed_slot.model_name,\n5787:             \"model\": embed_slot.model_name,\n5788:             \"size\": 0,\n5789:             \"details\": {\n5790:                 \"family\": \"bert\",\n5791:                 \"parameter_size\": \"\",\n5792:                 \"quantization_level\": \"\",\n5793:             },\n5794:         })\n5795:     return jsonify({\"models\": models})\n5796: \n5797: \n5798: @ollama_app.route(\"/api/show\", methods=[\"POST\"])\n5799: def ollama_show():\n5800:     \"\"\"Per-model metadata; the capabilities list is the load-bearing part —\n5801:     'tools' only on GPU/CPU slots so Copilot won't offer NPU models for\n5802:     agent mode (inline comments below carry the client quirks).\"\"\"\n5803:     body = request.get_json(silent=True) or {}\n5804:     model_name = body.get(\"model\", \"\")\n5805: \n5806:     model_info = {}\n5807:     # Copilot Chat uses `general.basename` to label models in the picker, but\n5808:     # it prefers the name returned by /api/tags. Echo back what we returned there\n5809:     # so the picker shows the same name the user sees in /api/tags.\n5810:     if request.headers.get(\"User-Agent\", \"\").startswith(\"GitHubCopilotChat/\"):\n5811:         model_info[\"general.basename\"] = model_name\n5812: \n5813:     for slot in (primary, secondary):\n5814:         if slot and slot.model_name == model_name:\n5815:             # Only advertise `tools` for GPU/iGPU slots — tool calling is a\n5816:             # GPU-only feature, so NPU/CPU models show as completion-only and\n5817:             # Copilot won't offer them for agent (tool) mode.\n5818:             caps = [\"completion\"] + ([\"tools\"] if _tools_supported(slot) else [])\n5819:             return jsonify({\n5820:                 \"model\": model_name,\n5821:                 \"details\": {\n5822:                     \"family\": model_name.split(\"-\")[0],\n5823:                     \"parameter_size\": \"\",\n5824:                     \"quantization_level\": \"int4\",\n5825:                 },\n5826:                 \"model_info\": model_info,\n5827:                 \"capabilities\": caps,\n5828:             })\n5829:     if embed_slot and embed_slot.status == \"ready\" and embed_slot.model_name == model_name:\n5830:         # \"embedding\", never \"completion\": a client that reads this list\n5831:         # decides from it whether the model can answer a chat request, and\n5832:         # this one cannot. Ollama reports the same single capability.\n5833:         return jsonify({\n5834:             \"model\": model_name,\n5835:             \"details\": {\"family\": \"bert\", \"parameter_size\": \"\",\n5836:                         \"quantization_level\": \"\"},\n5837:             \"model_info\": model_info,\n5838:             \"capabilities\": [\"embedding\"],\n5839:         })\n5840:     # Unknown model — we can't confirm it's on a GPU, so don't claim tools.\n5841:     return jsonify({\"model\": model_name, \"details\": {}, \"model_info\": model_info,\n5842:                     \"capabilities\": [\"completion\"]})\n5843: \n5844: \n5845: @ollama_app.route(\"/api/chat\", methods=[\"POST\"])\n5846: def ollama_chat():\n5847:     \"\"\"Ollama chat endpoint — translates Ollama message shape (images[] as\n5848:     bare base64, options.num_predict/temperature) into the internal one and\n5849:     mirrors chat_completions' flow; docs/request-flow.mmd maps both. Kept\n5850:     separate rather than adapted onto chat_completions: the response framing\n5851:     (ndjson vs SSE, arguments-as-object) differs at every exit point.\n5852:     \"\"\"\n5853:     if overall_status() != \"ready\":\n5854:         return jsonify({\"error\": \"model not ready\"}), 503\n5855: \n5856:     body = request.get_json(silent=True) or {}\n5857:     ollama_messages = body.get(\"messages\", [])\n5858:     stream = body.get(\"stream\", True)  # Ollama defaults to streaming\n5859:     requested_model = body.get(\"model\", \"\")\n5860: \n5861:     max_tokens = body.get(\"options\", {}).get(\"num_predict\", 2048)\n5862:     temperature = body.get(\"options\", {}).get(\"temperature\", 0.0)\n5863:     tools = body.get(\"tools\") or []\n5864: \n5865:     # Translate Ollama messages to internal format\n5866:     has_images = False\n5867:     internal_messages = []\n5868:     for msg in ollama_messages:\n5869:         role = msg.get(\"role\", \"user\")\n5870:         content = msg.get(\"content\") or \"\"  # explicit null is legal, see parse_messages\n5871:         msg_images = msg.get(\"images\", [])\n5872: \n5873:         if msg_images:\n5874:             has_images = True\n5875:             blocks = [{\"type\": \"text\", \"text\": content}]\n5876:             for img_b64 in msg_images:\n5877:                 blocks.append({\n5878:                     \"type\": \"image_url\",\n5879:                     \"image_url\": {\"url\": f\"data:image/jpeg;base64,{img_b64}\"},\n5880:                 })\n5881:             internal_messages.append({\"role\": role, \"content\": blocks})\n5882:         else:\n5883:             internal_messages.append({\"role\": role, \"content\": content})\n5884: \n5885:     # Route to device\n5886:     slot = _route_request(has_images, requested_model)\n5887:     if slot is None:\n5888:         return jsonify({\"error\": \"no model ready\"}), 503\n5889: \n5890:     # Tool calling is GPU/iGPU-only (see chat_completions). Only on a GPU slot do\n5891:     # we render tool specs into the prompt; on NPU/CPU we ignore `tools`.\n5892:     tools_active = bool(tools) and _tools_supported(slot)\n5893:     if tools_active:\n5894:         # Render tool specs + prior calls into the prompt. Images ride along\n5895:         # untouched — a screenshot plus tool specs is a legitimate agent turn\n5896:         # on a VLM slot.\n5897:         internal_messages = prepare_messages_for_tools(ollama_messages, tools)\n5898:     elif tools:\n5899:         print(f\"{datetime.now():%H:%M:%S} -- [{slot.device_name}] [Ollama] \"\n5900:               f\"tools ignored (GPU-only feature)\", flush=True)\n5901: \n5902:     # Parse through same pipeline as OpenAI\n5903:     try:\n5904:         text_prompt, images, raw_messages = parse_messages(internal_messages, max_dim)\n5905:     except Exception as e:\n5906:         return jsonify({\"error\": str(e)}), 400\n5907: \n5908:     if has_images and slot.model_type == \"llm\":\n5909:         return jsonify({\"error\": f\"model '{slot.model_name}' does not support images\"}), 400\n5910: \n5911:     try:\n5912:         slot.ensure_loaded()\n5913:     except Exception as e:\n5914:         return jsonify({\"error\": f\"Failed to reload model: {e}\"}), 500\n5915: \n5916:     # Capture a big agent prompt so the next startup can pre-warm it (no-op\n5917:     # unless --prewarm is set). Mirrors the OpenAI path at chat_completions —\n5918:     # clients on the plain Ollama API (pre-0.53 Copilot, Open WebUI, ...)\n5919:     # reach us through this handler, not /v1. VLM slots prefix-cache too.\n5920:     _maybe_capture_prewarm(raw_messages)\n5921: \n5922:     # Build generation config\n5923:     gen = ovg.GenerationConfig()\n5924:     gen.max_new_tokens = max_tokens\n5925:     if temperature and temperature > 0.01:\n5926:         gen.do_sample = True\n5927:         gen.temperature = temperature\n5928:     else:\n5929:         gen.do_sample = False\n5930:         gen.top_k = 1\n5931:     _opts = body.get(\"options\", {})\n5932:     apply_penalties(gen,\n5933:                     repetition=_opts.get(\"repeat_penalty\"),\n5934:                     frequency=_opts.get(\"frequency_penalty\"),\n5935:                     presence=_opts.get(\"presence_penalty\"))\n5936:     apply_seed(gen, _opts.get(\"seed\"))\n5937: \n5938:     print(f\"\\n{datetime.now():%H:%M:%S} <- [{slot.device_name}] [Ollama] \"\n5939:           f\"{'image, ' if has_images else ''}{len(text_prompt)} chars\"\n5940:           f\"{' (stream)' if stream else ''}\", flush=True)\n5941: \n5942:     t0 = time.perf_counter()\n5943:     usage = {}  # filled by the generate call; see ollama_counts\n5944: \n5945:     # VLM path (no streaming)\n5946:     if slot.model_type == \"vlm\":\n5947:         try:\n5948:             text = slot.generate_vlm(text_prompt, images, gen, usage=usage)\n5949:         except Exception as e:\n5950:             return jsonify({\"error\": str(e)}), 500\n5951: \n5952:         elapsed = time.perf_counter() - t0\n5953:         print(f\"{datetime.now():%H:%M:%S} -> [{slot.device_name}] [Ollama] \"\n5954:               f\"{len(text)} chars in {elapsed:.1f}s\", flush=True)\n5955: \n5956:         message = {\"role\": \"assistant\", \"content\": text}\n5957:         if tools_active:\n5958:             raw_text = text\n5959:             text, tool_calls = parse_tool_calls(text, tools)\n5960:             _log_raw_tool_turn(slot, raw_text, tool_calls)\n5961:             message[\"content\"] = text\n5962:             if tool_calls:\n5963:                 # Ollama shape: arguments are an object, not a JSON string.\n5964:                 message[\"tool_calls\"] = [{\n5965:                     \"function\": {\n5966:                         \"name\": tc[\"function\"][\"name\"],\n5967:                         \"arguments\": json.loads(tc[\"function\"][\"arguments\"]),\n5968:                     }\n5969:                 } for tc in tool_calls]\n5970:                 print(f\"{datetime.now():%H:%M:%S} -> [{slot.device_name}] [Ollama] \"\n5971:                       f\"{len(tool_calls)} tool call(s): \"\n5972:                       f\"{', '.join(tc['function']['name'] for tc in tool_calls)}\",\n5973:                       flush=True)\n5974: \n5975:         return jsonify({\n5976:             \"model\": slot.model_name,\n5977:             \"message\": message,\n5978:             \"done\": True,\n5979:             \"total_duration\": int(elapsed * 1e9),\n5980:             **ollama_counts(usage),\n5981:         })\n5982: \n5983:     # LLM path. Tool turns are buffered (see chat_completions for why).\n5984:     if stream and not tools_active:\n5985:         return Response(\n5986:             _ollama_stream_chat(slot, raw_messages, gen, t0),\n5987:             mimetype=\"application/x-ndjson\",\n5988:         )\n5989: \n5990:     try:\n5991:         text = slot.generate_llm(raw_messages, gen, usage=usage)\n5992:     except Exception as e:\n5993:         return jsonify({\"error\": explain_genai_error(e, slot)}), 500\n5994: \n5995:     elapsed = time.perf_counter() - t0\n5996:     ttft = (f\", TTFT {slot.last_ttft_ms:.0f}ms\"\n5997:             if slot.last_ttft_ms is not None else \"\")\n5998:     print(f\"{datetime.now():%H:%M:%S} -> [{slot.device_name}] [Ollama] \"\n5999:           f\"~{len(text.split())} tokens in {elapsed:.1f}s{ttft}\", flush=True)\n6000: \n6001:     message = {\"role\": \"assistant\", \"content\": text}\n6002:     if tools_active:\n6003:         raw_text = text\n6004:         text, tool_calls = parse_tool_calls(text, tools)\n6005:         _log_raw_tool_turn(slot, raw_text, tool_calls)\n6006:         message[\"content\"] = text\n6007:         if tool_calls:\n6008:             # Ollama shape: arguments are an object, not a JSON string.\n6009:             message[\"tool_calls\"] = [{\n6010:                 \"function\": {\n6011:                     \"name\": tc[\"function\"][\"name\"],\n6012:                     \"arguments\": json.loads(tc[\"function\"][\"arguments\"]),\n6013:                 }\n6014:             } for tc in tool_calls]\n6015:             print(f\"{datetime.now():%H:%M:%S} -> [{slot.device_name}] [Ollama] \"\n6016:                   f\"{len(tool_calls)} tool call(s): \"\n6017:                   f\"{', '.join(tc['function']['name'] for tc in tool_calls)}\",\n6018:                   flush=True)\n6019: \n6020:     final = {\n6021:         \"model\": slot.model_name,\n6022:         \"message\": message,\n6023:         \"done\": True,\n6024:         \"total_duration\": int(elapsed * 1e9),\n6025:         **ollama_counts(usage),\n6026:     }\n6027:     if stream:\n6028:         # tools + stream: emit the buffered result as a single ndjson line.\n6029:         return Response(json.dumps(final) + \"\\n\", mimetype=\"application/x-ndjson\")\n6030:     return jsonify(final)\n6031: \n6032: \n6033: def _ollama_stream_chat(slot, raw_messages, gen, t0):\n6034:     \"\"\"Ollama streaming: newline-delimited JSON (not SSE). Protocol layer over\n6035:     slot.stream_tokens() — a None marker after 120 s of silence aborts the\n6036:     stream, preserving this path's historical no-token timeout. The final\n6037:     frame's counts come from the runtime (ollama_counts); an aborted stream\n6038:     never exhausts the seam, so it falls back to the chunk count.\"\"\"\n6039:     token_count = 0\n6040:     usage = {}\n6041:     cancel = threading.Event()  # this request's token — see stream_tokens\n6042: \n6043:     try:\n6044:         for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\n6045:                                         tag=\"[Ollama] \", cancel=cancel, usage=usage):\n6046:             if token is None:\n6047:                 break\n6048:             if token_count == 0:\n6049:                 # Wall-clock TTFT: prefill is over when the first token lands.\n6050:                 slot.last_ttft_ms = (time.perf_counter() - t0) * 1000\n6051:             token_count += 1\n6052:             yield json.dumps({\n6053:                 \"model\": slot.model_name,\n6054:                 \"message\": {\"role\": \"assistant\", \"content\": token},\n6055:                 \"done\": False,\n6056:             }) + \"\\n\"\n6057: \n6058:         elapsed = time.perf_counter() - t0\n6059:         counts = ollama_counts(usage, token_count)\n6060:         tps = counts[\"eval_count\"] / elapsed if elapsed > 0 else 0\n6061: \n6062:         yield json.dumps({\n6063:             \"model\": slot.model_name,\n6064:             \"message\": {\"role\": \"assistant\", \"content\": \"\"},\n6065:             \"done\": True,\n6066:             \"total_duration\": int(elapsed * 1e9),\n6067:             **counts,\n6068:         }) + \"\\n\"\n6069:     finally:\n6070:         cancel.set()  # own token — see stream_tokens\n6071: \n6072:     ttft = (f\", TTFT {slot.last_ttft_ms:.0f}ms\" if token_count and\n6073:             slot.last_ttft_ms is not None else \"\")\n6074:     print(f\"{datetime.now():%H:%M:%S} -> [{slot.device_name}] [Ollama] \"\n6075:           f\"{counts['eval_count']} tokens in {elapsed:.1f}s ({tps:.1f} tok/s{ttft})\",\n6076:           flush=True)\n6077: \n6078: \n6079: @ollama_app.route(\"/api/generate\", methods=[\"POST\"])\n6080: def ollama_generate():\n6081:     \"\"\"Single-turn completion (no chat history).\"\"\"\n6082:     if overall_status() != \"ready\":\n6083:         return jsonify({\"error\": \"model not ready\"}), 503\n6084: \n6085:     body = request.get_json(silent=True) or {}\n6086:     prompt = body.get(\"prompt\", \"\")\n6087:     stream = body.get(\"stream\", True)\n6088:     requested_model = body.get(\"model\", \"\")\n6089:     max_tokens = body.get(\"options\", {}).get(\"num_predict\", 2048)\n6090:     temperature = body.get(\"options\", {}).get(\"temperature\", 0.0)\n6091: \n6092:     # Images in generate endpoint\n6093:     images_b64 = body.get(\"images\", [])\n6094:     has_images = bool(images_b64)\n6095: \n6096:     slot = _route_request(has_images, requested_model)\n6097:     if slot is None:\n6098:         return jsonify({\"error\": \"no model ready\"}), 503\n6099: \n6100:     try:\n6101:         slot.ensure_loaded()\n6102:     except Exception as e:\n6103:         return jsonify({\"error\": f\"Failed to reload model: {e}\"}), 500\n6104: \n6105:     gen = ovg.GenerationConfig()\n6106:     gen.max_new_tokens = max_tokens\n6107:     if temperature and temperature > 0.01:\n6108:         gen.do_sample = True\n6109:         gen.temperature = temperature\n6110:     else:\n6111:         gen.do_sample = False\n6112:         gen.top_k = 1\n6113:     _opts = body.get(\"options\", {})\n6114:     apply_penalties(gen,\n6115:                     repetition=_opts.get(\"repeat_penalty\"),\n6116:                     frequency=_opts.get(\"frequency_penalty\"),\n6117:                     presence=_opts.get(\"presence_penalty\"))\n6118:     apply_seed(gen, _opts.get(\"seed\"))\n6119: \n6120:     t0 = time.perf_counter()\n6121:     usage = {}  # filled by the generate call; see ollama_counts\n6122: \n6123:     # VLM with images\n6124:     if has_images and slot.model_type == \"vlm\":\n6125:         img_tensors = []\n6126:         for b64 in images_b64:\n6127:             img = load_image(f\"data:image/jpeg;base64,{b64}\", max_dim)\n6128:             img_tensors.append(pil_to_tensor(img, max_dim))\n6129:         try:\n6130:             text = slot.generate_vlm(prompt, img_tensors, gen, usage=usage)\n6131:         except Exception as e:\n6132:             return jsonify({\"error\": str(e)}), 500\n6133:         elapsed = time.perf_counter() - t0\n6134:         return jsonify({\n6135:             \"model\": slot.model_name,\n6136:             \"response\": text,\n6137:             \"done\": True,\n6138:             \"total_duration\": int(elapsed * 1e9),\n6139:             **ollama_counts(usage),\n6140:         })\n6141: \n6142:     if has_images and slot.model_type == \"llm\":\n6143:         return jsonify({\"error\": \"model does not support images\"}), 400\n6144: \n6145:     # Text-only generate → wrap as single-turn chat\n6146:     raw_messages = [{\"role\": \"user\", \"content\": prompt}]\n6147: \n6148:     if stream and slot.model_type == \"llm\":\n6149:         return Response(\n6150:             _ollama_stream_generate(slot, raw_messages, gen, t0),\n6151:             mimetype=\"application/x-ndjson\",\n6152:         )\n6153: \n6154:     # Non-streaming\n6155:     if slot.model_type == \"vlm\":\n6156:         try:\n6157:             text = slot.generate_vlm(prompt, [], gen, usage=usage)\n6158:         except Exception as e:\n6159:             return jsonify({\"error\": str(e)}), 500\n6160:     else:\n6161:         try:\n6162:             text = slot.generate_llm(raw_messages, gen, usage=usage)\n6163:         except Exception as e:\n6164:             return jsonify({\"error\": str(e)}), 500\n6165: \n6166:     elapsed = time.perf_counter() - t0\n6167:     return jsonify({\n6168:         \"model\": slot.model_name,\n6169:         \"response\": text,\n6170:         \"done\": True,\n6171:         \"total_duration\": int(elapsed * 1e9),\n6172:         **ollama_counts(usage),\n6173:     })\n6174: \n6175: \n6176: def _ollama_stream_generate(slot, raw_messages, gen, t0):\n6177:     \"\"\"Ollama /api/generate streaming. Protocol layer over slot.stream_tokens();\n6178:     None after 120 s of silence aborts (historical behavior, no TTFT here).\n6179:     Counts as in _ollama_stream_chat: runtime's own, chunk count on abort.\"\"\"\n6180:     token_count = 0\n6181:     usage = {}\n6182:     cancel = threading.Event()  # this request's token — see stream_tokens\n6183: \n6184:     try:\n6185:         for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\n6186:                                         tag=\"[Ollama] \", cancel=cancel, usage=usage):\n6187:             if token is None:\n6188:                 break\n6189:             token_count += 1\n6190:             yield json.dumps({\n6191:                 \"model\": slot.model_name,\n6192:                 \"response\": token,\n6193:                 \"done\": False,\n6194:             }) + \"\\n\"\n6195: \n6196:         elapsed = time.perf_counter() - t0\n6197:         yield json.dumps({\n6198:             \"model\": slot.model_name,\n6199:             \"response\": \"\",\n6200:             \"done\": True,\n6201:             \"total_duration\": int(elapsed * 1e9),\n6202:             **ollama_counts(usage, token_count),\n6203:         }) + \"\\n\"\n6204:     finally:\n6205:         cancel.set()  # own token — see stream_tokens\n6206: \n6207: \n6208: # Stubs — clients expect these to exist\n6209: @ollama_app.route(\"/api/pull\", methods=[\"POST\"])\n6210: def ollama_pull():\n6211:     \"\"\"Stub: models are installed on disk, not pulled — claim success so\n6212:     clients that pull-before-chat don't refuse to proceed.\"\"\"\n6213:     return jsonify({\"status\": \"success\"})\n6214: \n6215: \n6216: @ollama_app.route(\"/api/delete\", methods=[\"DELETE\"])\n6217: def ollama_delete():\n6218:     \"\"\"Stub: never delete a model directory on an API call.\"\"\"\n6219:     return \"\", 200\n6220: \n6221: \n6222: @ollama_app.route(\"/api/copy\", methods=[\"POST\"])\n6223: def ollama_copy():\n6224:     \"\"\"Stub: model management is the filesystem's job here.\"\"\"\n6225:     return \"\", 200\n6226: \n6227: \n6228: @ollama_app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n6229: def ollama_v1_chat_completions():\n6230:     \"\"\"Copilot Chat 0.53+ sends actual chat via /v1/chat/completions on the\n6231:     Ollama port rather than /api/chat — delegate to the same handler.\"\"\"\n6232:     return chat_completions()\n6233: \n6234: \n6235: # ---------------------------------------------------------------------------\n6236: # Startup\n6237: # ---------------------------------------------------------------------------\n6238: \n6239: class _ExclusiveThreadedWSGIServer(ThreadedWSGIServer):\n6240:     \"\"\"Exclusive on the port, and listening on IPv4 *and* IPv6.\"\"\"\n6241: \n6242:     def server_bind(self):\n6243:         \"\"\"Bind with SO_EXCLUSIVEADDRUSE and dual-stack IPv6 — each block\n6244:         below states the failure it prevents (port splitting; the ~2s\n6245:         localhost-IPv6 tax).\"\"\"\n6246:         if hasattr(socket, \"SO_EXCLUSIVEADDRUSE\"):\n6247:             # Werkzeug enables SO_REUSEADDR by default. On Windows that permits\n6248:             # a later, more-specific bind to split traffic on the same port.\n6249:             self.allow_reuse_address = False\n6250:             self.socket.setsockopt(\n6251:                 socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1\n6252:             )\n6253:         if self.socket.family == socket.AF_INET6 and hasattr(socket, \"IPV6_V6ONLY\"):\n6254:             # Serve both families from one socket. This is not a nicety: on\n6255:             # Windows getaddrinfo(\"localhost\") returns ::1 FIRST, so against an\n6256:             # IPv4-only listener every localhost client attempts IPv6, waits for\n6257:             # the connect to fail, and only then falls back to 127.0.0.1.\n6258:             # [OBSERVED 2026-08-18] Windows 11 + Python urllib (Arc B60 box):\n6259:             # 2.05 s per request via localhost vs 0.015 s via 127.0.0.1 — a\n\n(Showing lines 5720-6259 of 7199. Use offset=6260 to continue.)\n</content>",
+            "metadata": {
+              "preview": "# Ollama-compatible API (port 11434)\n# ---------------------------------------------------------------------------\n\nollama_app = Flask(\"NoLlama-Ollama\")\nollama_app.config[\"MAX_CONTENT_LENGTH\"] = MAX_REQUEST_BYTES\n\n\n@ollama_app.before_request\ndef _debug_ollama():\n    \"\"\"Tag --debug dumps from the Ollama-port app (see _log_request).\"\"\"\n    _log_request(\"Ollama\")\n\n\n@ollama_app.route(\"/\")\ndef ollama_health():\n    \"\"\"The exact plain-text string Ollama serves at / — clients (and our own\n    _identify_ollama) probe for it verbatim.\"\"\"\n    return \"Ollama is running\"\n\n",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "# Ollama-compatible API (port 11434)\n# ---------------------------------------------------------------------------\n\nollama_app = Flask(\"NoLlama-Ollama\")\nollama_app.config[\"MAX_CONTENT_LENGTH\"] = MAX_REQUEST_BYTES\n\n\n@ollama_app.before_request\ndef _debug_ollama():\n    \"\"\"Tag --debug dumps from the Ollama-port app (see _log_request).\"\"\"\n    _log_request(\"Ollama\")\n\n\n@ollama_app.route(\"/\")\ndef ollama_health():\n    \"\"\"The exact plain-text string Ollama serves at / — clients (and our own\n    _identify_ollama) probe for it verbatim.\"\"\"\n    return \"Ollama is running\"\n\n\n@ollama_app.route(\"/api/version\", methods=[\"GET\"])\ndef ollama_version():\n    \"\"\"Two callers, two answers. --vscode-compat gets a plausible Ollama\n    version because VS Code validates the field (see VSCODE_OLLAMA_VERSION);\n    everyone else gets our real version, prefixed so no client mistakes us\n    for Ollama. It used to report a hardcoded \"nollama-0.1.0\" here, which\n    stopped being true a long time ago.\n    \"\"\"\n    version = VSCODE_OLLAMA_VERSION if vscode_compat else f\"nollama-{__version__}\"\n    return jsonify({\"version\": version})\n\n\n@ollama_app.route(\"/api/embed\", methods=[\"POST\"])\ndef ollama_embed():\n    \"\"\"Ollama batch embeddings. See _ollama_embed_body for the wire shape.\"\"\"\n    return _ollama_embed_body()\n\n\n@ollama_app.route(\"/api/embeddings\", methods=[\"POST\"])\ndef ollama_embeddings_legacy():\n    \"\"\"Legacy single-vector embeddings. See _ollama_embeddings_legacy_body.\"\"\"\n    return _ollama_embeddings_legacy_body()\n\n\n@ollama_app.route(\"/api/tags\", methods=[\"GET\"])\ndef ollama_tags():\n    \"\"\"Ollama's model list. Names are bare (no @DEVICE): Ollama clients echo\n    the name straight back in requests, and Copilot's picker shows it.\"\"\"\n    models = []\n    for slot in (primary, secondary):\n        if slot and slot.status == \"ready\":\n            models.append({\n                \"name\": slot.model_name,\n                \"model\": slot.model_name,\n                \"size\": slot.info.get(\"size\", 0),\n                \"details\": {\n                    \"family\": slot.model_name.split(\"-\")[0],\n                    \"parameter_size\": \"\",\n                    \"quantization_level\": \"int4\",\n                },\n            })\n    if embed_slot and embed_slot.status == \"ready\":\n        # A RAG client looks its embedding model up in this list by a name it\n        # has hard-coded, and downloads it from ollama.com when the name is\n        # absent — so --embed-name exists to make that string match.\n        models.append({\n            \"name\": embed_slot.model_name,\n            \"model\": embed_slot.model_name,\n            \"size\": 0,\n            \"details\": {\n                \"family\": \"bert\",\n                \"parameter_size\": \"\",\n                \"quantization_level\": \"\",\n            },\n        })\n    return jsonify({\"models\": models})\n\n\n@ollama_app.route(\"/api/show\", methods=[\"POST\"])\ndef ollama_show():\n    \"\"\"Per-model metadata; the capabilities list is the load-bearing part —\n    'tools' only on GPU/CPU slots so Copilot won't offer NPU models for\n    agent mode (inline comments below carry the client quirks).\"\"\"\n    body = request.get_json(silent=True) or {}\n    model_name = body.get(\"model\", \"\")\n\n    model_info = {}\n    # Copilot Chat uses `general.basename` to label models in the picker, but\n    # it prefers the name returned by /api/tags. Echo back what we returned there\n    # so the picker shows the same name the user sees in /api/tags.\n    if request.headers.get(\"User-Agent\", \"\").startswith(\"GitHubCopilotChat/\"):\n        model_info[\"general.basename\"] = model_name\n\n    for slot in (primary, secondary):\n        if slot and slot.model_name == model_name:\n            # Only advertise `tools` for GPU/iGPU slots — tool calling is a\n            # GPU-only feature, so NPU/CPU models show as completion-only and\n            # Copilot won't offer them for agent (tool) mode.\n            caps = [\"completion\"] + ([\"tools\"] if _tools_supported(slot) else [])\n            return jsonify({\n                \"model\": model_name,\n                \"details\": {\n                    \"family\": model_name.split(\"-\")[0],\n                    \"parameter_size\": \"\",\n                    \"quantization_level\": \"int4\",\n                },\n                \"model_info\": model_info,\n                \"capabilities\": caps,\n            })\n    if embed_slot and embed_slot.status == \"ready\" and embed_slot.model_name == model_name:\n        # \"embedding\", never \"completion\": a client that reads this list\n        # decides from it whether the model can answer a chat request, and\n        # this one cannot. Ollama reports the same single capability.\n        return jsonify({\n            \"model\": model_name,\n            \"details\": {\"family\": \"bert\", \"parameter_size\": \"\",\n                        \"quantization_level\": \"\"},\n            \"model_info\": model_info,\n            \"capabilities\": [\"embedding\"],\n        })\n    # Unknown model — we can't confirm it's on a GPU, so don't claim tools.\n    return jsonify({\"model\": model_name, \"details\": {}, \"model_info\": model_info,\n                    \"capabilities\": [\"completion\"]})\n\n\n@ollama_app.route(\"/api/chat\", methods=[\"POST\"])\ndef ollama_chat():\n    \"\"\"Ollama chat endpoint — translates Ollama message shape (images[] as\n    bare base64, options.num_predict/temperature) into the internal one and\n    mirrors chat_completions' flow; docs/request-flow.mmd maps both. Kept\n    separate rather than adapted onto chat_completions: the response framing\n    (ndjson vs SSE, arguments-as-object) differs at every exit point.\n    \"\"\"\n    if overall_status() != \"ready\":\n        return jsonify({\"error\": \"model not ready\"}), 503\n\n    body = request.get_json(silent=True) or {}\n    ollama_messages = body.get(\"messages\", [])\n    stream = body.get(\"stream\", True)  # Ollama defaults to streaming\n    requested_model = body.get(\"model\", \"\")\n\n    max_tokens = body.get(\"options\", {}).get(\"num_predict\", 2048)\n    temperature = body.get(\"options\", {}).get(\"temperature\", 0.0)\n    tools = body.get(\"tools\") or []\n\n    # Translate Ollama messages to internal format\n    has_images = False\n    internal_messages = []\n    for msg in ollama_messages:\n        role = msg.get(\"role\", \"user\")\n        content = msg.get(\"content\") or \"\"  # explicit null is legal, see parse_messages\n        msg_images = msg.get(\"images\", [])\n\n        if msg_images:\n            has_images = True\n            blocks = [{\"type\": \"text\", \"text\": content}]\n            for img_b64 in msg_images:\n                blocks.append({\n                    \"type\": \"image_url\",\n                    \"image_url\": {\"url\": f\"data:image/jpeg;base64,{img_b64}\"},\n                })\n            internal_messages.append({\"role\": role, \"content\": blocks})\n        else:\n            internal_messages.append({\"role\": role, \"content\": content})\n\n    # Route to device\n    slot = _route_request(has_images, requested_model)\n    if slot is None:\n        return jsonify({\"error\": \"no model ready\"}), 503\n\n    # Tool calling is GPU/iGPU-only (see chat_completions). Only on a GPU slot do\n    # we render tool specs into the prompt; on NPU/CPU we ignore `tools`.\n    tools_active = bool(tools) and _tools_supported(slot)\n    if tools_active:\n        # Render tool specs + prior calls into the prompt. Images ride along\n        # untouched — a screenshot plus tool specs is a legitimate agent turn\n        # on a VLM slot.\n        internal_messages = prepare_messages_for_tools(ollama_messages, tools)\n    elif tools:\n        print(f\"{datetime.now():%H:%M:%S} -- [{slot.device_name}] [Ollama] \"\n              f\"tools ignored (GPU-only feature)\", flush=True)\n\n    # Parse through same pipeline as OpenAI\n    try:\n        text_prompt, images, raw_messages = parse_messages(internal_messages, max_dim)\n    except Exception as e:\n        return jsonify({\"error\": str(e)}), 400\n\n    if has_images and slot.model_type == \"llm\":\n        return jsonify({\"error\": f\"model '{slot.model_name}' does not support images\"}), 400\n\n    try:\n        slot.ensure_loaded()\n    except Exception as e:\n        return jsonify({\"error\": f\"Failed to reload model: {e}\"}), 500\n\n    # Capture a big agent prompt so the next startup can pre-warm it (no-op\n    # unless --prewarm is set). Mirrors the OpenAI path at chat_completions —\n    # clients on the plain Ollama API (pre-0.53 Copilot, Open WebUI, ...)\n    # reach us through this handler, not /v1. VLM slots prefix-cache too.\n    _maybe_capture_prewarm(raw_messages)\n\n    # Build generation config\n    gen = ovg.GenerationConfig()\n    gen.max_new_tokens = max_tokens\n    if temperature and temperature > 0.01:\n        gen.do_sample = True\n        gen.temperature = temperature\n    else:\n        gen.do_sample = False\n        gen.top_k = 1\n    _opts = body.get(\"options\", {})\n    apply_penalties(gen,\n                    repetition=_opts.get(\"repeat_penalty\"),\n                    frequency=_opts.get(\"frequency_penalty\"),\n                    presence=_opts.get(\"presence_penalty\"))\n    apply_seed(gen, _opts.get(\"seed\"))\n\n    print(f\"\\n{datetime.now():%H:%M:%S} <- [{slot.device_name}] [Ollama] \"\n          f\"{'image, ' if has_images else ''}{len(text_prompt)} chars\"\n          f\"{' (stream)' if stream else ''}\", flush=True)\n\n    t0 = time.perf_counter()\n    usage = {}  # filled by the generate call; see ollama_counts\n\n    # VLM path (no streaming)\n    if slot.model_type == \"vlm\":\n        try:\n            text = slot.generate_vlm(text_prompt, images, gen, usage=usage)\n        except Exception as e:\n            return jsonify({\"error\": str(e)}), 500\n\n        elapsed = time.perf_counter() - t0\n        print(f\"{datetime.now():%H:%M:%S} -> [{slot.device_name}] [Ollama] \"\n              f\"{len(text)} chars in {elapsed:.1f}s\", flush=True)\n\n        message = {\"role\": \"assistant\", \"content\": text}\n        if tools_active:\n            raw_text = text\n            text, tool_calls = parse_tool_calls(text, tools)\n            _log_raw_tool_turn(slot, raw_text, tool_calls)\n            message[\"content\"] = text\n            if tool_calls:\n                # Ollama shape: arguments are an object, not a JSON string.\n                message[\"tool_calls\"] = [{\n                    \"function\": {\n                        \"name\": tc[\"function\"][\"name\"],\n                        \"arguments\": json.loads(tc[\"function\"][\"arguments\"]),\n                    }\n                } for tc in tool_calls]\n                print(f\"{datetime.now():%H:%M:%S} -> [{slot.device_name}] [Ollama] \"\n                      f\"{len(tool_calls)} tool call(s): \"\n                      f\"{', '.join(tc['function']['name'] for tc in tool_calls)}\",\n                      flush=True)\n\n        return jsonify({\n            \"model\": slot.model_name,\n            \"message\": message,\n            \"done\": True,\n            \"total_duration\": int(elapsed * 1e9),\n            **ollama_counts(usage),\n        })\n\n    # LLM path. Tool turns are buffered (see chat_completions for why).\n    if stream and not tools_active:\n        return Response(\n            _ollama_stream_chat(slot, raw_messages, gen, t0),\n            mimetype=\"application/x-ndjson\",\n        )\n\n    try:\n        text = slot.generate_llm(raw_messages, gen, usage=usage)\n    except Exception as e:\n        return jsonify({\"error\": explain_genai_error(e, slot)}), 500\n\n    elapsed = time.perf_counter() - t0\n    ttft = (f\", TTFT {slot.last_ttft_ms:.0f}ms\"\n            if slot.last_ttft_ms is not None else \"\")\n    print(f\"{datetime.now():%H:%M:%S} -> [{slot.device_name}] [Ollama] \"\n          f\"~{len(text.split())} tokens in {elapsed:.1f}s{ttft}\", flush=True)\n\n    message = {\"role\": \"assistant\", \"content\": text}\n    if tools_active:\n        raw_text = text\n        text, tool_calls = parse_tool_calls(text, tools)\n        _log_raw_tool_turn(slot, raw_text, tool_calls)\n        message[\"content\"] = text\n        if tool_calls:\n            # Ollama shape: arguments are an object, not a JSON string.\n            message[\"tool_calls\"] = [{\n                \"function\": {\n                    \"name\": tc[\"function\"][\"name\"],\n                    \"arguments\": json.loads(tc[\"function\"][\"arguments\"]),\n                }\n            } for tc in tool_calls]\n            print(f\"{datetime.now():%H:%M:%S} -> [{slot.device_name}] [Ollama] \"\n                  f\"{len(tool_calls)} tool call(s): \"\n                  f\"{', '.join(tc['function']['name'] for tc in tool_calls)}\",\n                  flush=True)\n\n    final = {\n        \"model\": slot.model_name,\n        \"message\": message,\n        \"done\": True,\n        \"total_duration\": int(elapsed * 1e9),\n        **ollama_counts(usage),\n    }\n    if stream:\n        # tools + stream: emit the buffered result as a single ndjson line.\n        return Response(json.dumps(final) + \"\\n\", mimetype=\"application/x-ndjson\")\n    return jsonify(final)\n\n\ndef _ollama_stream_chat(slot, raw_messages, gen, t0):\n    \"\"\"Ollama streaming: newline-delimited JSON (not SSE). Protocol layer over\n    slot.stream_tokens() — a None marker after 120 s of silence aborts the\n    stream, preserving this path's historical no-token timeout. The final\n    frame's counts come from the runtime (ollama_counts); an aborted stream\n    never exhausts the seam, so it falls back to the chunk count.\"\"\"\n    token_count = 0\n    usage = {}\n    cancel = threading.Event()  # this request's token — see stream_tokens\n\n    try:\n        for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\n                                        tag=\"[Ollama] \", cancel=cancel, usage=usage):\n            if token is None:\n                break\n            if token_count == 0:\n                # Wall-clock TTFT: prefill is over when the first token lands.\n                slot.last_ttft_ms = (time.perf_counter() - t0) * 1000\n            token_count += 1\n            yield json.dumps({\n                \"model\": slot.model_name,\n                \"message\": {\"role\": \"assistant\", \"content\": token},\n                \"done\": False,\n            }) + \"\\n\"\n\n        elapsed = time.perf_counter() - t0\n        counts = ollama_counts(usage, token_count)\n        tps = counts[\"eval_count\"] / elapsed if elapsed > 0 else 0\n\n        yield json.dumps({\n            \"model\": slot.model_name,\n            \"message\": {\"role\": \"assistant\", \"content\": \"\"},\n            \"done\": True,\n            \"total_duration\": int(elapsed * 1e9),\n            **counts,\n        }) + \"\\n\"\n    finally:\n        cancel.set()  # own token — see stream_tokens\n\n    ttft = (f\", TTFT {slot.last_ttft_ms:.0f}ms\" if token_count and\n            slot.last_ttft_ms is not None else \"\")\n    print(f\"{datetime.now():%H:%M:%S} -> [{slot.device_name}] [Ollama] \"\n          f\"{counts['eval_count']} tokens in {elapsed:.1f}s ({tps:.1f} tok/s{ttft})\",\n          flush=True)\n\n\n@ollama_app.route(\"/api/generate\", methods=[\"POST\"])\ndef ollama_generate():\n    \"\"\"Single-turn completion (no chat history).\"\"\"\n    if overall_status() != \"ready\":\n        return jsonify({\"error\": \"model not ready\"}), 503\n\n    body = request.get_json(silent=True) or {}\n    prompt = body.get(\"prompt\", \"\")\n    stream = body.get(\"stream\", True)\n    requested_model = body.get(\"model\", \"\")\n    max_tokens = body.get(\"options\", {}).get(\"num_predict\", 2048)\n    temperature = body.get(\"options\", {}).get(\"temperature\", 0.0)\n\n    # Images in generate endpoint\n    images_b64 = body.get(\"images\", [])\n    has_images = bool(images_b64)\n\n    slot = _route_request(has_images, requested_model)\n    if slot is None:\n        return jsonify({\"error\": \"no model ready\"}), 503\n\n    try:\n        slot.ensure_loaded()\n    except Exception as e:\n        return jsonify({\"error\": f\"Failed to reload model: {e}\"}), 500\n\n    gen = ovg.GenerationConfig()\n    gen.max_new_tokens = max_tokens\n    if temperature and temperature > 0.01:\n        gen.do_sample = True\n        gen.temperature = temperature\n    else:\n        gen.do_sample = False\n        gen.top_k = 1\n    _opts = body.get(\"options\", {})\n    apply_penalties(gen,\n                    repetition=_opts.get(\"repeat_penalty\"),\n                    frequency=_opts.get(\"frequency_penalty\"),\n                    presence=_opts.get(\"presence_penalty\"))\n    apply_seed(gen, _opts.get(\"seed\"))\n\n    t0 = time.perf_counter()\n    usage = {}  # filled by the generate call; see ollama_counts\n\n    # VLM with images\n    if has_images and slot.model_type == \"vlm\":\n        img_tensors = []\n        for b64 in images_b64:\n            img = load_image(f\"data:image/jpeg;base64,{b64}\", max_dim)\n            img_tensors.append(pil_to_tensor(img, max_dim))\n        try:\n            text = slot.generate_vlm(prompt, img_tensors, gen, usage=usage)\n        except Exception as e:\n            return jsonify({\"error\": str(e)}), 500\n        elapsed = time.perf_counter() - t0\n        return jsonify({\n            \"model\": slot.model_name,\n            \"response\": text,\n            \"done\": True,\n            \"total_duration\": int(elapsed * 1e9),\n            **ollama_counts(usage),\n        })\n\n    if has_images and slot.model_type == \"llm\":\n        return jsonify({\"error\": \"model does not support images\"}), 400\n\n    # Text-only generate → wrap as single-turn chat\n    raw_messages = [{\"role\": \"user\", \"content\": prompt}]\n\n    if stream and slot.model_type == \"llm\":\n        return Response(\n            _ollama_stream_generate(slot, raw_messages, gen, t0),\n            mimetype=\"application/x-ndjson\",\n        )\n\n    # Non-streaming\n    if slot.model_type == \"vlm\":\n        try:\n            text = slot.generate_vlm(prompt, [], gen, usage=usage)\n        except Exception as e:\n            return jsonify({\"error\": str(e)}), 500\n    else:\n        try:\n            text = slot.generate_llm(raw_messages, gen, usage=usage)\n        except Exception as e:\n            return jsonify({\"error\": str(e)}), 500\n\n    elapsed = time.perf_counter() - t0\n    return jsonify({\n        \"model\": slot.model_name,\n        \"response\": text,\n        \"done\": True,\n        \"total_duration\": int(elapsed * 1e9),\n        **ollama_counts(usage),\n    })\n\n\ndef _ollama_stream_generate(slot, raw_messages, gen, t0):\n    \"\"\"Ollama /api/generate streaming. Protocol layer over slot.stream_tokens();\n    None after 120 s of silence aborts (historical behavior, no TTFT here).\n    Counts as in _ollama_stream_chat: runtime's own, chunk count on abort.\"\"\"\n    token_count = 0\n    usage = {}\n    cancel = threading.Event()  # this request's token — see stream_tokens\n\n    try:\n        for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\n                                        tag=\"[Ollama] \", cancel=cancel, usage=usage):\n            if token is None:\n                break\n            token_count += 1\n            yield json.dumps({\n                \"model\": slot.model_name,\n                \"response\": token,\n                \"done\": False,\n            }) + \"\\n\"\n\n        elapsed = time.perf_counter() - t0\n        yield json.dumps({\n            \"model\": slot.model_name,\n            \"response\": \"\",\n            \"done\": True,\n            \"total_duration\": int(elapsed * 1e9),\n            **ollama_counts(usage, token_count),\n        }) + \"\\n\"\n    finally:\n        cancel.set()  # own token — see stream_tokens\n\n\n# Stubs — clients expect these to exist\n@ollama_app.route(\"/api/pull\", methods=[\"POST\"])\ndef ollama_pull():\n    \"\"\"Stub: models are installed on disk, not pulled — claim success so\n    clients that pull-before-chat don't refuse to proceed.\"\"\"\n    return jsonify({\"status\": \"success\"})\n\n\n@ollama_app.route(\"/api/delete\", methods=[\"DELETE\"])\ndef ollama_delete():\n    \"\"\"Stub: never delete a model directory on an API call.\"\"\"\n    return \"\", 200\n\n\n@ollama_app.route(\"/api/copy\", methods=[\"POST\"])\ndef ollama_copy():\n    \"\"\"Stub: model management is the filesystem's job here.\"\"\"\n    return \"\", 200\n\n\n@ollama_app.route(\"/v1/chat/completions\", methods=[\"POST\"])\ndef ollama_v1_chat_completions():\n    \"\"\"Copilot Chat 0.53+ sends actual chat via /v1/chat/completions on the\n    Ollama port rather than /api/chat — delegate to the same handler.\"\"\"\n    return chat_completions()\n\n\n# ---------------------------------------------------------------------------\n# Startup\n# ---------------------------------------------------------------------------\n\nclass _ExclusiveThreadedWSGIServer(ThreadedWSGIServer):\n    \"\"\"Exclusive on the port, and listening on IPv4 *and* IPv6.\"\"\"\n\n    def server_bind(self):\n        \"\"\"Bind with SO_EXCLUSIVEADDRUSE and dual-stack IPv6 — each block\n        below states the failure it prevents (port splitting; the ~2s\n        localhost-IPv6 tax).\"\"\"\n        if hasattr(socket, \"SO_EXCLUSIVEADDRUSE\"):\n            # Werkzeug enables SO_REUSEADDR by default. On Windows that permits\n            # a later, more-specific bind to split traffic on the same port.\n            self.allow_reuse_address = False\n            self.socket.setsockopt(\n                socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1\n            )\n        if self.socket.family == socket.AF_INET6 and hasattr(socket, \"IPV6_V6ONLY\"):\n            # Serve both families from one socket. This is not a nicety: on\n            # Windows getaddrinfo(\"localhost\") returns ::1 FIRST, so against an\n            # IPv4-only listener every localhost client attempts IPv6, waits for\n            # the connect to fail, and only then falls back to 127.0.0.1.\n            # [OBSERVED 2026-08-18] Windows 11 + Python urllib (Arc B60 box):\n            # 2.05 s per request via localhost vs 0.015 s via 127.0.0.1 — a",
+                "lineStart": 5720,
+                "lineEnd": 6259,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795341434793,
+              "end": 1795341434819
+            }
+          },
+          "id": "prt_202b03fa4001H7uIi6jfxM5SpX",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afe68a001ID0t7qHlHAj4ud"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-finish",
+          "tokens": {
+            "total": 16782,
+            "input": 3408,
+            "output": 1334,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 12040
+            }
+          },
+          "cost": 0,
+          "id": "prt_202b040680012ri1cTKKJZmBR0",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202afe68a001ID0t7qHlHAj4ud"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_202afa415001H0247UBgTBN0U7",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 29986,
+          "input": 13693,
+          "output": 850,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 15443
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795341435139,
+          "completed": 1795341466237
+        },
+        "finish": "tool-calls",
+        "id": "msg_202b041030011QKbBa89Z9R2yh",
+        "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur"
+      },
+      "parts": [
+        {
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-start",
+          "id": "prt_202b0833f001eFEPrWNWc7DY7X",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202b041030011QKbBa89Z9R2yh"
+        },
+        {
+          "type": "reasoning",
+          "text": "I have all the route information now. Let me verify a few things:\n\n1. No `errorhandler` with URL rules - confirmed via grep (no matches for errorhandler).\n2. No `add_url_rule` or `Blueprint` - confirmed via grep.\n3. The two Flask app instances: `app` (line 4688) and `ollama_app` (line 5723).\n\nLet me double-check that there are no routes defined via `.get(`, `.post(` etc. on these app objects. My earlier grep for `@.*\\.route|register_url|...` didn't catch `@app.get` style. Let me search specifically for `@app.get`, `@app.post`, etc. and `@ollama_app.get/post/...` and also confirm no `errorhandler`. Actually my second grep pattern was `@.*\\.route|...` which would match `@app.get` only if there's `.route`. Let me do a targeted search to be safe, plus check for any other Flask instances or `route(` calls and `errorhandler`.\n\nLet me also confirm whether the routes are registered anywhere in helper functions or in other Python files. The grep for `@app.route` across all .py files returned only nollama.py matches (9 on `app`). And `@ollama_app.route` (12 matches) all in nollama.py.\n\nLet me do one more verification search to be thorough: search for `errorhandler`, `add_url_rule`, `Blueprint`, `@app.get`, `@app.post`, etc. explicitly, and check for any `.route(` not preceded by `@` (imperative) or second app instances.\n\nActually, I already have strong coverage. Let me run a couple targeted greps to be fully certain about:\n- `errorhandler`\n- `add_url_rule`\n- `Blueprint`\n- `@app.get|@app.post|@app.put|@app.delete|@app.patch`\n- `@ollama_app.get|post|...`\n- any `route(` that isn't `@...route` (imperative registration)\n\nLet me also verify the line 4688 app definition and check if there's a `url_map` / second app. Let me also double check whether there might be routes registered via `app.view_functions` manipulation. I'll grep for `.route(` broadly and `before_request`/`after_request` (not routes, but good to know).\n\nLet me run the verification greps.",
+          "time": {
+            "start": 1795341452096,
+            "end": 1795341461661
+          },
+          "id": "prt_202b0834000176kdQaUrOt7Tvy",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202b041030011QKbBa89Z9R2yh"
+        },
+        {
+          "type": "text",
+          "text": "I have all routes mapped. Let me run targeted verification greps to be certain I haven't missed any imperative registration, `errorhandler`, `Blueprint`, `add_url_rule`, or the shorthand decorators `@app.get/post/...` on either app instance, and check whether routes exist in other Python files.",
+          "time": {
+            "start": 1795341461664,
+            "end": 1795341465765
+          },
+          "id": "prt_202b0a8a0001KVgvH6OlxszxPL",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202b041030011QKbBa89Z9R2yh"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_8qqrfvsq",
+          "state": {
+            "status": "completed",
+            "input": {
+              "include": "*.py",
+              "pattern": "errorhandler|add_url_rule|Blueprint|register_url_rule|\\.route\\(|@app\\.(get|post|put|delete|patch|head|options)|@ollama_app\\.(get|post|put|delete|patch|head|options)"
+            },
+            "output": "Found 21 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 5212: @app.route(\"/\")\n\n  Line 5218: @app.route(\"/health\", methods=[\"GET\"])\n\n  Line 5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n\n  Line 5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n\n  Line 5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n\n  Line 5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n\n  Line 5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n\n  Line 5733: @ollama_app.route(\"/\")\n\n  Line 5740: @ollama_app.route(\"/api/version\", methods=[\"GET\"])\n\n  Line 5752: @ollama_app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5758: @ollama_app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5764: @ollama_app.route(\"/api/tags\", methods=[\"GET\"])\n\n  Line 5798: @ollama_app.route(\"/api/show\", methods=[\"POST\"])\n\n  Line 5845: @ollama_app.route(\"/api/chat\", methods=[\"POST\"])\n\n  Line 6079: @ollama_app.route(\"/api/generate\", methods=[\"POST\"])\n\n  Line 6209: @ollama_app.route(\"/api/pull\", methods=[\"POST\"])\n\n  Line 6216: @ollama_app.route(\"/api/delete\", methods=[\"DELETE\"])\n\n  Line 6222: @ollama_app.route(\"/api/copy\", methods=[\"POST\"])\n\n  Line 6228: @ollama_app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n",
+            "metadata": {
+              "matches": 21,
+              "truncated": false
+            },
+            "title": "errorhandler|add_url_rule|Blueprint|register_url_rule|\\.route\\(|@app\\.(get|post|put|delete|patch|head|options)|@ollama_app\\.(get|post|put|delete|patch|head|options)",
+            "time": {
+              "start": 1795341464038,
+              "end": 1795341464134
+            }
+          },
+          "id": "prt_202b0b1e00017xzuBuIBuByOb1",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202b041030011QKbBa89Z9R2yh"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_ig4xb154",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "route\\(|add_url_rule|errorhandler|\\.before_request|\\.after_request|view_functions|url_map",
+              "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py"
+            },
+            "output": "Found 32 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\archive\\WEB-UI-PLAN.md:\n  Line 23: @app.route('/')\n\n  Line 284: @app.route('/')\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\archive\\OLLAMA-API-PLAN.md:\n  Line 204: @app.route('/api/chat', methods=['POST'])\n\n  Line 205: @app.route('/api/generate', methods=['POST'])\n\n  Line 206: @app.route('/api/tags', methods=['GET'])\n\n  Line 267: @ollama_app.route('/api/chat', methods=['POST'])\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 4882:     def route(pieces):\n\n  Line 4908:             for f in route(splitter.feed(token)):\n\n  Line 4923:         yield from route(splitter.close())\n\n  Line 5202: @app.before_request\n\n  Line 5212: @app.route(\"/\")\n\n  Line 5218: @app.route(\"/health\", methods=[\"GET\"])\n\n  Line 5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n\n  Line 5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n\n  Line 5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n\n  Line 5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n\n  Line 5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n\n  Line 5727: @ollama_app.before_request\n\n  Line 5733: @ollama_app.route(\"/\")\n\n  Line 5740: @ollama_app.route(\"/api/version\", methods=[\"GET\"])\n\n  Line 5752: @ollama_app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5758: @ollama_app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5764: @ollama_app.route(\"/api/tags\", methods=[\"GET\"])\n\n  Line 5798: @ollama_app.route(\"/api/show\", methods=[\"POST\"])\n\n  Line 5845: @ollama_app.route(\"/api/chat\", methods=[\"POST\"])\n\n  Line 6079: @ollama_app.route(\"/api/generate\", methods=[\"POST\"])\n\n  Line 6209: @ollama_app.route(\"/api/pull\", methods=[\"POST\"])\n\n  Line 6216: @ollama_app.route(\"/api/delete\", methods=[\"DELETE\"])\n\n  Line 6222: @ollama_app.route(\"/api/copy\", methods=[\"POST\"])\n\n  Line 6228: @ollama_app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n",
+            "metadata": {
+              "matches": 32,
+              "truncated": false
+            },
+            "title": "route\\(|add_url_rule|errorhandler|\\.before_request|\\.after_request|view_functions|url_map",
+            "time": {
+              "start": 1795341464976,
+              "end": 1795341465042
+            }
+          },
+          "id": "prt_202b0b58d001JYX8dZfnLpnqTW",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202b041030011QKbBa89Z9R2yh"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_snnq46z8",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "offset": 4680,
+              "limit": 30
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n4680:                          # load-time inspection can predict (issue #24).\n4681: OFFLOAD_RATIO = 0     # % of MoE expert weights streamed from disk on GPU (--offload-ratio).\n4682:                       # Needs an XMX-capable GPU (Arc/Lunar Lake+) — silent no-op without.\n4683:                       # Measured on Arc 140V: 30B-A3B int4 runs in 2.35 GB resident at 90.\n4684: PREWARM_FILE = None   # path (--prewarm) to a saved prompt: prefilled at startup, auto-captured while serving\n4685: PREWARM_MIN_CHARS = 4000  # only pre-warm/capture big (agent-sized) system prompts, not plain chat\n4686: _prewarm_hash = None  # debounce: only re-capture when the system prompt changes\n4687: \n4688: app = Flask(\"NoLlama\",\n4689:             template_folder=os.path.join(SCRIPT_DIR, \"templates\"),\n4690:             static_folder=os.path.join(SCRIPT_DIR, \"static\"))\n4691: app.config[\"MAX_CONTENT_LENGTH\"] = MAX_REQUEST_BYTES\n4692: \n4693: # Device slots — filled in main()\n4694: primary = None        # main model (NPU, GPU, or CPU)\n4695: secondary = None      # optional second model (GPU, for vision or bigger LLM)\n4696: # Which slot --prewarm's saved prompt belongs to; set from topology in main().\n4697: # NOTE the names read the opposite way round from intuition in an agent setup:\n4698: # the big coder is `secondary` (it is the --gpu-model-dir slot) and the small\n4699: # side-request model is `primary` (whatever --device names, NPU or CPU).\n4700: PREWARM_SLOT = None\n4701: # Idle seconds before a discrete-GPU slot gets a 1-token ping. Must stay under\n4702: # the platform's eviction threshold, measured at ~80s on an Arc Pro B60\n4703: # (2026-09-13); 60 leaves room for a slow check cycle. 0 disables.\n4704: GPU_KEEPALIVE_SEC = 60\n4705: whisper_slot = None   # optional Whisper STT model\n4706: embed_slot = None     # optional text-embedding model (RAG clients, issue #43)\n4707: max_dim = 768\n4708: debug = False\n4709: vscode_compat = False  # report a real Ollama version so VS Code accepts us\n\n(Showing lines 4680-4709 of 7199. Use offset=4710 to continue.)\n</content>",
+            "metadata": {
+              "preview": "                         # load-time inspection can predict (issue #24).\nOFFLOAD_RATIO = 0     # % of MoE expert weights streamed from disk on GPU (--offload-ratio).\n                      # Needs an XMX-capable GPU (Arc/Lunar Lake+) — silent no-op without.\n                      # Measured on Arc 140V: 30B-A3B int4 runs in 2.35 GB resident at 90.\nPREWARM_FILE = None   # path (--prewarm) to a saved prompt: prefilled at startup, auto-captured while serving\nPREWARM_MIN_CHARS = 4000  # only pre-warm/capture big (agent-sized) system prompts, not plain chat\n_prewarm_hash = None  # debounce: only re-capture when the system prompt changes\n\napp = Flask(\"NoLlama\",\n            template_folder=os.path.join(SCRIPT_DIR, \"templates\"),\n            static_folder=os.path.join(SCRIPT_DIR, \"static\"))\napp.config[\"MAX_CONTENT_LENGTH\"] = MAX_REQUEST_BYTES\n\n# Device slots — filled in main()\nprimary = None        # main model (NPU, GPU, or CPU)\nsecondary = None      # optional second model (GPU, for vision or bigger LLM)\n# Which slot --prewarm's saved prompt belongs to; set from topology in main().\n# NOTE the names read the opposite way round from intuition in an agent setup:\n# the big coder is `secondary` (it is the --gpu-model-dir slot) and the small\n# side-request model is `primary` (whatever --device names, NPU or CPU).",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "                         # load-time inspection can predict (issue #24).\nOFFLOAD_RATIO = 0     # % of MoE expert weights streamed from disk on GPU (--offload-ratio).\n                      # Needs an XMX-capable GPU (Arc/Lunar Lake+) — silent no-op without.\n                      # Measured on Arc 140V: 30B-A3B int4 runs in 2.35 GB resident at 90.\nPREWARM_FILE = None   # path (--prewarm) to a saved prompt: prefilled at startup, auto-captured while serving\nPREWARM_MIN_CHARS = 4000  # only pre-warm/capture big (agent-sized) system prompts, not plain chat\n_prewarm_hash = None  # debounce: only re-capture when the system prompt changes\n\napp = Flask(\"NoLlama\",\n            template_folder=os.path.join(SCRIPT_DIR, \"templates\"),\n            static_folder=os.path.join(SCRIPT_DIR, \"static\"))\napp.config[\"MAX_CONTENT_LENGTH\"] = MAX_REQUEST_BYTES\n\n# Device slots — filled in main()\nprimary = None        # main model (NPU, GPU, or CPU)\nsecondary = None      # optional second model (GPU, for vision or bigger LLM)\n# Which slot --prewarm's saved prompt belongs to; set from topology in main().\n# NOTE the names read the opposite way round from intuition in an agent setup:\n# the big coder is `secondary` (it is the --gpu-model-dir slot) and the small\n# side-request model is `primary` (whatever --device names, NPU or CPU).\nPREWARM_SLOT = None\n# Idle seconds before a discrete-GPU slot gets a 1-token ping. Must stay under\n# the platform's eviction threshold, measured at ~80s on an Arc Pro B60\n# (2026-09-13); 60 leaves room for a slow check cycle. 0 disables.\nGPU_KEEPALIVE_SEC = 60\nwhisper_slot = None   # optional Whisper STT model\nembed_slot = None     # optional text-embedding model (RAG clients, issue #43)\nmax_dim = 768\ndebug = False\nvscode_compat = False  # report a real Ollama version so VS Code accepts us",
+                "lineStart": 4680,
+                "lineEnd": 4709,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795341465762,
+              "end": 1795341465789
+            }
+          },
+          "id": "prt_202b0b89d001unb0o8GbxUYFV0",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202b041030011QKbBa89Z9R2yh"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-finish",
+          "tokens": {
+            "total": 29986,
+            "input": 13693,
+            "output": 850,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 15443
+            }
+          },
+          "cost": 0,
+          "id": "prt_202b0b9dc001Sbyk5nGrCOHxax",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202b041030011QKbBa89Z9R2yh"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_202afa415001H0247UBgTBN0U7",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 32616,
+          "input": 2264,
+          "output": 1221,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 29131
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795341466241,
+          "completed": 1795341486915
+        },
+        "finish": "stop",
+        "id": "msg_202b0ba81001rwY0JGBm6MehME",
+        "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur"
+      },
+      "parts": [
+        {
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-start",
+          "id": "prt_202b0c80b001Cjuv7WWRaL9bku",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202b0ba81001rwY0JGBm6MehME"
+        },
+        {
+          "type": "reasoning",
+          "text": "I'm checking whether that `route` function at line 4882 is an actual Flask route or just an internal helper within a streaming or tool-calling function.",
+          "time": {
+            "start": 1795341469709,
+            "end": 1795341470516
+          },
+          "id": "prt_202b0c80d001A54VYorNa8KeWn",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202b0ba81001rwY0JGBm6MehME"
+        },
+        {
+          "type": "text",
+          "text": "The verification confirms my findings. Two Flask app instances exist (`app` at line 4688 for the OpenAI port, `ollama_app` at line 5723 for the Ollama port). No `errorhandler`, `Blueprint`, `add_url_rule`, or shorthand `@app.get/post/...` decorators are used anywhere. The `route(pieces)` at line 4882 is an internal helper (a nested token-routing function), not a Flask route — and the `@app.route('/')` matches in `docs/archive/*.md` are prose in planning docs, not code.\n\nOne bare `route(\"/\")` per app has no explicit `methods`, so Flask's default `methods=[\"GET\"]` applies (HEAD/OPTIONS are auto-added by Flask but are implicit defaults, not written in code).\n\n## Complete list of HTTP routes\n\nAll routes are registered in `nollama.py` only — no routes in any other Python file. Two app instances, two ports.\n\n### App instance `app` (OpenAI-compatible port, default 8080)\n\n- `GET` `/` — nollama.py:5212 (`gui`) — bare `route(\"/\")`, so the `GET` is Flask's default, not written; HEAD/OPTIONS implicit\n- `GET` `/health` — nollama.py:5218 (`health`)\n- `GET` `/v1/models` — nollama.py:5251 (`list_models`)\n- `POST` `/v1/embeddings` — nollama.py:5357 (`openai_embeddings`)\n- `POST` `/api/embed` — nollama.py:5410 (`openai_port_ollama_embed`) — Ollama-shaped embeddings mirrored onto the OpenAI port\n- `POST` `/api/embeddings` — nollama.py:5416 (`openai_port_ollama_embeddings_legacy`) — legacy single-vector, OpenAI port\n- `POST` `/v1/cancel` — nollama.py:5422 (`cancel_generation`)\n- `POST` `/v1/audio/transcriptions` — nollama.py:5431 (`audio_transcriptions`) — Whisper STT\n- `POST` `/v1/chat/completions` — nollama.py:5474 (`chat_completions`)\n\n### App instance `ollama_app` (Ollama-compatible port, default 11434)\n\n- `GET` `/` — nollama.py:5733 (`ollama_health`) — bare `route(\"/\")`, `GET` is Flask default; returns the `\"Ollama is running\"` probe string\n- `GET` `/api/version` — nollama.py:5740 (`ollama_version`)\n- `POST` `/api/embed` — nollama.py:5752 (`ollama_embed`)\n- `POST` `/api/embeddings` — nollama.py:5758 (`ollama_embeddings_legacy`)\n- `GET` `/api/tags` — nollama.py:5764 (`ollama_tags`)\n- `POST` `/api/show` — nollama.py:5798 (`ollama_show`)\n- `POST` `/api/chat` — nollama.py:5845 (`ollama_chat`)\n- `POST` `/api/generate` — nollama.py:6079 (`ollama_generate`)\n- `POST` `/api/pull` — nollama.py:6209 (`ollama_pull`) — stub, returns `{\"status\":\"success\"}`\n- `DELETE` `/api/delete` — nollama.py:6216 (`ollama_delete`) — stub, returns empty 200\n- `POST` `/api/copy` — nollama.py:6222 (`ollama_copy`) — stub, returns empty 200\n- `POST` `/v1/chat/completions` — nollama.py:6228 (`ollama_v1_chat_completions`) — delegates to the `app` `chat_completions()` handler so Copilot Chat 0.53+ reaches chat on the Ollama port\n\n### Not routes (noted separately, as requested)\n\n- `@app.before_request` — nollama.py:5202 (`_debug_openai`) — request hook, not a URL rule\n- `@ollama_app.before_request` — nollama.py:5727 (`_debug_ollama`) — request hook, not a URL rule\n- No `@errorhandler` rules, no blueprints, no `add_url_rule` calls, no catch-all routes exist in the codebase.\n\n### Summary counts\n\n- **21 total route registrations** (9 on `app`, 12 on `ollama_app`).\n- Distinct paths: 19 unique paths, with `/api/embed` and `/api/embeddings` and `/v1/chat/completions` each appearing on both ports.\n- The only two bare `route(\"/\")` (no explicit methods) rely on Flask's `methods=[\"GET\"]` default; all other routes declare their method explicitly. No `HEAD`/`OPTIONS` methods are written in code (Flask adds them implicitly).\n- No routes are defined in any helper function or any other file — every `@*.route` decorator is at module top level in `nollama.py`.",
+          "time": {
+            "start": 1795341470517,
+            "end": 1795341486590
+          },
+          "id": "prt_202b0cb35001saq8Phc8soErOC",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202b0ba81001rwY0JGBm6MehME"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "c6c7e94a1e622e416e51ecfe8dcb3f1855eae0e2",
+          "type": "step-finish",
+          "tokens": {
+            "total": 32616,
+            "input": 2264,
+            "output": 1221,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 29131
+            }
+          },
+          "cost": 0,
+          "id": "prt_202b10a8b001zW8dzi6roZkJJl",
+          "sessionID": "ses_dfd505bf5ffetz0eGZgOycMlur",
+          "messageID": "msg_202b0ba81001rwY0JGBm6MehME"
+        }
+      ]
+    }
+  ]
+}

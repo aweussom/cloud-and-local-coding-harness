@@ -36,9 +36,10 @@ def build_prompt(n_tokens):
 def run_once(url, model, prompt, max_tokens):
     """Stream one chat completion and time it.
 
-    In: endpoint base (…/v1), model id, prompt, output cap. Out: dict with ttft_s, decode tok/s, output token count
-    and the server's prompt token count (None if the server sent no usage). Reasoning and content chunks both count
-    as output: the engine generates both.
+    In: endpoint base (…/v1), model id, prompt, output cap. Out: dict with ttft_s, decode tok/s, output token count,
+    the server's prompt token count (None if the server sent no usage) and `correct`: whether the answer (content, not
+    reasoning) says the deck hands drank coffee. A fast run with a wrong answer is not a speed result. Reasoning and
+    content chunks both count as output: the engine generates both.
     """
     body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "max_tokens": max_tokens,
                        "temperature": 0, "stream": True, "stream_options": {"include_usage": True}}).encode()
@@ -48,6 +49,7 @@ def run_once(url, model, prompt, max_tokens):
     t_first = None
     chunks = 0
     usage = None
+    answer = []
     with urllib.request.urlopen(req, timeout=1800) as resp:
         for raw in resp:
             line = raw.decode("utf-8", "replace").strip()
@@ -58,6 +60,8 @@ def run_once(url, model, prompt, max_tokens):
                 usage = ev["usage"]
             for ch in ev.get("choices") or []:
                 d = ch.get("delta") or {}
+                if d.get("content"):
+                    answer.append(d["content"])
                 if d.get("content") or d.get("reasoning_content") or d.get("reasoning"):
                     chunks += 1
                     if t_first is None:
@@ -66,7 +70,7 @@ def run_once(url, model, prompt, max_tokens):
     out_tokens = (usage or {}).get("completion_tokens") or chunks
     decode = (out_tokens - 1) / (t_end - t_first) if t_first and out_tokens > 1 and t_end > t_first else None
     return {"ttft_s": round(t_first - t0, 2) if t_first else None, "decode_tok_s": round(decode, 1) if decode else None,
-            "out_tokens": out_tokens, "prompt_tokens": (usage or {}).get("prompt_tokens"), "wall_s": round(t_end - t0, 1)}
+            "out_tokens": out_tokens, "correct": "coffee" in "".join(answer).lower(), "prompt_tokens": (usage or {}).get("prompt_tokens"), "wall_s": round(t_end - t0, 1)}
 
 
 def main():
@@ -88,7 +92,7 @@ def main():
             r.update({"when": stamp, "label": a.label, "model": a.model, "target_tokens": n, "run": i + 1})
             pt = r["prompt_tokens"] if r["prompt_tokens"] else f"~{n} (est)"
             print(f"  {a.label:8} {n // 1000:>3}k run{i + 1}: prompt={pt} ttft={r['ttft_s']}s "
-                  f"decode={r['decode_tok_s']} tok/s out={r['out_tokens']}", flush=True)
+                  f"decode={r['decode_tok_s']} tok/s out={r['out_tokens']} correct={r['correct']}", flush=True)
             with open(out_path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(r) + "\n")
 

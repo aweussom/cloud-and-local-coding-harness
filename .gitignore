@@ -1,1 +1,3 @@
 .claude/settings.local.json
+# window-probe transcripts hold the full text of every file read (MBs each)
+results/window-probe/

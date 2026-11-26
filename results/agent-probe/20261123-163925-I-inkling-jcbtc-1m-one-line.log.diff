@@ -1,0 +1,19 @@
+diff --git a/billing/currency.py b/billing/currency.py
+index 525fa8a..2f01fbb 100644
+--- a/billing/currency.py
++++ b/billing/currency.py
+@@ -1,7 +1,7 @@
+-"""Currency conversion for invoice lines."""
+-from billing.rates import nok_per_unit
+-
+-
+-def to_nok(amount, currency):
+-    """Convert amount in currency to NOK, rounded to two decimals."""
+-    return round(amount / nok_per_unit(currency), 2)
++"""Currency conversion for invoice lines."""
++from billing.rates import nok_per_unit
++
++
++def to_nok(amount, currency):
++    """Convert amount in currency to NOK, rounded to two decimals."""
++    return round(amount * nok_per_unit(currency), 2)

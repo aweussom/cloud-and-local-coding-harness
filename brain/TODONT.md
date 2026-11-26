@@ -232,6 +232,78 @@ without adding a capability.
 
 A documented headless run mode with structured output, and a tagged release.
 
+## Do Not Use fp8 KV Cache with SGLang's fa4 Backend for Inkling 2 Mini
+
+**Tested:** 2026-11-22, `lmsysorg/sglang:inkling-2-mini`, RTX 5090, driver 617.42.
+
+**Decision:** To fit 131K on the 5090, use `--chunked-prefill-size 2048` with bf16 KV, not `--kv-cache-dtype fp8_e4m3`.
+
+### Result
+
+The pool sized fine (252,928 fp8 tokens), then the scheduler died on the first request: `AssertionError: q.dtype
+torch.bfloat16 != k.dtype torch.float8_e4m3fn`. The fa4 attention kernel takes queries and keys in one dtype.
+bf16 KV with 2048-token prefill chunks gave 126,464 tokens and runs (RESULTS-inkling.md, section 7).
+
+### Would Change This Decision
+
+A SGLang image whose fa4 path accepts fp8 KV, or another attention backend measured at fa4's prefill speed.
+
+## Do Not Judge a List Answer by Every Match in the Text
+
+**Tested:** 2026-11-22, `probe-subagent.ps1` flags task, 15 stored answers (qwen and Inkling, 5090 and Mac).
+
+**Decision:** A judge for "list the X" reads the answer's list items (bullets, numbered lines, table rows) and
+only falls back to the whole text when there is no list. Every FAIL gets its answer read before it is reported.
+
+### Result
+
+The old judge counted every `--flag` anywhere in the answer. 4 of 15 runs FAILED with "false positives", and all
+4 had exactly the right 9 flags in the list; the extras sat in notes like "`--gpu-keepalive` is README-only, not
+undocumented" or "All other flags (e.g. `--port`, `--scan`) are documented". The published comparison had said
+"Inkling 15/15, qwen 13/15" and called Inkling more correct; re-judged, both are 15/15.
+
+### Would Change This Decision
+
+Prompts that force a fixed output format (JSON list) so the whole answer is the list.
+
+## Do Not Judge "Valid JSON" with PowerShell's ConvertFrom-Json
+
+**Tested:** 2026-11-23, PowerShell 7, `probe-agent.ps1 -Suite instructions`, json-answer task.
+
+**Decision:** A judge that must decide whether a reply is JSON parses it with Python's `json.loads`, not
+`ConvertFrom-Json`.
+
+### Result
+
+Inkling replied `{functions: ["line_total_nok", ...]}` (unquoted key, not JSON) and `ConvertFrom-Json` accepted it,
+so the task was judged PASS. Python's `json.loads` rejects it, and rejects a fenced block too.
+
+### Would Change This Decision
+
+A `ConvertFrom-Json` that rejects unquoted keys, shown on that same string.
+
+## Do Not Rely on API_TIMEOUT_MS for a Slow Local Prefill
+
+**Tested:** 2026-11-24, Claude Code 2.1.330 against Ollama 0.40.17 (MLX) on the Mac Studio, `probe-window.ps1`.
+
+**Decision:** A Claude Code run against a server that can take minutes before its first byte sets
+`CLAUDE_STREAM_FIRST_BYTE_TIMEOUT_MS`, `CLAUDE_STREAM_IDLE_TIMEOUT_MS` and `API_FORCE_IDLE_TIMEOUT=0` as well as
+`API_TIMEOUT_MS`.
+
+### Result
+
+A cold prefill of ~270K tokens takes ~10 min on the Mac, and Ollama sends nothing (not even headers) until it ends.
+Claude Code dropped each request at ~5 min and retried; the server logged them as `500 | 5m0s`, then `5m30s`,
+`5m50s`, with `API_TIMEOUT_MS=3600000` set. The same prompt from python got 200 after 10m10s, and
+`OLLAMA_LOAD_TIMEOUT=1m` did not cut a 299 s request, so neither Ollama setting was the limit. With the three stream
+variables added, the next long run had no 500s. The variable names come from strings in the claude binary
+[INFERRED, undocumented, may change between releases].
+
+### Would Change This Decision
+
+Claude Code documenting one timeout that covers time to first byte, or a local server that streams headers before
+prefill.
+
 ## Do Not Expect the Hybrid Setup to Offload on Small Repos
 
 **Tested:** 2026-10-29, 5 probe tasks, glm-5.3:cloud main, qwen3.8:27b subagents.

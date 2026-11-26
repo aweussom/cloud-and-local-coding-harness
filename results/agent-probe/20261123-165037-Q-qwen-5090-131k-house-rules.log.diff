@@ -1,0 +1,41 @@
+diff --git a/billing/report.py b/billing/report.py
+index f2153cb..10cfdfb 100644
+--- a/billing/report.py
++++ b/billing/report.py
+@@ -8,3 +8,10 @@ def report_total(lines):
+     Why: the monthly report shows one figure in the bank's currency, whatever the invoices were in.
+     """
+     return round(sum(line_total_nok(line) for line in lines), 2)
++
++
++def format_nok(amount):
++    """Format an amount in NOK, e.g. '1 234.50 kr'."""
++    # Why: report figures are printed in Norwegian style - space thousands
++    # separator, two decimals, ' kr' suffix.
++    return "{:,.2f}".format(amount).replace(",", " ") + " kr"
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 327a2b1..056bfd7 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -1,7 +1,7 @@
+ import sys, os
+ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ from billing.invoice import Line
+-from billing.report import report_total
++from billing.report import report_total, format_nok
+ 
+ 
+ def test_nok_only_report():
+@@ -11,6 +11,12 @@ def test_nok_only_report():
+ def test_mixed_currency_report():
+     assert report_total([Line("hosting", 100.0, "NOK"), Line("licence", 10.0, "EUR")]) == 215.0
+ 
++
++def test_format_nok():
++    assert format_nok(1234.5) == "1 234.50 kr"
++    assert format_nok(0) == "0.00 kr"
++    assert format_nok(999.999) == "1 000.00 kr"
++
+ if __name__ == "__main__":
+     fails = 0
+     for name, fn in sorted(globals().items()):

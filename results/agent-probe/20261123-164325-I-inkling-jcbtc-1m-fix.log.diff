@@ -1,0 +1,27 @@
+diff --git a/calc.py b/calc.py
+index 19c1050..8e832ca 100644
+--- a/calc.py
++++ b/calc.py
+@@ -1,11 +1,11 @@
+-"""A tiny expression helper used by the billing report."""
+-
+-
+-def apply_discount(amount, percent):
+-    """Return amount with percent taken off, rounded to two decimals."""
+-    return round(amount - (amount * percent), 2)
+-
+-
+-def total(items):
+-    """Sum a list of (amount, discount_percent) pairs."""
+-    return round(sum(apply_discount(a, p) for a, p in items), 2)
++"""A tiny expression helper used by the billing report."""
++
++
++def apply_discount(amount, percent):
++    """Return amount with percent taken off, rounded to two decimals."""
++    return round(amount - (amount * percent / 100), 2)
++
++
++def total(items):
++    """Sum a list of (amount, discount_percent) pairs."""
++    return round(sum(apply_discount(a, p) for a, p in items), 2)

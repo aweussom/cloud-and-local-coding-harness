@@ -1,0 +1,74 @@
+diff --git a/billing/report.py b/billing/report.py
+index f2153cb..066a1d2 100644
+--- a/billing/report.py
++++ b/billing/report.py
+@@ -8,3 +8,16 @@ def report_total(lines):
+     Why: the monthly report shows one figure in the bank's currency, whatever the invoices were in.
+     """
+     return round(sum(line_total_nok(line) for line in lines), 2)
++
++
++def format_nok(amount):
++    """Format an amount as a NOK string, e.g. '1 234.50 kr'.
++
++    Why: the report shows figures the way the bank reads them, with space as thousands separator.
++    """
++    int_part, dec_part = "{:.2f}".format(amount).split(".")
++    sign = ""
++    if int_part.startswith("-"):
++        sign, int_part = "-", int_part[1:]
++    grouped = "{:,}".format(int(int_part)).replace(",", " ")
++    return "{}{}.{} kr".format(sign, grouped, dec_part)
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 327a2b1..4553e90 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -1,22 +1,26 @@
+-import sys, os
+-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+-from billing.invoice import Line
+-from billing.report import report_total
+-
+-
+-def test_nok_only_report():
+-    assert report_total([Line("hosting", 100.0, "NOK"), Line("support", 50.0, "NOK")]) == 150.0
+-
+-
+-def test_mixed_currency_report():
+-    assert report_total([Line("hosting", 100.0, "NOK"), Line("licence", 10.0, "EUR")]) == 215.0
+-
+-if __name__ == "__main__":
+-    fails = 0
+-    for name, fn in sorted(globals().items()):
+-        if name.startswith("test_"):
+-            try:
+-                fn(); print("ok  ", name)
+-            except AssertionError as e:
+-                fails += 1; print("FAIL", name, e)
+-    raise SystemExit(1 if fails else 0)
++import sys, os
++sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++from billing.invoice import Line
++from billing.report import report_total, format_nok
++
++
++def test_nok_only_report():
++    assert report_total([Line("hosting", 100.0, "NOK"), Line("support", 50.0, "NOK")]) == 150.0
++
++
++def test_format_nok():
++    assert format_nok(1234.5) == "1 234.50 kr"
++
++
++def test_mixed_currency_report():
++    assert report_total([Line("hosting", 100.0, "NOK"), Line("licence", 10.0, "EUR")]) == 215.0
++
++if __name__ == "__main__":
++    fails = 0
++    for name, fn in sorted(globals().items()):
++        if name.startswith("test_"):
++            try:
++                fn(); print("ok  ", name)
++            except AssertionError as e:
++                fails += 1; print("FAIL", name, e)
++    raise SystemExit(1 if fails else 0)

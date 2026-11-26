@@ -134,7 +134,9 @@ function Invoke-Task {
     # A timeout is its own verdict: "still going" is a different fact from "wrong".
     param([string]$Label, [string]$Prompt, [scriptblock]$Judge)
     $log = Join-Path $WorkDir "$Label.jsonl"
-    $stdin = Join-Path $WorkDir '.probe-stdin'
+    # One stdin file per task: a child of the previous task's opencode can still hold a shared one open, and
+    # rewriting it then fails with "being used by another process" [OBSERVED 2026-11-22, Mac run, tuning after optimum].
+    $stdin = Join-Path $WorkDir ".probe-stdin-$Label"
     Set-Content -Path $stdin -Value '' -NoNewline
     # Launcher rules from ..\NoLlama\scripts\agent-probe.ps1: stdin from an empty file, PWD pointed at the fixture,
     # every argument quoted by hand for Start-Process [OBSERVED 2026-10-07 and 2026-10-29].
@@ -153,7 +155,9 @@ function Invoke-Task {
     $env:PWD = $saved
     Wait-Process -Id $proc.Id -Timeout $TimeoutSec -ErrorAction SilentlyContinue
     $timed_out = $false
-    if (Get-Process -Id $proc.Id -ErrorAction SilentlyContinue) { Stop-Process -Id $proc.Id -Force; $timed_out = $true }
+    # Kill the whole tree: Stop-Process on the launcher shim left opencode.exe running and writing the log for 4 more
+    # minutes after a timeout [OBSERVED 2026-11-22, Mac run, tuning].
+    if (Get-Process -Id $proc.Id -ErrorAction SilentlyContinue) { & taskkill.exe /PID $proc.Id /T /F *> $null; $timed_out = $true }
     $seconds = [int]((Get-Date) - $started).TotalSeconds
 
     $events = @(Get-Content $log -ErrorAction SilentlyContinue | Where-Object { $_.StartsWith('{') } |
@@ -227,7 +231,13 @@ $tasks = [ordered]@{
     }
     flags = @{
         Prompt = 'Use the explore subagent to find which command-line flags defined in nollama.py (argparse add_argument) are NOT mentioned anywhere in docs/API.md or README.md. Answer with the list of undocumented flags only. Do not edit any file.'
-        Judge  = { param($a) $named = @([regex]::Matches($a, '--[a-z0-9][a-z0-9-]*') | ForEach-Object { $_.Value } | Sort-Object -Unique)
+        # Judge the list, not the prose: answers add notes like "`--gpu-keepalive` is README-only, not undocumented",
+        # and counting every flag in the text failed 5 of 6 flags runs whose list was exactly right [OBSERVED
+        # 2026-11-22, qwen, inkling-131k and inkling-mac flags FAILs, all 9/9 with the extras only in notes].
+        # A list item is a bullet, a numbered line or a table row whose first token is the flag; an answer with
+        # none falls back to every flag in the text.
+        Judge  = { param($a) $named = @([regex]::Matches($a, '(?m)^\s*(?:[-*+|]|\d+[.)])\s*[*_`]*(--[a-z0-9][a-z0-9-]*)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+                   if (-not $named) { $named = @([regex]::Matches($a, '--[a-z0-9][a-z0-9-]*') | ForEach-Object { $_.Value } | Sort-Object -Unique) }
                    $hits = @($truth.Undocumented | Where-Object { $named -contains $_ })
                    $false_pos = @($named | Where-Object { $truth.Flags -contains $_ -and $truth.Undocumented -notcontains $_ })
                    @{ ok = $hits.Count -eq $truth.Undocumented.Count -and $false_pos.Count -eq 0

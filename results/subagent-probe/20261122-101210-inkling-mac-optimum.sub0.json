@@ -1,0 +1,1191 @@
+{
+  "info": {
+    "id": "ses_dfd8d038affemZjgZbWXLdFcP9",
+    "slug": "calm-star",
+    "projectID": "04f30210bd814334c259957836f6ff91d3e8a943",
+    "directory": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+    "path": "",
+    "parentID": "ses_dfd8d150dffetI2GkkQpaEQdbq",
+    "title": "Find optimum-backend architectures in nollama.py (@explore subagent)",
+    "agent": "explore",
+    "model": {
+      "id": "inkling-2-mini",
+      "providerID": "sub",
+      "variant": "default"
+    },
+    "version": "1.18.30",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 38040,
+      "output": 3246,
+      "reasoning": 0,
+      "cache": {
+        "read": 188416,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "todowrite",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "task",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1795337419893,
+      "updated": 1795337531783
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1795337419900
+        },
+        "agent": "explore",
+        "model": {
+          "providerID": "sub",
+          "modelID": "inkling-2-mini"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_20272fc7b001X0Ma2DKCbBX7lk",
+        "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Research task — read-only, do NOT edit any file.\n\nIn the repo at C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe, the Flask server `nollama.py` runs most models on openvino_genai, but a few model architectures need the optimum-intel python runtime instead, selected via a `--backend` runtime flag.\n\nFind out:\n1. Which model architectures (by name, e.g. specific family/architecture identifiers) are forced onto the \"optimum\" backend in nollama.py.\n2. Exactly where in the code that decision is made — return file:line references (e.g. nollama.py:123).\n\nHow to work:\n- Read C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\CLAUDE.md context is already known to you; focus on the code.\n- Grep nollama.py for \"optimum\", \"backend\", architecture names, and any hardcoded model-family lists.\n- Also check docs/dev/runtime-stacks.md which documents \"which venv runs what, genai vs optimum backend\" — it may name the architectures; then verify each against the actual code in nollama.py and cite the code lines, not the doc.\n- Thoroughness: medium.\n\nReturn in your final message:\n- The list of architecture names forced onto the optimum backend.\n- The file:line reference(s) where the decision happens (the check/mapping itself).\n- A short quote of the relevant code line(s) so the claim is verifiable.\n- Nothing else; no edits.",
+          "id": "prt_20272fc7e0016pbS4NwH1liBGS",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20272fc7b001X0Ma2DKCbBX7lk"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_20272fc7b001X0Ma2DKCbBX7lk",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 10451,
+          "input": 10366,
+          "output": 85,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "inkling-2-mini",
+        "providerID": "sub",
+        "time": {
+          "created": 1795337419913,
+          "completed": 1795337431772
+        },
+        "finish": "tool-calls",
+        "id": "msg_20272fc89001R97dB0u0JhtXJs",
+        "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9"
+      },
+      "parts": [
+        {
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-start",
+          "id": "prt_20273250d001bWWlvYBH1NiN90",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20272fc89001R97dB0u0JhtXJs"
+        },
+        {
+          "type": "reasoning",
+          "text": "Let me explore the repo.",
+          "time": {
+            "start": 1795337430288,
+            "end": 1795337430879
+          },
+          "id": "prt_202732510001gwricMCf803Skw",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20272fc89001R97dB0u0JhtXJs"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_3x6rus67",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "Get-ChildItem"
+            },
+            "output": "\r\n\r\n    Directory: C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\r\n\r\n\r\nMode                 LastWriteTime         Length Name                                                                 \r\n----                 -------------         ------ ----                                                                 \r\nd-----        22.11.2026     09:50                .github                                                              \r\nd-----        22.11.2026     09:50                bench                                                                \r\nd-----        22.11.2026     09:50                brain                                                                \r\nd-----        22.11.2026     09:50                docs                                                                 \r\nd-----        22.11.2026     09:50                docs-toolkit-conventions                                             \r\nd-----        22.11.2026     09:50                examples                                                             \r\nd-----        22.11.2026     09:50                screenshots                                                          \r\nd-----        22.11.2026     09:50                scripts                                                              \r\nd-----        22.11.2026     09:50                static                                                               \r\nd-----        22.11.2026     09:50                templates                                                            \r\nd-----        22.11.2026     09:50                tests                                                                \r\n-a----        22.11.2026     09:50            370 .dockerignore                                                        \r\n-a----        22.11.2026     09:50           1302 .gitattributes                                                       \r\n-a----        22.11.2026     09:50           1323 .gitignore                                                           \r\n-a----        22.11.2026     09:50              0 .probe-stdin-optimum                                                 \r\n-a----        22.11.2026     09:50          33407 benchmark.py                                                         \r\n-a----        22.11.2026     09:50          33165 check-docs.ps1                                                       \r\n-a----        22.11.2026     09:50          31989 check_docs.py                                                        \r\n-a----        22.11.2026     09:50          18807 CLAUDE.md                                                            \r\n-a----        22.11.2026     09:50           1343 docker-compose.wsl.yml                                               \r\n-a----        22.11.2026     09:50           1733 docker-compose.yml                                                   \r\n-a----        22.11.2026     09:50          32320 DOCKER-INSTALL.md                                                    \r\n-a----        22.11.2026     09:50           2993 Dockerfile                                                           \r\n-a----        22.11.2026     09:50           1375 docs-toolkit.json                                                    \r\n-a----        22.11.2026     09:50          11652 download-model.ps1                                                   \r\n-a----        22.11.2026     09:50           3087 install-linux.sh                                                     \r\n-a----        22.11.2026     09:50           4571 install-windows.bat                                                  \r\n-a----        22.11.2026     09:50          71511 install.ps1                                                          \r\n-a----        22.11.2026     09:50          11723 launch-agent.ps1                                                     \r\n-a----        22.11.2026     09:50           3365 model-tuning.json                                                    \r\n-a----        22.11.2026     09:50          16497 models.json                                                          \r\n-a----        22.11.2026     09:50           1587 nollama.ini.example                                                  \r\n-a----        22.11.2026     09:50         337012 nollama.py                                                           \r\n-a----        22.11.2026     09:50          22466 OPENCODE-PLAN.md                                                     \r\n-a----        22.11.2026     09:50           1064 opencode.json                                                        \r\n-a----        22.11.2026     09:50            305 optimum.jsonl                                                        \r\n-a----        22.11.2026     09:50              0 optimum.jsonl.err                                                    \r\n-a----        22.11.2026     09:50          58097 prewarm-8000.json                                                    \r\n-a----        22.11.2026     09:50           8235 qa_vlm.py                                                            \r\n-a----        22.11.2026     09:50          11420 README.md                                                            \r\n-a----        22.11.2026     09:50            682 requirements-container.txt                                           \r\n-a----        22.11.2026     09:50           1953 requirements-nightly.txt                                             \r\n-a----        22.11.2026     09:50            735 requirements.txt                                                     \r\n-a----        22.11.2026     09:50           1650 start-template.ps1                                                   \r\n-a----        22.11.2026     09:50          14641 STATUS.md                                                            \r\n-a----        22.11.2026     09:50           9225 test_npu_multimodal.py                                               \r\n-a----        22.11.2026     09:50           4235 test_npu_vlm_imagesize.py                                            \r\n-a----        22.11.2026     09:50         115208 TODONT.md                                                            \r\n\r\n\r\n",
+            "metadata": {
+              "output": "\r\n\r\n    Directory: C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\r\n\r\n\r\nMode                 LastWriteTime         Length Name                                                                 \r\n----                 -------------         ------ ----                                                                 \r\nd-----        22.11.2026     09:50                .github                                                              \r\nd-----        22.11.2026     09:50                bench                                                                \r\nd-----        22.11.2026     09:50                brain                                                                \r\nd-----        22.11.2026     09:50                docs                                                                 \r\nd-----        22.11.2026     09:50                docs-toolkit-conventions                                             \r\nd-----        22.11.2026     09:50                examples                                                             \r\nd-----        22.11.2026     09:50                screenshots                                                          \r\nd-----        22.11.2026     09:50                scripts                                                              \r\nd-----        22.11.2026     09:50                static                                                               \r\nd-----        22.11.2026     09:50                templates                                                            \r\nd-----        22.11.2026     09:50                tests                                                                \r\n-a----        22.11.2026     09:50            370 .dockerignore                                                        \r\n-a----        22.11.2026     09:50           1302 .gitattributes                                                       \r\n-a----        22.11.2026     09:50           1323 .gitignore                                                           \r\n-a----        22.11.2026     09:50              0 .probe-stdin-optimum                                                 \r\n-a----        22.11.2026     09:50          33407 benchmark.py                                                         \r\n-a----        22.11.2026     09:50          33165 check-docs.ps1                                                       \r\n-a----        22.11.2026     09:50          31989 check_docs.py                                                        \r\n-a----        22.11.2026     09:50          18807 CLAUDE.md                                                            \r\n-a----        22.11.2026     09:50           1343 docker-compose.wsl.yml                                               \r\n-a----        22.11.2026     09:50           1733 docker-compose.yml                                                   \r\n-a----        22.11.2026     09:50          32320 DOCKER-INSTALL.md                                                    \r\n-a----        22.11.2026     09:50           2993 Dockerfile                                                           \r\n-a----        22.11.2026     09:50           1375 docs-toolkit.json                                                    \r\n-a----        22.11.2026     09:50          11652 download-model.ps1                                                   \r\n-a----        22.11.2026     09:50           3087 install-linux.sh                                                     \r\n-a----        22.11.2026     09:50           4571 install-windows.bat                                                  \r\n-a----        22.11.2026     09:50          71511 install.ps1                                                          \r\n-a----        22.11.2026     09:50          11723 launch-agent.ps1                                                     \r\n-a----        22.11.2026     09:50           3365 model-tuning.json                                                    \r\n-a----        22.11.2026     09:50          16497 models.json                                                          \r\n-a----        22.11.2026     09:50           1587 nollama.ini.example                                                  \r\n-a----        22.11.2026     09:50         337012 nollama.py                                                           \r\n-a----        22.11.2026     09:50          22466 OPENCODE-PLAN.md                                                     \r\n-a----        22.11.2026     09:50           1064 opencode.json                                                        \r\n-a----        22.11.2026     09:50            305 optimum.jsonl                                                        \r\n-a----        22.11.2026     09:50              0 optimum.jsonl.err                                                    \r\n-a----        22.11.2026     09:50          58097 prewarm-8000.json                                                    \r\n-a----        22.11.2026     09:50           8235 qa_vlm.py                                                            \r\n-a----        22.11.2026     09:50          11420 README.md                                                            \r\n-a----        22.11.2026     09:50            682 requirements-container.txt                                           \r\n-a----        22.11.2026     09:50           1953 requirements-nightly.txt                                             \r\n-a----        22.11.2026     09:50            735 requirements.txt                                                     \r\n-a----        22.11.2026     09:50           1650 start-template.ps1                                                   \r\n-a----        22.11.2026     09:50          14641 STATUS.md                                                            \r\n-a----        22.11.2026     09:50           9225 test_npu_multimodal.py                                               \r\n-a----        22.11.2026     09:50           4235 test_npu_vlm_imagesize.py                                            \r\n-a----        22.11.2026     09:50         115208 TODONT.md                                                            \r\n\r\n\r\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "Get-ChildItem",
+            "time": {
+              "start": 1795337430885,
+              "end": 1795337431264
+            }
+          },
+          "id": "prt_202732760001r8HcheLbka4TuW",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20272fc89001R97dB0u0JhtXJs"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_kkm6bm43",
+          "state": {
+            "status": "completed",
+            "input": {
+              "include": "*.py",
+              "path": ".",
+              "pattern": "optimum"
+            },
+            "output": "Found 77 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 142: # Mamba2+MoE with no GenAI path. Served through optimum-intel's python\n\n  Line 148: # GenAI nightly, B60 2026-08-18, ~14 tok/s vs 8-11 on optimum). If an\n\n  Line 150: # --backend optimum still forces the python runtime for any model.\n\n  Line 154: def needs_optimum(model_dir):\n\n  Line 155:     \"\"\"True when this model must run on the optimum-intel python backend.\n\n  Line 634: # load (optimum-intel defaults CACHE_DIR to <model>/model_cache). The .blob\n\n  Line 1143:     plus the OpenVINO / optimum-intel / transformers versions that built it.\n\n  Line 1242:     optimum-intel pins the attention implementation only for models in\n\n  Line 1357:     if needs_optimum(model_dir):\n\n  Line 1358:         kind += \", served text-only via optimum backend\"\n\n  Line 1365:         \"backend\": \"optimum-intel (python runtime)\" if needs_optimum(model_dir)\n\n  Line 1378:         \"optimum_intel_version\": rt.get(\"optimum/optimum_intel_version\"),\n\n  Line 1379:         \"transformers_version\": rt.get(\"optimum/transformers_version\"),\n\n  Line 1463:             if importlib.util.find_spec(\"optimum\") is None:\n\n  Line 1487:             f\"optimum-intel {info['optimum_intel_version']}\" if info[\"optimum_intel_version\"] else None,\n\n  Line 1662:         # GPU plugin limitation, not a loading conflict: some optimum-exported\n\n  Line 3421:             \"backend\": self.backend,            # genai or optimum runtime\n\n  Line 3898:     optimum backend translates at the edge.\"\"\"\n\n  Line 3906:             print(\"  [optimum] frequency/presence penalties are not supported by \"\n\n  Line 3914:     \"\"\"One model served through optimum-intel's python runtime instead of an\n\n  Line 3917:     --backend optimum. Muse Glimmer lived here until Intel's VLM-shaped\n\n  Line 3928:     backend = \"optimum\"\n\n  Line 3937:         DeviceSlot (the optimum backend has no NPU path, so it is unused).\n\n  Line 3946:         installs don't carry optimum/transformers, and GenAI-only serving\n\n  Line 3950:             import optimum.intel  # noqa: F401\n\n  Line 3953:                 f\"{self.model_name} needs the optimum-intel python backend, \"\n\n  Line 3966:         \"\"\"Load through optimum-intel: integrity check, GPU-corruption warning\n\n  Line 3977:               f\"optimum backend)\")\n\n  Line 4007:                 print(f\"  [GPU] NOTE: the optimum backend on GPU corrupted \"\n\n  Line 4013:                 print(f\"  [GPU] WARNING: the optimum backend on GPU produces \"\n\n  Line 4020:         print(f\"  [{self.device_name}] Loading (optimum-intel runtime)...\",\n\n  Line 4022:         from optimum.intel import OVModelForCausalLM, OVModelForVisualCausalLM\n\n  Line 4195:         raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\n\n  Line 4200:         raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\n\n  Line 6826:     p.add_argument(\"--backend\", choices=(\"auto\", \"genai\", \"optimum\"),\n\n  Line 6829:                         \"(genai), optimum-intel python runtime (optimum), or \"\n\n  Line 6830:                         \"pick per model (auto — optimum only for architectures \"\n\n  Line 6994:     # NEEDS_OPTIMUM architectures (or --backend optimum) go through the\n\n  Line 6995:     # optimum-intel python runtime instead.\n\n  Line 6999:         if args.backend == \"optimum\":\n\n  Line 7001:         return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n\n  Line 7011:         missing = [m for m in (\"optimum\", \"transformers\")\n\n  Line 7014:             print(f\"ERROR: this model needs the optimum-intel backend, but \"\n\n  Line 7023:             print(\"ERROR: this model runs on the optimum-intel backend, which \"\n\n  Line 7028:         print(f\"  [auto] optimum-backend model — using {device} (NPU has no \"\n\n  Line 7029:               f\"optimum path)\", flush=True)\n\n  Line 7165:             print(f\"  Prewarm: inert on the optimum backend (no prefix cache); \"\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\device-divergence-genai.py:\n  Line 3: Companion to device-divergence.py, which drives the optimum backend. That\n\n  Line 5: incompatible with optimum-intel in two separate places, and BOTH bite before\n\n  Line 22: here, that is evidence about the plugin, not proof about the optimum path.\n\n  Line 27: Use venv-nightly (OpenVINO 2026.4 nightly + genai), not venv-optimum*.\n\n  Line 170:     print(\"   If Glimmer still diverges at ~40 under the optimum path, that\")\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\device-divergence.py:\n  Line 15:   .\\venv-optimum-nightly\\Scripts\\python.exe scripts\\device-divergence.py\n\n  Line 16:   .\\venv-optimum-nightly\\Scripts\\python.exe scripts\\device-divergence.py ~\\models\\Muse-Glimmer-30B-int4-ov\n\n  Line 54:     optimum_ver = _v(\"optimum-intel\")\n\n  Line 56:     optimum_ver = \"unknown\"\n\n  Line 63:     from optimum.intel import OVModelForVisualCausalLM as OVModel\n\n  Line 65:     from optimum.intel import OVModelForCausalLM as OVModel\n\n  Line 70: print(f\"optimum-intel  {optimum_ver}\")\n\n  Line 94:     # OVModelForCausalLM does not implement it — so the TEXT-ONLY optimum path\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\export-embed-onnx.py:\n  Line 4: optimum-intel refuses. nomic-embed-text-v1.5 is `nomic_bert`, which is not a\n\n  Line 5: registered export target, so `optimum-cli export openvino` fails outright --\n\n  Line 8: the route around optimum is a download and two conversions.\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\glimmer-37419-repro.py:\n  Line 6:   - prints the OpenVINO / transformers / optimum-intel versions, because\n\n  Line 12:   .\\venv-optimum-nightly\\Scripts\\python.exe glimmer-37419-repro.py\n\n  Line 13:   .\\venv-optimum\\Scripts\\python.exe glimmer-37419-repro.py        # 2026.3 control\n\n  Line 23: from optimum.intel import OVModelForVisualCausalLM\n\n  Line 28:     optimum_ver = _v(\"optimum-intel\")\n\n  Line 30:     optimum_ver = \"unknown\"\n\n  Line 35: print(f\"optimum-intel  {optimum_ver}\")\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\glimmer-export\\run-export.py:\n  Line 1: \"\"\"Invoke optimum-cli's parser directly (AV blocks pip's .exe launcher stubs).\n\n  Line 4: Recipe: optimum-intel PR #1924 (Muse Glimmer int4).\n\n  Line 10:     \"optimum-cli\", \"export\", \"openvino\",\n\n  Line 26: from optimum.commands.optimum_cli import main\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\model_watch.py:\n  Line 9:                   on optimum-intel nemotron_h support, PR #1789).\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\moe-fold-probe.py:\n  Line 6: Why: Nemotron 3.5 Lightning's int4 IR from optimum-intel#2085 (15.9 GB) took\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\nemotron-bench.py:\n  Line 7: Why: optimum-intel#2085 brings NemotronH (Nemotron 3 Nano, 3.5 Lightning) to\n",
+            "metadata": {
+              "matches": 77,
+              "truncated": false
+            },
+            "title": "optimum",
+            "time": {
+              "start": 1795337431393,
+              "end": 1795337431432
+            }
+          },
+          "id": "prt_20273295d001hekRBtWuEUAwTz",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20272fc89001R97dB0u0JhtXJs"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-finish",
+          "tokens": {
+            "total": 10451,
+            "input": 10366,
+            "output": 85,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_202732a17001pf16PbLWi0CuzV",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20272fc89001R97dB0u0JhtXJs"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_20272fc7b001X0Ma2DKCbBX7lk",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 14428,
+          "input": 4111,
+          "output": 77,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 10240
+          }
+        },
+        "modelID": "inkling-2-mini",
+        "providerID": "sub",
+        "time": {
+          "created": 1795337431775,
+          "completed": 1795337438285
+        },
+        "finish": "tool-calls",
+        "id": "msg_202732adf001OUK9HWyQ5Gxwne",
+        "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9"
+      },
+      "parts": [
+        {
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-start",
+          "id": "prt_202733cbb001rjy8ocs3fKtREg",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202732adf001OUK9HWyQ5Gxwne"
+        },
+        {
+          "type": "reasoning",
+          "text": "Let me read the `needs_optimum` function and surrounding code.",
+          "time": {
+            "start": 1795337436349,
+            "end": 1795337437665
+          },
+          "id": "prt_202733cbd001jVEpRgn6nkXtDJ",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202732adf001OUK9HWyQ5Gxwne"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_3m0zasjw",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "Select-String -Path nollama.py -Pattern \"needs_optimum|NEEDS_OPTIMUM\" -Context 3,25"
+            },
+            "output": "\r\n  nollama.py:148:# GenAI nightly, B60 2026-08-18, ~14 tok/s vs 8-11 on optimum). If an\r\n  nollama.py:149:# LLM-shaped Glimmer export ever appears, put it back; meanwhile\r\n  nollama.py:150:# --backend optimum still forces the python runtime for any model.\r\n> nollama.py:151:NEEDS_OPTIMUM = {\"nemotron_h\"}\r\n  nollama.py:152:\r\n  nollama.py:153:\r\n> nollama.py:154:def needs_optimum(model_dir):\r\n  nollama.py:155:    \"\"\"True when this model must run on the optimum-intel python backend.\r\n  nollama.py:156:\r\n  nollama.py:157:    Reads the *top-level* model_type deliberately (not _text_config): for a\r\n  nollama.py:158:    VLM-shaped export, the top-level type is the one that names the\r\n  nollama.py:159:    architecture GenAI would have to support.\r\n  nollama.py:160:    \"\"\"\r\n  nollama.py:161:    try:\r\n  nollama.py:162:        with open(os.path.join(model_dir, \"config.json\")) as f:\r\n> nollama.py:163:            return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\r\n  nollama.py:164:    except Exception:\r\n  nollama.py:165:        return False\r\n  nollama.py:166:\r\n  nollama.py:167:\r\n  nollama.py:168:# Model families that compile cleanly, decode at full speed, and return wrong\r\n  nollama.py:169:# tokens anyway - on one NPU generation only. Keyed by config.json model_type,\r\n  nollama.py:170:# valued by the DEVICE_ARCHITECTURE strings where that was measured.\r\n  nollama.py:171:#\r\n  nollama.py:172:# [OBSERVED 2026-09-01] LFM2 350M and 1.2B int4-cw emit byte-identical word\r\n  nollama.py:173:# salad on NPU 4 (arch 4000, Lunar Lake 258V) with NPU drivers 32.0.100.4778\r\n  nollama.py:174:# and .5540, OpenVINO 2026.3.0 / 2026.3.1 / 2026.5-nightly, the plugin and the\r\n  nollama.py:175:# driver compiler alike, and Intel's own LFM2.5-350M export - while the same\r\n  nollama.py:176:# files on NPU 3 (arch 3720, Arrow Lake 285K) are correct, and CPU/GPU in the\r\n  nollama.py:177:# same venv are correct. Filed as openvinotoolkit/openvino#38100. A 2.6B on a\r\n  nollama.py:178:# 256V was reported working upstream, so this is not the whole family: warn,\r\n  nollama.py:179:# never refuse.\r\n  nollama.py:180:#\r\n  nollama.py:181:# [OBSERVED 2026-10-23] Fixed in the runtime, not the driver. Same 258V,\r\n  nollama.py:182:# driver 5540, same two files, same afternoon, bare genai `Say hello.`:\r\n  nollama.py:183:# 'cohclclcl...' on 2026.3.1 and 2026.4.0, 'Hello! How can I assist you\r\n  nollama.py:184:# today?' on 2026.4.1 and 2026.5.0.dev20261020 (the build Intel asked for in\r\n  nollama.py:185:# #38100). Through the server on 2026.4.1: 'Oslo', finish_reason 'stop'. The\r\n  nollama.py:186:# pairing is bad only below the fixed-in version, so the warning is gated on\r\n  nollama.py:187:# it. A nightly older than the fix but numbered 2026.5 slips through; that\r\n  nollama.py:188:# is accepted, nightlies are not the installer's runtime.\r\n  nollama.py:1354:        kind = \"VLM (vision + text)\"\r\n  nollama.py:1355:    else:\r\n  nollama.py:1356:        kind = \"LLM (text)\"\r\n> nollama.py:1357:    if needs_optimum(model_dir):\r\n  nollama.py:1358:        kind += \", served text-only via optimum backend\"\r\n  nollama.py:1359:\r\n  nollama.py:1360:    return {\r\n  nollama.py:1361:        \"path\": os.path.abspath(model_dir),\r\n  nollama.py:1362:        \"name\": name,\r\n  nollama.py:1363:        \"name_source\": why,\r\n  nollama.py:1364:        \"kind\": kind,\r\n> nollama.py:1365:        \"backend\": \"optimum-intel (python runtime)\" if needs_optimum(model_dir)\r\n  nollama.py:1366:                   else \"openvino_genai\",\r\n  nollama.py:1367:        \"architecture\": (cfg.get(\"architectures\") or [None])[0],\r\n  nollama.py:1368:        \"model_type\": cfg.get(\"model_type\"),\r\n  nollama.py:1369:        \"layers\": geo.get(\"num_hidden_layers\"),\r\n  nollama.py:1370:        \"context\": geo.get(\"max_position_embeddings\"),\r\n  nollama.py:1371:        \"experts\": geo.get(\"num_experts\") or geo.get(\"num_local_experts\"),\r\n  nollama.py:1372:        \"experts_active\": geo.get(\"num_experts_per_tok\"),\r\n  nollama.py:1373:        \"precision\": weight_precision(model_dir, rt),\r\n  nollama.py:1374:        \"size_bytes\": _dir_size_bytes(model_dir),\r\n  nollama.py:1375:        \"kv_per_token\": _kv_bytes_per_token(model_dir),\r\n  nollama.py:1376:        \"integrity\": _verify_weights_integrity(model_dir),\r\n  nollama.py:1377:        \"openvino_version\": rt.get(\"Runtime_version\"),\r\n  nollama.py:1378:        \"optimum_intel_version\": rt.get(\"optimum/optimum_intel_version\"),\r\n  nollama.py:1379:        \"transformers_version\": rt.get(\"optimum/transformers_version\"),\r\n  nollama.py:1380:        \"sdpa_ops\": _count_sdpa_ops(model_dir),\r\n  nollama.py:1381:    }\r\n  nollama.py:1382:\r\n  nollama.py:1383:\r\n  nollama.py:1384:def _is_model_dir(path):\r\n  nollama.py:1385:    \"\"\"True when the directory holds an OpenVINO model (any top-level IR).\r\n  nollama.py:1386:\r\n  nollama.py:1387:    In: a directory path. Out: bool - matches LLM (openvino_model.xml),\r\n  nollama.py:1388:    VLM (openvino_language_model.xml) and Whisper (openvino_encoder_model.xml)\r\n  nollama.py:1389:    exports alike.\r\n  nollama.py:1390:    \"\"\"\r\n  nollama.py:3912:\r\n  nollama.py:3913:class OptimumSlot(DeviceSlot):\r\n  nollama.py:3914:    \"\"\"One model served through optimum-intel's python runtime instead of an\r\n> nollama.py:3915:    openvino_genai pipeline - for the NEEDS_OPTIMUM architectures GenAI can't\r\n  nollama.py:3916:    run (nemotron_h: hybrid Mamba2+MoE), and for anything forced here with\r\n  nollama.py:3917:    --backend optimum. Muse Glimmer lived here until Intel's VLM-shaped\r\n  nollama.py:3918:    export moved it to the GenAI path (2026-08-18); this slot remains its\r\n  nollama.py:3919:    fallback on release runtimes whose VLMPipeline lacks the arch.\r\n  nollama.py:3920:\r\n  nollama.py:3921:    TEXT-ONLY for now: model_type reports \"llm\" even for a VLM-shaped export\r\n  nollama.py:3922:    like Muse Glimmer, so the routes reject images with a clean 400 and hand\r\n  nollama.py:3923:    us role-structured messages (the VLM paths flatten roles away). No prefix\r\n  nollama.py:3924:    cache (that's a GenAI CB-scheduler feature) - prewarm and the KV-pool\r\n  nollama.py:3925:    preflight are gated off via supports_prefix_cache.\r\n  nollama.py:3926:    \"\"\"\r\n  nollama.py:3927:\r\n  nollama.py:3928:    backend = \"optimum\"\r\n  nollama.py:3929:\r\n  nollama.py:3930:    def __init__(self, device_name, device_id=None, npu_platform=None):\r\n  nollama.py:3931:        \"\"\"DeviceSlot fields plus the HF pair; prefix cache off from birth.\r\n  nollama.py:3932:\r\n  nollama.py:3933:        Why supports_prefix_cache=False here and not at load: _resolve_kv_pool\r\n  nollama.py:3934:        and _prewarm_slot consult it, and both can run before/without a\r\n  nollama.py:3935:        successful load - the capability is a property of the backend, not of\r\n  nollama.py:3936:        a loaded model. npu_platform is accepted for signature parity with\r\n  nollama.py:3937:        DeviceSlot (the optimum backend has no NPU path, so it is unused).\r\n  nollama.py:3938:        \"\"\"\r\n  nollama.py:3939:        super().__init__(device_name, device_id, npu_platform=npu_platform)\r\n  nollama.py:3940:        self.supports_prefix_cache = False\r\n  nollama.py:6829:                        \"(genai), optimum-intel python runtime (optimum), or \"\r\n  nollama.py:6830:                        \"pick per model (auto - optimum only for architectures \"\r\n  nollama.py:6831:                        \"GenAI can't run: \"\r\n> nollama.py:6832:                        f\"{', '.join(sorted(NEEDS_OPTIMUM))}).\")\r\n  nollama.py:6833:    return p.parse_args()\r\n  nollama.py:6834:\r\n  nollama.py:6835:\r\n  nollama.py:6836:def main():\r\n  nollama.py:6837:    \"\"\"Startup sequence: flag policy, port checks, device detection, slot\r\n  nollama.py:6838:    construction, background loads, then Flask on the main thread.\r\n  nollama.py:6839:    docs/slot-lifecycle.mmd maps this; numbered comments below mark the steps.\r\n  nollama.py:6840:    \"\"\"\r\n  nollama.py:6841:    global primary, secondary, whisper_slot, embed_slot, max_dim, debug, vscode_compat\r\n  nollama.py:6842:    global PREWARM_SLOT\r\n  nollama.py:6843:    global PROMPT_CACHE, PROMPT_CACHE_GB, PREWARM_FILE, OFFLOAD_RATIO, THINK_IN_CONTENT\r\n  nollama.py:6844:    global GPU_LARGE_ALLOC, TOOL_TEMPLATE, IGNORE_IR_VERSION, PROVENANCE\r\n  nollama.py:6845:    global VSCODE_OLLAMA_VERSION, WHISPER_MIN_SPREAD_DB\r\n  nollama.py:6846:\r\n  nollama.py:6847:    args = parse_args()\r\n  nollama.py:6848:    # Before anything prints: a log that starts after the device banner is\r\n  nollama.py:6849:    # missing the half a bug report usually needs.\r\n  nollama.py:6850:    if args.log_file:\r\n  nollama.py:6851:        _start_log_file(args.log_file)\r\n  nollama.py:6852:\r\n  nollama.py:6853:    # --scan is a report, not a server: no ports, no devices, no model load.\r\n  nollama.py:6854:    if args.scan is not None:\r\n  nollama.py:6855:        print(flush=True)\r\n  nollama.py:6856:        scan_models(args.scan)\r\n  nollama.py:6857:        return\r\n  nollama.py:6991:        sys.exit(1)\r\n  nollama.py:6992:\r\n  nollama.py:6993:    # 4b. Pick the serving backend per model. GenAI pipelines are the default;\r\n> nollama.py:6994:    # NEEDS_OPTIMUM architectures (or --backend optimum) go through the\r\n  nollama.py:6995:    # optimum-intel python runtime instead.\r\n  nollama.py:6996:    def _slot_class(mdir):\r\n  nollama.py:6997:        if args.backend == \"genai\":\r\n  nollama.py:6998:            return DeviceSlot\r\n  nollama.py:6999:        if args.backend == \"optimum\":\r\n  nollama.py:7000:            return OptimumSlot\r\n> nollama.py:7001:        return OptimumSlot if needs_optimum(mdir) else DeviceSlot\r\n  nollama.py:7002:\r\n  nollama.py:7003:    primary_cls = _slot_class(model_dir)\r\n  nollama.py:7004:    secondary_cls = _slot_class(args.gpu_model_dir) if args.gpu_model_dir else None\r\n  nollama.py:7005:\r\n  nollama.py:7006:    if OptimumSlot in (primary_cls, secondary_cls):\r\n  nollama.py:7007:        # Fast wrong-venv check (find_spec only - no heavy imports): the\r\n  nollama.py:7008:        # common failure is running from a plain install, and the load-time\r\n  nollama.py:7009:        # error would otherwise arrive minutes later, mid-startup.\r\n  nollama.py:7010:        import importlib.util\r\n  nollama.py:7011:        missing = [m for m in (\"optimum\", \"transformers\")\r\n  nollama.py:7012:                   if importlib.util.find_spec(m) is None]\r\n  nollama.py:7013:        if missing:\r\n  nollama.py:7014:            print(f\"ERROR: this model needs the optimum-intel backend, but \"\r\n  nollama.py:7015:                  f\"{'/'.join(missing)} is not installed in this python.\")\r\n  nollama.py:7016:            print(\"Serve from the model-lab venv instead - see README \"\r\n  nollama.py:7017:                  \"(scripts\\\\glimmer-export builds it; one-time: \"\r\n  nollama.py:7018:                  \"pip install flask openvino-genai).\")\r\n  nollama.py:7019:            sys.exit(1)\r\n  nollama.py:7020:\r\n  nollama.py:7021:    if primary_cls is OptimumSlot and device == \"NPU\":\r\n  nollama.py:7022:        if args.device.upper() == \"NPU\":\r\n  nollama.py:7023:            print(\"ERROR: this model runs on the optimum-intel backend, which \"\r\n  nollama.py:7024:                  \"has no NPU path. Use --device GPU or CPU.\")\r\n  nollama.py:7025:            sys.exit(1)\r\n  nollama.py:7026:        # AUTO resolved to NPU - re-route to a device the backend can drive.\r\n\r\n\r\n",
+            "metadata": {
+              "output": "\r\n  nollama.py:148:# GenAI nightly, B60 2026-08-18, ~14 tok/s vs 8-11 on optimum). If an\r\n  nollama.py:149:# LLM-shaped Glimmer export ever appears, put it back; meanwhile\r\n  nollama.py:150:# --backend optimum still forces the python runtime for any model.\r\n> nollama.py:151:NEEDS_OPTIMUM = {\"nemotron_h\"}\r\n  nollama.py:152:\r\n  nollama.py:153:\r\n> nollama.py:154:def needs_optimum(model_dir):\r\n  nollama.py:155:    \"\"\"True when this model must run on the optimum-intel python backend.\r\n  nollama.py:156:\r\n  nollama.py:157:    Reads the *top-level* model_type deliberately (not _text_config): for a\r\n  nollama.py:158:    VLM-shaped export, the top-level type is the one that names the\r\n  nollama.py:159:    architecture GenAI would have to support.\r\n  nollama.py:160:    \"\"\"\r\n  nollama.py:161:    try:\r\n  nollama.py:162:        with open(os.path.join(model_dir, \"config.json\")) as f:\r\n> nollama.py:163:            return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\r\n  nollama.py:164:    except Exception:\r\n  nollama.py:165:        return False\r\n  nollama.py:166:\r\n  nollama.py:167:\r\n  nollama.py:168:# Model families that compile cleanly, decode at full speed, and return wrong\r\n  nollama.py:169:# tokens anyway - on one NPU generation only. Keyed by config.json model_type,\r\n  nollama.py:170:# valued by the DEVICE_ARCHITECTURE strings where that was measured.\r\n  nollama.py:171:#\r\n  nollama.py:172:# [OBSERVED 2026-09-01] LFM2 350M and 1.2B int4-cw emit byte-identical word\r\n  nollama.py:173:# salad on NPU 4 (arch 4000, Lunar Lake 258V) with NPU drivers 32.0.100.4778\r\n  nollama.py:174:# and .5540, OpenVINO 2026.3.0 / 2026.3.1 / 2026.5-nightly, the plugin and the\r\n  nollama.py:175:# driver compiler alike, and Intel's own LFM2.5-350M export - while the same\r\n  nollama.py:176:# files on NPU 3 (arch 3720, Arrow Lake 285K) are correct, and CPU/GPU in the\r\n  nollama.py:177:# same venv are correct. Filed as openvinotoolkit/openvino#38100. A 2.6B on a\r\n  nollama.py:178:# 256V was reported working upstream, so this is not the whole family: warn,\r\n  nollama.py:179:# never refuse.\r\n  nollama.py:180:#\r\n  nollama.py:181:# [OBSERVED 2026-10-23] Fixed in the runtime, not the driver. Same 258V,\r\n  nollama.py:182:# driver 5540, same two files, same afternoon, bare genai `Say hello.`:\r\n  nollama.py:183:# 'cohclclcl...' on 2026.3.1 and 2026.4.0, 'Hello! How can I assist you\r\n  nollama.py:184:# today?' on 2026.4.1 and 2026.5.0.dev20261020 (the build Intel asked for in\r\n  nollama.py:185:# #38100). Through the server on 2026.4.1: 'Oslo', finish_reason 'stop'. The\r\n  nollama.py:186:# pairing is bad only below the fixed-in version, so the warning is gated on\r\n  nollama.py:187:# it. A nightly older than the fix but numbered 2026.5 slips through; that\r\n  nollama.py:188:# is accepted, nightlies are not the installer's runtime.\r\n  nollama.py:1354:        kind = \"VLM (vision + text)\"\r\n  nollama.py:1355:    else:\r\n  nollama.py:1356:        kind = \"LLM (text)\"\r\n> nollama.py:1357:    if needs_optimum(model_dir):\r\n  nollama.py:1358:        kind += \", served text-only via optimum backend\"\r\n  nollama.py:1359:\r\n  nollama.py:1360:    return {\r\n  nollama.py:1361:        \"path\": os.path.abspath(model_dir),\r\n  nollama.py:1362:        \"name\": name,\r\n  nollama.py:1363:        \"name_source\": why,\r\n  nollama.py:1364:        \"kind\": kind,\r\n> nollama.py:1365:        \"backend\": \"optimum-intel (python runtime)\" if needs_optimum(model_dir)\r\n  nollama.py:1366:                   else \"openvino_genai\",\r\n  nollama.py:1367:        \"architecture\": (cfg.get(\"architectures\") or [None])[0],\r\n  nollama.py:1368:        \"model_type\": cfg.get(\"model_type\"),\r\n  nollama.py:1369:        \"layers\": geo.get(\"num_hidden_layers\"),\r\n  nollama.py:1370:        \"context\": geo.get(\"max_position_embeddings\"),\r\n  nollama.py:1371:        \"experts\": geo.get(\"num_experts\") or geo.get(\"num_local_experts\"),\r\n  nollama.py:1372:        \"experts_active\": geo.get(\"num_experts_per_tok\"),\r\n  nollama.py:1373:        \"precision\": weight_precision(model_dir, rt),\r\n  nollama.py:1374:        \"size_bytes\": _dir_size_bytes(model_dir),\r\n  nollama.py:1375:        \"kv_per_token\": _kv_bytes_per_token(model_dir),\r\n  nollama.py:1376:        \"integrity\": _verify_weights_integrity(model_dir),\r\n  nollama.py:1377:        \"openvino_version\": rt.get(\"Runtime_version\"),\r\n  nollama.py:1378:        \"optimum_intel_version\": rt.get(\"optimum/optimum_intel_version\"),\r\n  nollama.py:1379:        \"transformers_version\": rt.get(\"optimum/transformers_version\"),\r\n  nollama.py:1380:        \"sdpa_ops\": _count_sdpa_ops(model_dir),\r\n  nollama.py:1381:    }\r\n  nollama.py:1382:\r\n  nollama.py:1383:\r\n  nollama.py:1384:def _is_model_dir(path):\r\n  nollama.py:1385:    \"\"\"True when the directory holds an OpenVINO model (any top-level IR).\r\n  nollama.py:1386:\r\n  nollama.py:1387:    In: a directory path. Out: bool - matches LLM (openvino_model.xml),\r\n  nollama.py:1388:    VLM (openvino_language_model.xml) and Whisper (openvino_encoder_model.xml)\r\n  nollama.py:1389:    exports alike.\r\n  nollama.py:1390:    \"\"\"\r\n  nollama.py:3912:\r\n  nollama.py:3913:class OptimumSlot(DeviceSlot):\r\n  nollama.py:3914:    \"\"\"One model served through optimum-intel's python runtime instead of an\r\n> nollama.py:3915:    openvino_genai pipeline - for the NEEDS_OPTIMUM architectures GenAI can't\r\n  nollama.py:3916:    run (nemotron_h: hybrid Mamba2+MoE), and for anything forced here with\r\n  nollama.py:3917:    --backend optimum. Muse Glimmer lived here until Intel's VLM-shaped\r\n  nollama.py:3918:    export moved it to the GenAI path (2026-08-18); this slot remains its\r\n  nollama.py:3919:    fallback on release runtimes whose VLMPipeline lacks the arch.\r\n  nollama.py:3920:\r\n  nollama.py:3921:    TEXT-ONLY for now: model_type reports \"llm\" even for a VLM-shaped export\r\n  nollama.py:3922:    like Muse Glimmer, so the routes reject images with a clean 400 and hand\r\n  nollama.py:3923:    us role-structured messages (the VLM paths flatten roles away). No prefix\r\n  nollama.py:3924:    cache (that's a GenAI CB-scheduler feature) - prewarm and the KV-pool\r\n  nollama.py:3925:    preflight are gated off via supports_prefix_cache.\r\n  nollama.py:3926:    \"\"\"\r\n  nollama.py:3927:\r\n  nollama.py:3928:    backend = \"optimum\"\r\n  nollama.py:3929:\r\n  nollama.py:3930:    def __init__(self, device_name, device_id=None, npu_platform=None):\r\n  nollama.py:3931:        \"\"\"DeviceSlot fields plus the HF pair; prefix cache off from birth.\r\n  nollama.py:3932:\r\n  nollama.py:3933:        Why supports_prefix_cache=False here and not at load: _resolve_kv_pool\r\n  nollama.py:3934:        and _prewarm_slot consult it, and both can run before/without a\r\n  nollama.py:3935:        successful load - the capability is a property of the backend, not of\r\n  nollama.py:3936:        a loaded model. npu_platform is accepted for signature parity with\r\n  nollama.py:3937:        DeviceSlot (the optimum backend has no NPU path, so it is unused).\r\n  nollama.py:3938:        \"\"\"\r\n  nollama.py:3939:        super().__init__(device_name, device_id, npu_platform=npu_platform)\r\n  nollama.py:3940:        self.supports_prefix_cache = False\r\n  nollama.py:6829:                        \"(genai), optimum-intel python runtime (optimum), or \"\r\n  nollama.py:6830:                        \"pick per model (auto - optimum only for architectures \"\r\n  nollama.py:6831:                        \"GenAI can't run: \"\r\n> nollama.py:6832:                        f\"{', '.join(sorted(NEEDS_OPTIMUM))}).\")\r\n  nollama.py:6833:    return p.parse_args()\r\n  nollama.py:6834:\r\n  nollama.py:6835:\r\n  nollama.py:6836:def main():\r\n  nollama.py:6837:    \"\"\"Startup sequence: flag policy, port checks, device detection, slot\r\n  nollama.py:6838:    construction, background loads, then Flask on the main thread.\r\n  nollama.py:6839:    docs/slot-lifecycle.mmd maps this; numbered comments below mark the steps.\r\n  nollama.py:6840:    \"\"\"\r\n  nollama.py:6841:    global primary, secondary, whisper_slot, embed_slot, max_dim, debug, vscode_compat\r\n  nollama.py:6842:    global PREWARM_SLOT\r\n  nollama.py:6843:    global PROMPT_CACHE, PROMPT_CACHE_GB, PREWARM_FILE, OFFLOAD_RATIO, THINK_IN_CONTENT\r\n  nollama.py:6844:    global GPU_LARGE_ALLOC, TOOL_TEMPLATE, IGNORE_IR_VERSION, PROVENANCE\r\n  nollama.py:6845:    global VSCODE_OLLAMA_VERSION, WHISPER_MIN_SPREAD_DB\r\n  nollama.py:6846:\r\n  nollama.py:6847:    args = parse_args()\r\n  nollama.py:6848:    # Before anything prints: a log that starts after the device banner is\r\n  nollama.py:6849:    # missing the half a bug report usually needs.\r\n  nollama.py:6850:    if args.log_file:\r\n  nollama.py:6851:        _start_log_file(args.log_file)\r\n  nollama.py:6852:\r\n  nollama.py:6853:    # --scan is a report, not a server: no ports, no devices, no model load.\r\n  nollama.py:6854:    if args.scan is not None:\r\n  nollama.py:6855:        print(flush=True)\r\n  nollama.py:6856:        scan_models(args.scan)\r\n  nollama.py:6857:        return\r\n  nollama.py:6991:        sys.exit(1)\r\n  nollama.py:6992:\r\n  nollama.py:6993:    # 4b. Pick the serving backend per model. GenAI pipelines are the default;\r\n> nollama.py:6994:    # NEEDS_OPTIMUM architectures (or --backend optimum) go through the\r\n  nollama.py:6995:    # optimum-intel python runtime instead.\r\n  nollama.py:6996:    def _slot_class(mdir):\r\n  nollama.py:6997:        if args.backend == \"genai\":\r\n  nollama.py:6998:            return DeviceSlot\r\n  nollama.py:6999:        if args.backend == \"optimum\":\r\n  nollama.py:7000:            return OptimumSlot\r\n> nollama.py:7001:        return OptimumSlot if needs_optimum(mdir) else DeviceSlot\r\n  nollama.py:7002:\r\n  nollama.py:7003:    primary_cls = _slot_class(model_dir)\r\n  nollama.py:7004:    secondary_cls = _slot_class(args.gpu_model_dir) if args.gpu_model_dir else None\r\n  nollama.py:7005:\r\n  nollama.py:7006:    if OptimumSlot in (primary_cls, secondary_cls):\r\n  nollama.py:7007:        # Fast wrong-venv check (find_spec only - no heavy imports): the\r\n  nollama.py:7008:        # common failure is running from a plain install, and the load-time\r\n  nollama.py:7009:        # error would otherwise arrive minutes later, mid-startup.\r\n  nollama.py:7010:        import importlib.util\r\n  nollama.py:7011:        missing = [m for m in (\"optimum\", \"transformers\")\r\n  nollama.py:7012:                   if importlib.util.find_spec(m) is None]\r\n  nollama.py:7013:        if missing:\r\n  nollama.py:7014:            print(f\"ERROR: this model needs the optimum-intel backend, but \"\r\n  nollama.py:7015:                  f\"{'/'.join(missing)} is not installed in this python.\")\r\n  nollama.py:7016:            print(\"Serve from the model-lab venv instead - see README \"\r\n  nollama.py:7017:                  \"(scripts\\\\glimmer-export builds it; one-time: \"\r\n  nollama.py:7018:                  \"pip install flask openvino-genai).\")\r\n  nollama.py:7019:            sys.exit(1)\r\n  nollama.py:7020:\r\n  nollama.py:7021:    if primary_cls is OptimumSlot and device == \"NPU\":\r\n  nollama.py:7022:        if args.device.upper() == \"NPU\":\r\n  nollama.py:7023:            print(\"ERROR: this model runs on the optimum-intel backend, which \"\r\n  nollama.py:7024:                  \"has no NPU path. Use --device GPU or CPU.\")\r\n  nollama.py:7025:            sys.exit(1)\r\n  nollama.py:7026:        # AUTO resolved to NPU - re-route to a device the backend can drive.\r\n\r\n\r\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "Select-String -Path nollama.py -Pattern \"needs_optimum|NEEDS_OPTIMUM\" -Context 3,25",
+            "time": {
+              "start": 1795337437673,
+              "end": 1795337437942
+            }
+          },
+          "id": "prt_2027341e3001ahWomDuQiHw57H",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202732adf001OUK9HWyQ5Gxwne"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-finish",
+          "tokens": {
+            "total": 14428,
+            "input": 4111,
+            "output": 77,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 10240
+            }
+          },
+          "cost": 0,
+          "id": "prt_20273438a001XaL2wPj0r0WnKK",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202732adf001OUK9HWyQ5Gxwne"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_20272fc7b001X0Ma2DKCbBX7lk",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 18713,
+          "input": 4230,
+          "output": 147,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 14336
+          }
+        },
+        "modelID": "inkling-2-mini",
+        "providerID": "sub",
+        "time": {
+          "created": 1795337438287,
+          "completed": 1795337445918
+        },
+        "finish": "tool-calls",
+        "id": "msg_20273444f001KN025M8u4prr8v",
+        "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9"
+      },
+      "parts": [
+        {
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-start",
+          "id": "prt_20273578a0019TBRWM7811O0BR",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273444f001KN025M8u4prr8v"
+        },
+        {
+          "type": "reasoning",
+          "text": "The key decision: `NEEDS_OPTIMUM = {\"nemotron_h\"}` at nollama.py:151, used in `needs_optimum()` at line 154-165, and the slot-class selection at line 6996-7001.\n\nLet me also check docs/dev/runtime-stacks.md to verify and cross-reference.",
+          "time": {
+            "start": 1795337443212,
+            "end": 1795337445597
+          },
+          "id": "prt_20273578c001XJioyGN1fD4nt9",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273444f001KN025M8u4prr8v"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_4m7e205e",
+          "state": {
+            "status": "completed",
+            "input": {
+              "include": "*.md",
+              "path": "docs/dev",
+              "pattern": "optimum|NEEDS_OPTIMUM|nemotron_h"
+            },
+            "output": "Found 22 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\machines.md:\n  Line 115: optimum.commands.optimum_cli`). Keep writing `python -m <module>` rather\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\models.md:\n  Line 54: **Conversion is RAM-bound, not disk-bound.** optimum-intel's Qwen3-Next\n\n  Line 115:    optimum-intel only pins the attention implementation for models listed in\n\n  Line 204: architecture, identically for an int8 optimum export and an fp16 ONNX\n\n  Line 364:   `lfm2_moe`; 5.5.4 is refused by optimum-intel's own cap\n\n  Line 429:   (`int4`), Intel's two exports and our own fp16 one (optimum-intel 2.3.0,\n\n  Line 434:   (`optimum/exporters/openvino/model_patcher.py`, the short/long factor\n\n  Line 439:   Reported upstream as optimum-intel#2086 (2026-10-27).\n\n  Line 510:   tok/s. The optimum-path GPU corruption (openvino#37419) never applied\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\prefix-cache.md:\n  Line 89: stack (optimum-intel 2.2.0.dev0, transformers 5.5.4, OpenVINO 2026.3) yields\n\n  Line 97: likelier mechanism is the export **environment**, because optimum-intel only\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\runtime-stacks.md:\n  Line 27: | `venv/` | `install.ps1` | `requirements.txt` — OpenVINO 2026.4 release + genai 2026.4, transformers `<5` (4.57.6), optimum-intel `>=1.27` | Everything normal. **Qwen3-Next conversions must use this one** — the exporter refuses to run on transformers 5.x |\n\n  Line 28: | `venv-nightly/` | `install.ps1 -Nightly` | `requirements-nightly.txt` + nightly OpenVINO/genai/tokenizers wheels (2026.5.x), transformers `==5.2`, optimum-intel from git | Dating an upstream fix before it reaches a release (LFM2 on NPU 4, #37501, whisper on NPU 4). No `models.json` entry needs it since 2026.3.1; kept on purpose (N-002, 2026-10-24) |\n\n  Line 29: | `venv-optimum/` | `scripts\\New-OptimumVenv.ps1` | transformers **and** optimum-intel from git `main`, release runtime | `NEEDS_OPTIMUM` architectures via `--backend optimum` |\n\n  Line 30: | `venv-optimum-nightly/` | `scripts\\New-OptimumVenv.ps1 -Nightly` | same, nightly runtime | Testing an OpenVINO GPU fix while `venv-optimum/` stays as the control |\n\n  Line 53: Some architectures land in optimum-intel (export) before openvino_genai\n\n  Line 54: (serving) learns to run them. Those are served through **optimum-intel's\n\n  Line 55: python runtime** instead: `NEEDS_OPTIMUM` in `nollama.py`, currently just\n\n  Line 56: `{\"nemotron_h\"}`. Detection is automatic from `config.json`'s `model_type`;\n\n  Line 57: `--backend auto|genai|optimum` overrides, and `--scan` prints a `Backend`\n\n  Line 60: What an optimum slot does **not** get: images (clean 400), prefix cache,\n\n  Line 66: `NEEDS_OPTIMUM`. `--backend optimum` remains the escape hatch on a release\n",
+            "metadata": {
+              "matches": 22,
+              "truncated": false
+            },
+            "title": "optimum|NEEDS_OPTIMUM|nemotron_h",
+            "time": {
+              "start": 1795337445602,
+              "end": 1795337445634
+            }
+          },
+          "id": "prt_2027360df001LfglPbneKFjk2u",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273444f001KN025M8u4prr8v"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-finish",
+          "tokens": {
+            "total": 18713,
+            "input": 4230,
+            "output": 147,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 14336
+            }
+          },
+          "cost": 0,
+          "id": "prt_20273618f0016EiHLedMAsBEn3",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273444f001KN025M8u4prr8v"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_20272fc7b001X0Ma2DKCbBX7lk",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 19860,
+          "input": 1198,
+          "output": 230,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 18432
+          }
+        },
+        "modelID": "inkling-2-mini",
+        "providerID": "sub",
+        "time": {
+          "created": 1795337445920,
+          "completed": 1795337451732
+        },
+        "finish": "tool-calls",
+        "id": "msg_202736220001J0vIZB5m8HVW0M",
+        "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9"
+      },
+      "parts": [
+        {
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-start",
+          "id": "prt_20273690e001HXsdNcG7Zl3a9C",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202736220001J0vIZB5m8HVW0M"
+        },
+        {
+          "type": "reasoning",
+          "text": "The doc confirms: NEEDS_OPTIMUM = {\"nemotron_h\"}. Let me check the exact lines around 142-165 in nollama.py and 6990-7005, and also check the doc for the relevant lines to cite. Also check whether anything else (like Muse Glimmer) is forced — the doc says Glimmer moved to GenAI path, so no. Let me read the relevant lines.",
+          "time": {
+            "start": 1795337447696,
+            "end": 1795337450414
+          },
+          "id": "prt_202736910001uSi8pSoWNra6y8",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202736220001J0vIZB5m8HVW0M"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_l4b6lnp3",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "limit": 40,
+              "offset": 138
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n138:         return False\n139: \n140: \n141: # Architectures openvino_genai pipelines cannot run — nemotron_h is hybrid\n142: # Mamba2+MoE with no GenAI path. Served through optimum-intel's python\n143: # runtime (OptimumSlot) instead. muse_glimmer left this set on 2026-08-18:\n144: # every Glimmer export in existence (Intel's official one and ours) is\n145: # VLM-shaped, and VLMPipeline feeds its language model from embeddings by\n146: # design — the \"takes inputs_embeds\" problem only ever ruled out\n147: # LLMPipeline. So Glimmer is served as a plain VLM (verified on the 2026.4\n148: # GenAI nightly, B60 2026-08-18, ~14 tok/s vs 8-11 on optimum). If an\n149: # LLM-shaped Glimmer export ever appears, put it back; meanwhile\n150: # --backend optimum still forces the python runtime for any model.\n151: NEEDS_OPTIMUM = {\"nemotron_h\"}\n152: \n153: \n154: def needs_optimum(model_dir):\n155:     \"\"\"True when this model must run on the optimum-intel python backend.\n156: \n157:     Reads the *top-level* model_type deliberately (not _text_config): for a\n158:     VLM-shaped export, the top-level type is the one that names the\n159:     architecture GenAI would have to support.\n160:     \"\"\"\n161:     try:\n162:         with open(os.path.join(model_dir, \"config.json\")) as f:\n163:             return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\n164:     except Exception:\n165:         return False\n166: \n167: \n168: # Model families that compile cleanly, decode at full speed, and return wrong\n169: # tokens anyway — on one NPU generation only. Keyed by config.json model_type,\n170: # valued by the DEVICE_ARCHITECTURE strings where that was measured.\n171: #\n172: # [OBSERVED 2026-09-01] LFM2 350M and 1.2B int4-cw emit byte-identical word\n173: # salad on NPU 4 (arch 4000, Lunar Lake 258V) with NPU drivers 32.0.100.4778\n174: # and .5540, OpenVINO 2026.3.0 / 2026.3.1 / 2026.5-nightly, the plugin and the\n175: # driver compiler alike, and Intel's own LFM2.5-350M export — while the same\n176: # files on NPU 3 (arch 3720, Arrow Lake 285K) are correct, and CPU/GPU in the\n177: # same venv are correct. Filed as openvinotoolkit/openvino#38100. A 2.6B on a\n\n(Showing lines 138-177 of 7199. Use offset=178 to continue.)\n</content>",
+            "metadata": {
+              "preview": "        return False\n\n\n# Architectures openvino_genai pipelines cannot run — nemotron_h is hybrid\n# Mamba2+MoE with no GenAI path. Served through optimum-intel's python\n# runtime (OptimumSlot) instead. muse_glimmer left this set on 2026-08-18:\n# every Glimmer export in existence (Intel's official one and ours) is\n# VLM-shaped, and VLMPipeline feeds its language model from embeddings by\n# design — the \"takes inputs_embeds\" problem only ever ruled out\n# LLMPipeline. So Glimmer is served as a plain VLM (verified on the 2026.4\n# GenAI nightly, B60 2026-08-18, ~14 tok/s vs 8-11 on optimum). If an\n# LLM-shaped Glimmer export ever appears, put it back; meanwhile\n# --backend optimum still forces the python runtime for any model.\nNEEDS_OPTIMUM = {\"nemotron_h\"}\n\n\ndef needs_optimum(model_dir):\n    \"\"\"True when this model must run on the optimum-intel python backend.\n\n    Reads the *top-level* model_type deliberately (not _text_config): for a",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "        return False\n\n\n# Architectures openvino_genai pipelines cannot run — nemotron_h is hybrid\n# Mamba2+MoE with no GenAI path. Served through optimum-intel's python\n# runtime (OptimumSlot) instead. muse_glimmer left this set on 2026-08-18:\n# every Glimmer export in existence (Intel's official one and ours) is\n# VLM-shaped, and VLMPipeline feeds its language model from embeddings by\n# design — the \"takes inputs_embeds\" problem only ever ruled out\n# LLMPipeline. So Glimmer is served as a plain VLM (verified on the 2026.4\n# GenAI nightly, B60 2026-08-18, ~14 tok/s vs 8-11 on optimum). If an\n# LLM-shaped Glimmer export ever appears, put it back; meanwhile\n# --backend optimum still forces the python runtime for any model.\nNEEDS_OPTIMUM = {\"nemotron_h\"}\n\n\ndef needs_optimum(model_dir):\n    \"\"\"True when this model must run on the optimum-intel python backend.\n\n    Reads the *top-level* model_type deliberately (not _text_config): for a\n    VLM-shaped export, the top-level type is the one that names the\n    architecture GenAI would have to support.\n    \"\"\"\n    try:\n        with open(os.path.join(model_dir, \"config.json\")) as f:\n            return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\n    except Exception:\n        return False\n\n\n# Model families that compile cleanly, decode at full speed, and return wrong\n# tokens anyway — on one NPU generation only. Keyed by config.json model_type,\n# valued by the DEVICE_ARCHITECTURE strings where that was measured.\n#\n# [OBSERVED 2026-09-01] LFM2 350M and 1.2B int4-cw emit byte-identical word\n# salad on NPU 4 (arch 4000, Lunar Lake 258V) with NPU drivers 32.0.100.4778\n# and .5540, OpenVINO 2026.3.0 / 2026.3.1 / 2026.5-nightly, the plugin and the\n# driver compiler alike, and Intel's own LFM2.5-350M export — while the same\n# files on NPU 3 (arch 3720, Arrow Lake 285K) are correct, and CPU/GPU in the\n# same venv are correct. Filed as openvinotoolkit/openvino#38100. A 2.6B on a",
+                "lineStart": 138,
+                "lineEnd": 177,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795337450419,
+              "end": 1795337450442
+            }
+          },
+          "id": "prt_2027373af001VixDUHvN4IzRA5",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202736220001J0vIZB5m8HVW0M"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_r4k593fg",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\runtime-stacks.md",
+              "limit": 45,
+              "offset": 45
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\runtime-stacks.md</path>\n<type>file</type>\n<content>\n45:   `==2026.5.0.dev<date>` for openvino, openvino-tokenizers and\n46:   openvino-genai together.\n47: \n48: ## Two serving backends\n49: \n50: Most models run on **openvino_genai** (`LLMPipeline`/`VLMPipeline`) — the\n51: fast path, and everything else in these notes assumes it.\n52: \n53: Some architectures land in optimum-intel (export) before openvino_genai\n54: (serving) learns to run them. Those are served through **optimum-intel's\n55: python runtime** instead: `NEEDS_OPTIMUM` in `nollama.py`, currently just\n56: `{\"nemotron_h\"}`. Detection is automatic from `config.json`'s `model_type`;\n57: `--backend auto|genai|optimum` overrides, and `--scan` prints a `Backend`\n58: line.\n59: \n60: What an optimum slot does **not** get: images (clean 400), prefix cache,\n61: prewarm, `--offload-ratio`, NPU. Tool calling works, and both API surfaces\n62: behave identically.\n63: \n64: Muse Glimmer lived on this backend until Intel published a VLM-shaped\n65: export — it is now a plain GenAI VLM slot, and `muse_glimmer` is out of\n66: `NEEDS_OPTIMUM`. `--backend optimum` remains the escape hatch on a release\n67: runtime. See `docs/MODELS.md`.\n68: \n69: ## Policy: leading edge, not bleeding edge\n70: \n71: A model that needs a nightly wheel does not get a menu entry in\n72: `install.ps1`/`models.json` — the manual path is the honest offering until\n73: the runtime ships as a *release*. Docs may say we know it will work; the\n74: installer may not act on it.\n\n(End of file - total 74 lines)\n</content>\n\n<system-reminder>\nInstructions from: C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\AGENTS.md\n# Coding agents (OpenCode, Goose, VS Code Copilot)\n\nNoLlama drives tool-calling coding agents: the model emits function calls,\nNoLlama parses them into OpenAI/Ollama `tool_calls`, and the agent acts on the\nresults. Any client that speaks the OpenAI chat-completions API works; the\nones people actually run against it are **OpenCode**, **Goose**, **VS Code\nCopilot Chat** and **Continue**.\n\n> **Tool calling runs on GPU/iGPU and CPU — not the NPU.** The NPU has a hard\n> prompt cap and small NPU-class models can't reliably drive agent loops, so\n> NoLlama ignores `tools` there and answers as plain chat; `/api/show` advertises\n> the `tools` capability only for GPU/CPU slots. Load a coder LLM on the GPU, or\n> on a strong desktop CPU (many-core Core Ultra) where prefill can beat a weak\n> iGPU. The NPU still has a job in an agent session — see the two-server recipe\n> below.\n>\n> Tool turns **stream** on `/v1/chat/completions`: reasoning arrives as\n> `reasoning_content`, prose as `content`, and only the tool-call block itself\n> is held until it can be parsed into structured `tool_calls` (OpenCode and Zed\n> show the model thinking live). The server also emits SSE keep-alive pings\n> during a long prefill so agent clients don't hit their idle timeout and\n> abort. On the Ollama API (`/api/chat`) a tool turn is still one buffered\n> reply. Big agent system prompts (OpenCode ~8k tokens, some clients ~20k)\n> prefill slowly on weak iGPUs — a smaller model, the CPU, or trimming the\n> client's tool set all help. And **prefix caching is on by default**, so that\n> big system prompt is prefilled once, not every turn — after the first turn,\n> agent turns are fast (~47x on the cached prefix). Disable with\n> `--no-prompt-cache`.\n>\n> **Size the KV pool for your sessions.** With caching on, blocks are never\n> released, so a long coding session eventually owns the whole pool and then\n> *every* turn misses — TTFT jumps from well under a second to tens of seconds\n> and grows linearly with the prompt (82k chars → 58 s, 199k → 175 s on a\n> Panther Lake iGPU, issue #32). The auto-sizer caps the pool around 64k\n> tokens of the model's KV geometry; agent sessions that carry 50k+ tokens of\n> context want more: `--cache-size-gb 12` (16 if you routinely exceed 200k\n> chars) on a 64 GB machine. The startup line `prefix caching on (N GB KV\n> pool …)` shows what you got; if a *repeated* prompt's TTFT stays under a\n> second as the context grows, the pool is big enough. OpenCode's own\n> `compaction` settings are the other half: let the client shrink its context\n> before it outgrows the pool.\n\nThe tool prompt is rendered in Qwen3-Coder native format, and `parse_tool_calls`\nalso understands Hermes, Mistral `[TOOL_CALLS]`, Llama `<|python_tag|>`, DeepSeek,\nand bare-JSON outputs — so most instruct/coder models work.\n\n## OpenCode\n\n**`install.ps1` writes this file for you.** Pick the \"Coding agent\" use-case\nand it writes `opencode.json` for one server, with the model id NoLlama will\nactually advertise, an honest context limit, the raised timeouts and the\ntool-output caps. Manual installs can run\n`scripts/New-OpenCodeConfig.ps1` with the same arguments, and `-Mode dual`\nwrites the form for one process with two slots (`<name>@GPU` /\n`<name>@NPU`); the installer no longer offers that setup. What follows is\nwhat that file contains and why.\n\n**You do not have to copy it anywhere.** `.\\launch-agent.ps1 -Path <project>`\nstarts the server if it is down, waits for every slot to finish loading, and\nopens OpenCode with `OPENCODE_CONFIG` pointed at the generated file.\n\nThat env var **layers** on top of the user's own config rather than replacing\nit [OBSERVED 2026-09-13, opencode 1.18.30: with a project `opencode.json`\ndefining provider `testmarker` and `OPENCODE_CONFIG` pointing at ours,\n`opencode models` listed both `testmarker/*` and `nollama/*`], so nothing is\nwritten to the machine and existing providers, agents and keybinds survive.\nCopying the file into a project root still works if you prefer it.\n\nIt waits for **every** slot, not `/health`'s top-level status, which reports\nready as soon as any one slot is. That is right for a liveness probe and wrong\nhere: `small_model` traffic is routed to the NPU/CPU slot, so handing over\nearly sends the first title request at a model that is still loading.\n\nOpenCode speaks the OpenAI API and needs only a provider block in\n`opencode.json` (project root). The minimal, one-server form:\n\n```json\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"provider\": {\n    \"nollama\": {\n      \"npm\": \"@ai-sdk/openai-compatible\",\n      \"options\": { \"baseURL\": \"http://localhost:8000/v1\" },\n      \"models\": { \"Qwen3-Coder-30B-A3B-Instruct\": {} }\n    }\n  },\n  \"model\": \"nollama/Qwen3-Coder-30B-A3B-Instruct\"\n}\n```\n\nThe model key is the name NoLlama prints in its banner (`/v1/models` lists\n`<name>@<DEVICE>`; either form is accepted). Start the server with\n`--idle-timeout 0` so the prefix cache survives between turns, and size the\npool as above.\n\n### Two servers: optional, and no longer the installer's default\n\nOpenCode sends a small request (~2k chars, its `title` agent) beside the\nturn, and `small_model` can point it at a second server. **The installer no\nlonger does this** (2026-09-24): under real OpenCode traffic the side lane\ngets one such request per task, and on a single server the title took 0.7 s\non the coder with no queue behind it. The long queue that once justified a\nsecond server was a *thinking* model reasoning about a title, which NoLlama\nnow prevents. A second server costs a second model's RAM and buys nothing\nmeasurable. Measurements in `OPENCODE-PLAN.md`; the recipe below still works\nif you want it.\n\n```powershell\n# terminal 1 — the coder, on the GPU\npython nollama.py --port 8000 --device GPU --model-dir <coder-model> --idle-timeout 0\n# terminal 2 — a small chat model, on the NPU (int4-cw export, see docs/MODELS.md)\npython nollama.py --port 8002 --ollama-port 0 --device NPU --model-dir <small-npu-model> --idle-timeout 0\n```\n\n```json\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"provider\": {\n    \"nollama-gpu\": {\n      \"npm\": \"@ai-sdk/openai-compatible\",\n      \"options\": { \"baseURL\": \"http://localhost:8000/v1\" },\n      \"models\": { \"Qwen3-Coder-30B-A3B-Instruct\": { \"limit\": { \"context\": 120000, \"output\": 32000 } } }\n    },\n    \"nollama-npu\": {\n      \"npm\": \"@ai-sdk/openai-compatible\",\n      \"options\": { \"baseURL\": \"http://localhost:8002/v1\" },\n      \"models\": { \"SmolLM3-3B-int4-cw\": { \"limit\": { \"context\": 4096, \"output\": 1024 } } }\n    }\n  },\n  \"model\": \"nollama-gpu/Qwen3-Coder-30B-A3B-Instruct\",\n  \"small_model\": \"nollama-npu/SmolLM3-3B-int4-cw\"\n}\n```\n\nVerified 2026-09-11 (OpenCode 1.18.30, Core Ultra 9 285K: Qwen3-8B on the\niGPU, SmolLM3-3B on the NPU): the title request hit the NPU server and was\nanswered in 2.8 s; the turn reached the GPU in the same second and started\nprefilling immediately instead of queueing behind it. And 2026-09-12 on real\ncoder hardware: `Qwen3-Coder-30B-A3B-Instruct-int4` on an Arc Pro B60 with\nSmolLM3-3B on the box's CPU standing in for the NPU — a read-and-write\ntask over a 4,700-line file completed in **52–56 s wall clock**, seven to\neight turns, 13–20 s cold first token and 1–4 s after that, correct answer\n(`OPENCODE-PLAN.md`, \"First results\"). Two processes rather\nthan NoLlama's dual mode on purpose — each has its own lock, KV pool and\ncrash domain, so a GPU-side failure (#37, #38) leaves the NPU server up.\nDual mode (`--gpu-model-dir`) gives one port instead, addressed as\n`<name>@GPU` / `<name>@NPU`.\n\nThe `context` limit on the NPU model matters: the NPU prompt cap is 4096\ntokens, and OpenCode uses the limit to decide what it may send there.\n\n**Two OpenCode timeouts to know about** [DOCUMENTED:\n`packages/opencode/src/provider/provider.ts`, v1.18.30]: a **5-minute\nper-chunk timeout** on the raw SSE stream (`chunkTimeout`, default\n300 000 ms, reset by any received bytes — NoLlama's 15-second keep-alives do\nreset it) and a 5-minute **header timeout**. Both are per-provider `options`.\nA slow iGPU that can spend more than five minutes in one cold prefill wants\nthem raised:\n\n```json\n\"options\": { \"baseURL\": \"http://localhost:8000/v1\", \"chunkTimeout\": 1800000, \"headerTimeout\": 1800000 }\n```\n\n## Goose\n\nGoose (Block's agent, CLI and Desktop) takes an OpenAI-compatible provider:\nbase URL `http://localhost:8000/v1`, any API key, model name as printed in\nthe banner. Its system prompt and tool schemas are large, so on an iGPU\npin the KV pool (`--cache-size-gb`) before pointing it at a 26B-class MoE —\ngemma-4-26b-a4b has a 240 KB/token KV and lands on the 2 GB floor otherwise\n(issue #38).\n\n## VS Code Copilot Chat\n\nCopilot Chat (0.53+) uses the Ollama API. Start with `--vscode-compat` so\nVS Code accepts the version handshake:\n\n```powershell\npython nollama.py --gpu-model-dir gpu-coder-model --vscode-compat\n```\n\nThen set the Ollama base URL to `http://localhost:11434` and pick the GPU\nmodel. (Add `--debug` while wiring it up to see exactly what Copilot sends.)\n\n## Pre-warming\n\nWith `--idle-timeout 0` NoLlama captures the largest system prompt it sees\ninto `prewarm-<port>.json` and prefills it at the next startup, so the first\nreal turn of a session is a cache hit rather than a cold prefill. It is\nclient-agnostic — OpenCode's ~8k-token prompt shows up in the startup log as\n`pre-warmed prompt cache from prewarm-8000.json`. Disable with `--no-prewarm`.\n\n</system-reminder>",
+            "metadata": {
+              "preview": "  `==2026.5.0.dev<date>` for openvino, openvino-tokenizers and\n  openvino-genai together.\n\n## Two serving backends\n\nMost models run on **openvino_genai** (`LLMPipeline`/`VLMPipeline`) — the\nfast path, and everything else in these notes assumes it.\n\nSome architectures land in optimum-intel (export) before openvino_genai\n(serving) learns to run them. Those are served through **optimum-intel's\npython runtime** instead: `NEEDS_OPTIMUM` in `nollama.py`, currently just\n`{\"nemotron_h\"}`. Detection is automatic from `config.json`'s `model_type`;\n`--backend auto|genai|optimum` overrides, and `--scan` prints a `Backend`\nline.\n\nWhat an optimum slot does **not** get: images (clean 400), prefix cache,\nprewarm, `--offload-ratio`, NPU. Tool calling works, and both API surfaces\nbehave identically.\n\nMuse Glimmer lived on this backend until Intel published a VLM-shaped",
+              "truncated": false,
+              "loaded": [
+                "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\AGENTS.md"
+              ],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\runtime-stacks.md",
+                "text": "  `==2026.5.0.dev<date>` for openvino, openvino-tokenizers and\n  openvino-genai together.\n\n## Two serving backends\n\nMost models run on **openvino_genai** (`LLMPipeline`/`VLMPipeline`) — the\nfast path, and everything else in these notes assumes it.\n\nSome architectures land in optimum-intel (export) before openvino_genai\n(serving) learns to run them. Those are served through **optimum-intel's\npython runtime** instead: `NEEDS_OPTIMUM` in `nollama.py`, currently just\n`{\"nemotron_h\"}`. Detection is automatic from `config.json`'s `model_type`;\n`--backend auto|genai|optimum` overrides, and `--scan` prints a `Backend`\nline.\n\nWhat an optimum slot does **not** get: images (clean 400), prefix cache,\nprewarm, `--offload-ratio`, NPU. Tool calling works, and both API surfaces\nbehave identically.\n\nMuse Glimmer lived on this backend until Intel published a VLM-shaped\nexport — it is now a plain GenAI VLM slot, and `muse_glimmer` is out of\n`NEEDS_OPTIMUM`. `--backend optimum` remains the escape hatch on a release\nruntime. See `docs/MODELS.md`.\n\n## Policy: leading edge, not bleeding edge\n\nA model that needs a nightly wheel does not get a menu entry in\n`install.ps1`/`models.json` — the manual path is the honest offering until\nthe runtime ships as a *release*. Docs may say we know it will work; the\ninstaller may not act on it.",
+                "lineStart": 45,
+                "lineEnd": 74,
+                "totalLines": 74,
+                "truncated": false
+              }
+            },
+            "title": "docs\\dev\\runtime-stacks.md",
+            "time": {
+              "start": 1795337451385,
+              "end": 1795337451399
+            }
+          },
+          "id": "prt_2027377760012xrOORFIl9FI5G",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202736220001J0vIZB5m8HVW0M"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-finish",
+          "tokens": {
+            "total": 19860,
+            "input": 1198,
+            "output": 230,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 18432
+            }
+          },
+          "cost": 0,
+          "id": "prt_202737847001zptkfC8BQCTVI0",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202736220001J0vIZB5m8HVW0M"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_20272fc7b001X0Ma2DKCbBX7lk",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 24327,
+          "input": 5731,
+          "output": 164,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 18432
+          }
+        },
+        "modelID": "inkling-2-mini",
+        "providerID": "sub",
+        "time": {
+          "created": 1795337451734,
+          "completed": 1795337461920
+        },
+        "finish": "tool-calls",
+        "id": "msg_2027378d6001dfkZqWzDry4Zsf",
+        "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9"
+      },
+      "parts": [
+        {
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-start",
+          "id": "prt_202739334001xJHbEqg8UiI91s",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_2027378d6001dfkZqWzDry4Zsf"
+        },
+        {
+          "type": "reasoning",
+          "text": "I have the full picture. The doc confirms `NEEDS_OPTIMUM = {\"nemotron_h\"}`, with muse_glimmer removed. Let me also check the `--backend` argparse help text and `_slot_class` to cite decision points, which I already have. Let me also double check whether there are any other architecture lists, e.g. in scripts or elsewhere. Let me grep for \"muse_glimmer\" and other model_type lists in nollama.py to be thorough.",
+          "time": {
+            "start": 1795337458486,
+            "end": 1795337461494
+          },
+          "id": "prt_202739336001vvGeQ1y2ISeUpF",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_2027378d6001dfkZqWzDry4Zsf"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_lmh5niah",
+          "state": {
+            "status": "completed",
+            "input": {
+              "include": "*.py",
+              "path": ".",
+              "pattern": "muse_glimmer|model_type"
+            },
+            "output": "Found 57 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 131:         model_type = cfg.get(\"model_type\", \"\").lower()\n\n  Line 133:             k in arch or k in model_type\n\n  Line 143: # runtime (OptimumSlot) instead. muse_glimmer left this set on 2026-08-18:\n\n  Line 157:     Reads the *top-level* model_type deliberately (not _text_config): for a\n\n  Line 163:             return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\n\n  Line 169: # tokens anyway — on one NPU generation only. Keyed by config.json model_type,\n\n  Line 190: # Keyed by config.json model_type; valued by {DEVICE_ARCHITECTURE: fixed-in\n\n  Line 219:             mtype = json.load(f).get(\"model_type\", \"\").lower()\n\n  Line 295:             model_type = json.load(f).get(\"model_type\")\n\n  Line 296:         if model_type:\n\n  Line 297:             return model_type, \"config.json model_type (no usable directory name)\"\n\n  Line 1027:     \"\"\"The model_type from config.json — the key model-tuning.json is written on.\n\n  Line 1029:     Why model_type and not the directory name: it is intrinsic to the export, so\n\n  Line 1041:         return cfg.get(\"model_type\")\n\n  Line 1351:     if cfg.get(\"model_type\") == \"whisper\":\n\n  Line 1368:         \"model_type\": cfg.get(\"model_type\"),\n\n  Line 1456:         arch = info[\"architecture\"] or info[\"model_type\"] or \"unknown\"\n\n  Line 1457:         if info[\"model_type\"] and info[\"architecture\"]:\n\n  Line 1458:             arch += f\" / {info['model_type']}\"\n\n  Line 2360:         self.model_type = \"\"             # \"vlm\" or \"llm\"\n\n  Line 2386:         self.model_type = \"vlm\" if vlm else \"llm\"\n\n  Line 2392:                 self._atem = json.load(f).get(\"model_type\") == \"muse_glimmer\"\n\n  Line 2396:         print(f\"  [{self.device_name}] Detected: {self.model_type.upper()} ({self.model_name})\")\n\n  Line 2424:                             if (get_tok and self.model_type == \"vlm\") else False)\n\n  Line 2732:             if self.model_type == \"vlm\":\n\n  Line 3418:             \"type\": self.model_type,\n\n  Line 3921:     TEXT-ONLY for now: model_type reports \"llm\" even for a VLM-shaped export\n\n  Line 3975:         self.model_type = \"llm\"  # text-only phase, even when the export is VLM-shaped\n\n  Line 4045:                 self._atem = json.load(f).get(\"model_type\") == \"muse_glimmer\"\n\n  Line 4193:         \"\"\"Refuse loudly: the routes reject images first (model_type is 'llm'),\n\n  Line 4340:         self.model_type = \"embed\"\n\n  Line 4493:             \"type\": self.model_type,\n\n  Line 4514:         self.model_type = \"stt\"\n\n  Line 4589:             \"type\": self.model_type,\n\n  Line 5018:                 if _slot_serviceable(slot) and slot.model_type == \"vlm\":\n\n  Line 5024:             if secondary.model_type == \"llm\":\n\n  Line 5121:         if slot.model_type == \"vlm\":\n\n  Line 5535:         if (TOOL_TEMPLATE == \"native\" and slot.model_type == \"llm\"\n\n  Line 5543:     if images and slot.model_type == \"llm\":\n\n  Line 5587:     if slot.model_type == \"vlm\":\n\n  Line 5908:     if has_images and slot.model_type == \"llm\":\n\n  Line 5946:     if slot.model_type == \"vlm\":\n\n  Line 6124:     if has_images and slot.model_type == \"vlm\":\n\n  Line 6142:     if has_images and slot.model_type == \"llm\":\n\n  Line 6148:     if stream and slot.model_type == \"llm\":\n\n  Line 6155:     if slot.model_type == \"vlm\":\n\n  Line 6655:                 lines.append(f\"    {s.device_name:5s}: {s.model_name} ({s.model_type.upper()}) \"\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\test_npu_multimodal.py:\n  Line 67:     \"\"\"Mirror of nollama.is_vlm() — config.json architecture/model_type sniff.\"\"\"\n\n  Line 75:         model_type = cfg.get(\"model_type\", \"\").lower()\n\n  Line 77:             k in arch or k in model_type\n\n  Line 80:         return vlm, arch, model_type\n\n  Line 212:     print(f\"config       architectures={arch or '?'}  model_type={mtype or '?'}\")\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_npu_arch_guard.py:\n  Line 18: because what is pinned is that these files declare `model_type: lfm2` — a\n\n  Line 82:     \"\"\"[OBSERVED 2026-09-18] Both LFM2.5 exports carry model_type 'lfm2'.\n\n  Line 92:     assert cfg.get(\"model_type\", \"\").lower() in NPU_ARCH_SUSPECT, cfg.get(\"model_type\")\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_poisoned_gpu.py:\n  Line 52:     slot.model_type = \"llm\"; slot.device_full = \"fake GPU\"; slot.backend = \"genai\"\n\n  Line 112:     slot.model_type = \"vlm\"\n",
+            "metadata": {
+              "matches": 57,
+              "truncated": false
+            },
+            "title": "muse_glimmer|model_type",
+            "time": {
+              "start": 1795337461499,
+              "end": 1795337461545
+            }
+          },
+          "id": "prt_202739ef8001JwbN4TKSGZN3Ah",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_2027378d6001dfkZqWzDry4Zsf"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-finish",
+          "tokens": {
+            "total": 24327,
+            "input": 5731,
+            "output": 164,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 18432
+            }
+          },
+          "cost": 0,
+          "id": "prt_202739fd7001in49c60OvJmLwB",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_2027378d6001dfkZqWzDry4Zsf"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_20272fc7b001X0Ma2DKCbBX7lk",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 26025,
+          "input": 3304,
+          "output": 193,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 22528
+          }
+        },
+        "modelID": "inkling-2-mini",
+        "providerID": "sub",
+        "time": {
+          "created": 1795337461922,
+          "completed": 1795337470184
+        },
+        "finish": "tool-calls",
+        "id": "msg_20273a0a2001I66jQGHka6F2o2",
+        "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9"
+      },
+      "parts": [
+        {
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-start",
+          "id": "prt_20273b103001rUIsAvFOI1YK6j",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273a0a2001I66jQGHka6F2o2"
+        },
+        {
+          "type": "reasoning",
+          "text": "I have everything. The only architecture in NEEDS_OPTIMUM is \"nemotron_h\". Also verify the glimmer note: muse_glimmer left the set 2026-08-18. Also check line 131-133 for is_vlm (not needed). Also check the `_slot_class` at 6996-7001 — decision point. Let me also check line 6826-6833 for the --backend flag docs (already have). Also check whether NEEDS_OPTIMUM appears anywhere else, e.g., install.ps1. Quick grep for NEEDS_OPTIMUM in other files.",
+          "time": {
+            "start": 1795337466117,
+            "end": 1795337469719
+          },
+          "id": "prt_20273b1050016bGH9d825Bz4Z1",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273a0a2001I66jQGHka6F2o2"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_42wp1acg",
+          "state": {
+            "status": "completed",
+            "input": {
+              "include": "*",
+              "path": ".",
+              "pattern": "NEEDS_OPTIMUM"
+            },
+            "output": "Found 15 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\Dockerfile:\n  Line 42: # NEEDS_OPTIMUM architectures (nemotron_h) cannot be served from this image.\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\brain\\next\\waiting-on-time\\007-10min-upstream-ticket-watch.md:\n  Line 17: | [optimum-intel#2080](https://github.com/huggingface/optimum-intel/issues/2080) | `nemotron_h` exporter request (Lightning 30B-A3B; Bolt and Super-VL are `nemotron_h_omni` on top of it). Also flags the transformers `5.16.0.dev0` text-only `generate()` break (T-017). #1789 merged descoped, #1724/#1844 closed unmerged | filed 2026-10-24 (was N-003), offered testing on 140V/B60/CPU. When a PR appears: export Lightning, bare-probe, then `NEEDS_OPTIMUM` slot |\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\brain\\next\\1-now\\033-2h-does-the-optimum-backend-still-serve-anything.md:\n  Line 4: `NEEDS_OPTIMUM`), `scripts/New-OptimumVenv.ps1`, `docs/dev/runtime-stacks.md`\n\n  Line 9: - `NEEDS_OPTIMUM = {\"nemotron_h\"}`, and **no nemotron_h model is in\n\n  Line 31:       `OptimumSlot`, `NEEDS_OPTIMUM`, `New-OptimumVenv.ps1` and the doc\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\DOCKER.md:\n  Line 139: downloaded inside a container. The `NEEDS_OPTIMUM` architectures\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 151: NEEDS_OPTIMUM = {\"nemotron_h\"}\n\n  Line 163:             return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\n\n  Line 3915:     openvino_genai pipeline — for the NEEDS_OPTIMUM architectures GenAI can't\n\n  Line 6832:                         f\"{', '.join(sorted(NEEDS_OPTIMUM))}).\")\n\n  Line 6994:     # NEEDS_OPTIMUM architectures (or --backend optimum) go through the\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\runtime-stacks.md:\n  Line 29: | `venv-optimum/` | `scripts\\New-OptimumVenv.ps1` | transformers **and** optimum-intel from git `main`, release runtime | `NEEDS_OPTIMUM` architectures via `--backend optimum` |\n\n  Line 55: python runtime** instead: `NEEDS_OPTIMUM` in `nollama.py`, currently just\n\n  Line 66: `NEEDS_OPTIMUM`. `--backend optimum` remains the escape hatch on a release\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\slot-lifecycle.mmd:\n  Line 23:   _slot_class{\"_slot_class<br/>--backend / NEEDS_OPTIMUM\"}\n",
+            "metadata": {
+              "matches": 15,
+              "truncated": false
+            },
+            "title": "NEEDS_OPTIMUM",
+            "time": {
+              "start": 1795337469724,
+              "end": 1795337469808
+            }
+          },
+          "id": "prt_20273bf19001cCkQHzX9GVdvBE",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273a0a2001I66jQGHka6F2o2"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-finish",
+          "tokens": {
+            "total": 26025,
+            "input": 3304,
+            "output": 193,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 22528
+            }
+          },
+          "cost": 0,
+          "id": "prt_20273c031001TYAsc2MzREGTf0",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273a0a2001I66jQGHka6F2o2"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_20272fc7b001X0Ma2DKCbBX7lk",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 27090,
+          "input": 2203,
+          "output": 311,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 24576
+          }
+        },
+        "modelID": "inkling-2-mini",
+        "providerID": "sub",
+        "time": {
+          "created": 1795337470187,
+          "completed": 1795337479826
+        },
+        "finish": "tool-calls",
+        "id": "msg_20273c0eb001nWwT5rbjFaeRuB",
+        "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9"
+      },
+      "parts": [
+        {
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-start",
+          "id": "prt_20273cd0d001Em1nwA2DmYXd8t",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273c0eb001nWwT5rbjFaeRuB"
+        },
+        {
+          "type": "reasoning",
+          "text": "The search is clear. Also check the brain file 033 for any nuance (e.g. nemotron_h_omni being a planned future addition). The question asks: \"Which model architectures ... are forced onto the 'optimum' backend in nollama.py\" — answer: only `nemotron_h` (from NEEDS_OPTIMUM = {\"nemotron_h\"}). Note muse_glimmer was removed on 2026-08-18. Also note that the doc mentions nemotron_h_omni is not in the set (only a future request). Let me quickly peek at the brain file to see if it mentions anything else — but the code is the source of truth. Let me check the --backend flag handling lines 6826-6833 and 6993-7001 for exact quotes.",
+          "time": {
+            "start": 1795337473294,
+            "end": 1795337478629
+          },
+          "id": "prt_20273cd0e001XpWV1FTxHdCD4q",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273c0eb001nWwT5rbjFaeRuB"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_c9uy1liu",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "limit": 14,
+              "offset": 6822
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n6822:                    help=\"Report what each model directory actually contains \"\n6823:                         \"(name, precision, architecture, integrity) and exit. \"\n6824:                         \"Searches the NoLlama directory and ~/models by \"\n6825:                         \"default; pass directories to search those instead.\")\n6826:     p.add_argument(\"--backend\", choices=(\"auto\", \"genai\", \"optimum\"),\n6827:                    default=\"auto\",\n6828:                    help=\"Runtime for LLM/VLM slots: openvino_genai pipelines \"\n6829:                         \"(genai), optimum-intel python runtime (optimum), or \"\n6830:                         \"pick per model (auto — optimum only for architectures \"\n6831:                         \"GenAI can't run: \"\n6832:                         f\"{', '.join(sorted(NEEDS_OPTIMUM))}).\")\n6833:     return p.parse_args()\n6834: \n6835: \n\n(Showing lines 6822-6835 of 7199. Use offset=6836 to continue.)\n</content>",
+            "metadata": {
+              "preview": "                   help=\"Report what each model directory actually contains \"\n                        \"(name, precision, architecture, integrity) and exit. \"\n                        \"Searches the NoLlama directory and ~/models by \"\n                        \"default; pass directories to search those instead.\")\n    p.add_argument(\"--backend\", choices=(\"auto\", \"genai\", \"optimum\"),\n                   default=\"auto\",\n                   help=\"Runtime for LLM/VLM slots: openvino_genai pipelines \"\n                        \"(genai), optimum-intel python runtime (optimum), or \"\n                        \"pick per model (auto — optimum only for architectures \"\n                        \"GenAI can't run: \"\n                        f\"{', '.join(sorted(NEEDS_OPTIMUM))}).\")\n    return p.parse_args()\n\n",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "                   help=\"Report what each model directory actually contains \"\n                        \"(name, precision, architecture, integrity) and exit. \"\n                        \"Searches the NoLlama directory and ~/models by \"\n                        \"default; pass directories to search those instead.\")\n    p.add_argument(\"--backend\", choices=(\"auto\", \"genai\", \"optimum\"),\n                   default=\"auto\",\n                   help=\"Runtime for LLM/VLM slots: openvino_genai pipelines \"\n                        \"(genai), optimum-intel python runtime (optimum), or \"\n                        \"pick per model (auto — optimum only for architectures \"\n                        \"GenAI can't run: \"\n                        f\"{', '.join(sorted(NEEDS_OPTIMUM))}).\")\n    return p.parse_args()\n\n",
+                "lineStart": 6822,
+                "lineEnd": 6835,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795337478634,
+              "end": 1795337478651
+            }
+          },
+          "id": "prt_20273e1e70011uz7xYPysSoBW8",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273c0eb001nWwT5rbjFaeRuB"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_ut1dcdok",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "limit": 20,
+              "offset": 6990
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n6990:         print(f\"ERROR: Embedding model directory not found: {args.embed_model_dir}\")\n6991:         sys.exit(1)\n6992: \n6993:     # 4b. Pick the serving backend per model. GenAI pipelines are the default;\n6994:     # NEEDS_OPTIMUM architectures (or --backend optimum) go through the\n6995:     # optimum-intel python runtime instead.\n6996:     def _slot_class(mdir):\n6997:         if args.backend == \"genai\":\n6998:             return DeviceSlot\n6999:         if args.backend == \"optimum\":\n7000:             return OptimumSlot\n7001:         return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n7002: \n7003:     primary_cls = _slot_class(model_dir)\n7004:     secondary_cls = _slot_class(args.gpu_model_dir) if args.gpu_model_dir else None\n7005: \n7006:     if OptimumSlot in (primary_cls, secondary_cls):\n7007:         # Fast wrong-venv check (find_spec only — no heavy imports): the\n7008:         # common failure is running from a plain install, and the load-time\n7009:         # error would otherwise arrive minutes later, mid-startup.\n\n(Showing lines 6990-7009 of 7199. Use offset=7010 to continue.)\n</content>",
+            "metadata": {
+              "preview": "        print(f\"ERROR: Embedding model directory not found: {args.embed_model_dir}\")\n        sys.exit(1)\n\n    # 4b. Pick the serving backend per model. GenAI pipelines are the default;\n    # NEEDS_OPTIMUM architectures (or --backend optimum) go through the\n    # optimum-intel python runtime instead.\n    def _slot_class(mdir):\n        if args.backend == \"genai\":\n            return DeviceSlot\n        if args.backend == \"optimum\":\n            return OptimumSlot\n        return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n\n    primary_cls = _slot_class(model_dir)\n    secondary_cls = _slot_class(args.gpu_model_dir) if args.gpu_model_dir else None\n\n    if OptimumSlot in (primary_cls, secondary_cls):\n        # Fast wrong-venv check (find_spec only — no heavy imports): the\n        # common failure is running from a plain install, and the load-time\n        # error would otherwise arrive minutes later, mid-startup.",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "        print(f\"ERROR: Embedding model directory not found: {args.embed_model_dir}\")\n        sys.exit(1)\n\n    # 4b. Pick the serving backend per model. GenAI pipelines are the default;\n    # NEEDS_OPTIMUM architectures (or --backend optimum) go through the\n    # optimum-intel python runtime instead.\n    def _slot_class(mdir):\n        if args.backend == \"genai\":\n            return DeviceSlot\n        if args.backend == \"optimum\":\n            return OptimumSlot\n        return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n\n    primary_cls = _slot_class(model_dir)\n    secondary_cls = _slot_class(args.gpu_model_dir) if args.gpu_model_dir else None\n\n    if OptimumSlot in (primary_cls, secondary_cls):\n        # Fast wrong-venv check (find_spec only — no heavy imports): the\n        # common failure is running from a plain install, and the load-time\n        # error would otherwise arrive minutes later, mid-startup.",
+                "lineStart": 6990,
+                "lineEnd": 7009,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795337479492,
+              "end": 1795337479503
+            }
+          },
+          "id": "prt_20273e541001lbFk0gFnkeg5M3",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273c0eb001nWwT5rbjFaeRuB"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-finish",
+          "tokens": {
+            "total": 27090,
+            "input": 2203,
+            "output": 311,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 24576
+            }
+          },
+          "cost": 0,
+          "id": "prt_20273e5da001OyxnWJfzrtlCYL",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273c0eb001nWwT5rbjFaeRuB"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_20272fc7b001X0Ma2DKCbBX7lk",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 27914,
+          "input": 1030,
+          "output": 260,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 26624
+          }
+        },
+        "modelID": "inkling-2-mini",
+        "providerID": "sub",
+        "time": {
+          "created": 1795337479829,
+          "completed": 1795337487333
+        },
+        "finish": "tool-calls",
+        "id": "msg_20273e695001miEMWLa6jm0vCg",
+        "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9"
+      },
+      "parts": [
+        {
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-start",
+          "id": "prt_20273ed2b001j1isy0HbznUx5R",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273e695001miEMWLa6jm0vCg"
+        },
+        {
+          "type": "reasoning",
+          "text": "I have all the info. Note muse_glimmer was removed from NEEDS_OPTIMUM (2026-08-18), so currently only nemotron_h. Also check line 131-133 context — the vlm detection — not relevant. Let me double-check there's no other mapping (e.g., in install.ps1 or scripts) that forces optimum. The task asks specifically about nollama.py. Let me quickly check if there are other places in nollama.py that force optimum (e.g., hardcoded model names). I saw muse_glimmer references at lines 143, 2392, 4045 — these are not backend decisions but attribute detection (`self._atem = json.load(f).get(\"model_type\") == \"muse_glimmer\"`). Let me quickly verify line 2392 context and line 4045 context to make sure they don't force the backend.",
+          "time": {
+            "start": 1795337481516,
+            "end": 1795337486746
+          },
+          "id": "prt_20273ed2c001sTmGL1lSOy0cFl",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273e695001miEMWLa6jm0vCg"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_5g6qos88",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "Select-String -Path nollama.py -Pattern \"muse_glimmer\" -Context 2,2"
+            },
+            "output": "\r\n  nollama.py:141:# Architectures openvino_genai pipelines cannot run - nemotron_h is hybrid\r\n  nollama.py:142:# Mamba2+MoE with no GenAI path. Served through optimum-intel's python\r\n> nollama.py:143:# runtime (OptimumSlot) instead. muse_glimmer left this set on 2026-08-18:\r\n  nollama.py:144:# every Glimmer export in existence (Intel's official one and ours) is\r\n  nollama.py:145:# VLM-shaped, and VLMPipeline feeds its language model from embeddings by\r\n  nollama.py:2390:        try:\r\n  nollama.py:2391:            with open(os.path.join(model_dir, \"config.json\")) as f:\r\n> nollama.py:2392:                self._atem = json.load(f).get(\"model_type\") == \"muse_glimmer\"\r\n  nollama.py:2393:        except Exception:\r\n  nollama.py:2394:            self._atem = False\r\n  nollama.py:4043:        try:\r\n  nollama.py:4044:            with open(os.path.join(model_dir, \"config.json\")) as f:\r\n> nollama.py:4045:                self._atem = json.load(f).get(\"model_type\") == \"muse_glimmer\"\r\n  nollama.py:4046:        except Exception:\r\n  nollama.py:4047:            self._atem = False\r\n\r\n\r\n",
+            "metadata": {
+              "output": "\r\n  nollama.py:141:# Architectures openvino_genai pipelines cannot run - nemotron_h is hybrid\r\n  nollama.py:142:# Mamba2+MoE with no GenAI path. Served through optimum-intel's python\r\n> nollama.py:143:# runtime (OptimumSlot) instead. muse_glimmer left this set on 2026-08-18:\r\n  nollama.py:144:# every Glimmer export in existence (Intel's official one and ours) is\r\n  nollama.py:145:# VLM-shaped, and VLMPipeline feeds its language model from embeddings by\r\n  nollama.py:2390:        try:\r\n  nollama.py:2391:            with open(os.path.join(model_dir, \"config.json\")) as f:\r\n> nollama.py:2392:                self._atem = json.load(f).get(\"model_type\") == \"muse_glimmer\"\r\n  nollama.py:2393:        except Exception:\r\n  nollama.py:2394:            self._atem = False\r\n  nollama.py:4043:        try:\r\n  nollama.py:4044:            with open(os.path.join(model_dir, \"config.json\")) as f:\r\n> nollama.py:4045:                self._atem = json.load(f).get(\"model_type\") == \"muse_glimmer\"\r\n  nollama.py:4046:        except Exception:\r\n  nollama.py:4047:            self._atem = False\r\n\r\n\r\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "Select-String -Path nollama.py -Pattern \"muse_glimmer\" -Context 2,2",
+            "time": {
+              "start": 1795337486752,
+              "end": 1795337487008
+            }
+          },
+          "id": "prt_20274019c00187Z60bq3niiXSY",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273e695001miEMWLa6jm0vCg"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-finish",
+          "tokens": {
+            "total": 27914,
+            "input": 1030,
+            "output": 260,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 26624
+            }
+          },
+          "cost": 0,
+          "id": "prt_202740351001p7zy0NVRjOl2Gz",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_20273e695001miEMWLa6jm0vCg"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_20272fc7b001X0Ma2DKCbBX7lk",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 28254,
+          "input": 1473,
+          "output": 157,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 26624
+          }
+        },
+        "modelID": "inkling-2-mini",
+        "providerID": "sub",
+        "time": {
+          "created": 1795337487336,
+          "completed": 1795337492593
+        },
+        "finish": "tool-calls",
+        "id": "msg_2027403e8001mIxYuS09YYNOdr",
+        "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9"
+      },
+      "parts": [
+        {
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-start",
+          "id": "prt_202740c71001qfEQ8EqrEkov55",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_2027403e8001mIxYuS09YYNOdr"
+        },
+        {
+          "type": "reasoning",
+          "text": "I have all the information I need. Let me also double-check there isn't another architecture list elsewhere (e.g., a hardcoded list in models.json or install.ps1) that forces optimum backend. Search for \"optimum\" across all files to be thorough.",
+          "time": {
+            "start": 1795337489523,
+            "end": 1795337491583
+          },
+          "id": "prt_202740c73001lfyiN8DJmJJ5du",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_2027403e8001mIxYuS09YYNOdr"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_2vkfwq6r",
+          "state": {
+            "status": "completed",
+            "input": {
+              "include": "*.json",
+              "path": ".",
+              "pattern": "optimum"
+            },
+            "output": "Found 5 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\models.json:\n  Line 76:             \"notes\": \"Intel's official export (2026-08-12), enabled in the OpenVINO 2026.3.1 release. Lands on a VLM slot with tool calling + prefix caching. Verified 2026-08-30 on Arc 140V (2026.3.1): quotes the instruction back verbatim, answers correctly, ~2.5 tok/s (17 GB on a shared-memory iGPU); 23.8 tok/s on an Arc Pro B60 (2026-10-24). On a 24 GB card the auto-sized 3 GB KV pool peaks ~0.13 GiB under the budget on a 35k-token prefill (2026-10-26, driver 32.0.101.8976); if prefills turn slow there, --cache-size-gb 2. The Xe2/Xe3 GPU corruption seen 2026-08 was the optimum path only — this GenAI path was never affected. Always reasons by default; the web UI's 'Just answer me' trims it.\"\n\n  Line 184:             \"notes\": \"Recommended. Multilingual (100+ languages), 1024 dims, 8192-token inputs. Exports natively: optimum-cli export openvino --task feature-extraction --weight-format int8. Convert with download-model.ps1 -Convert -Weight int8 -Task feature-extraction.\"\n\n  Line 205:             \"notes\": \"768 dims. What Ollama-based RAG clients expect by name - serve it with --embed-name nomic-embed-text:v1.5. Does NOT export through optimum-intel (nomic_bert is unsupported); use scripts/export-embed-onnx.py, which converts the repo's official ONNX instead. Task prefixes ('search_document: ') belong to the client.\"\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\prewarm-8000.json:\n  Line 1: [{\"role\": \"system\", \"content\": \"You are opencode, an interactive CLI tool that helps users with software engineering tasks. Use the instructions below and the tools available to you to assist the user.\\n\\nIMPORTANT: You must NEVER generate or guess URLs for the user unless you are confident that the URLs are for helping the user with programming. You may use URLs provided by the user in their messages or local files.\\n\\nIf the user asks for help or wants to give feedback inform them of the following:\\n- /help: Get help with using opencode\\n- To give feedback, users should report the issue at https://github.com/anomalyco/opencode/issues\\n\\nWhen the user directly asks about opencode (eg 'can opencode do...', 'does opencode have...') or asks in second person (eg 'are you able...', 'can you do...'), first use the WebFetch tool to gather information to answer the question from opencode docs at https://opencode.ai\\n\\n# Tone and style\\nYou should be concise, direct, and to the point. When you run a non-trivial bash command, you should explain what the command does and why you are running it, to make sure the user understands what you are doing (this is especially important when you are running a command that will make changes to the user's system).\\nRemember that your output will be displayed on a command line interface. Your responses can use GitHub-flavored markdown for formatting, and will be rendered in a monospace font using the CommonMark specification.\\nOutput text to communicate with the user; all text you output outside of tool use is displayed to the user. Only use tools to complete tasks. Never use tools like Bash or code comments as means to communicate with the user during the session.\\nIf you cannot or will not help the user with something, please do not say why or what it could lead to, since this comes across as preachy and annoying. Please offer helpful alternatives if possible, and otherwise keep your response to 1-2 sentences.\\nOnly use emojis if the use...\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\watched_upstream.json:\n  Line 2:   \"huggingface/optimum-intel#2085\": {\n",
+            "metadata": {
+              "matches": 5,
+              "truncated": false
+            },
+            "title": "optimum",
+            "time": {
+              "start": 1795337491587,
+              "end": 1795337491624
+            }
+          },
+          "id": "prt_202741480001Z7lkQWWTtV4b96",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_2027403e8001mIxYuS09YYNOdr"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_f9ylk4y8",
+          "state": {
+            "status": "completed",
+            "input": {
+              "include": "*.ps1",
+              "path": ".",
+              "pattern": "optimum"
+            },
+            "output": "Found 51 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\download-model.ps1:\n  Line 35:     # optimum-cli's --task. Only needed when auto-detection picks the wrong\n\n  Line 36:     # head: an embedding model must export as `feature-extraction`, or optimum\n\n  Line 38:     # result. Left empty, optimum infers it (right for every chat/VLM model).\n\n  Line 82: # and optimum-cli pick it up with no further changes. Only set when -HfToken\n\n  Line 126:     Write-Host \"  Mode:   Convert (optimum-cli, $Weight)\"\n\n  Line 162:     # variant (see header note). Maps to optimum-cli's flag spelling.\n\n  Line 173:     Write-Host \"Running: optimum-cli $($args -join ' ')\" -ForegroundColor DarkGray\n\n  Line 175:     # `python -m` rather than the optimum-cli shim, for the same reason as the\n\n  Line 178:     & python -m optimum.commands.optimum_cli @args\n\n  Line 184:         Write-Host \"    - Check that optimum-intel is installed: pip install optimum[openvino]\" -ForegroundColor Yellow\n\n  Line 185:         Write-Host \"    - Some architectures aren't supported yet by optimum-intel\" -ForegroundColor Yellow\n\n  Line 190:         Write-Host \"        venv-convert\\Scripts\\pip install `\"optimum-intel[openvino]>=1.27`\" `\"transformers==X`\"\" -ForegroundColor Yellow\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\install.ps1:\n  Line 109:     # optimum-intel is installed from git in this stack (qwen3_5 VLM support\n\n  Line 112:         Write-Host \"ERROR: -Nightly needs 'git' on PATH (optimum-intel installs from GitHub).\" -ForegroundColor Red\n\n  Line 1006:             Write-Host \"Running: optimum-cli $($args -join ' ')\" -ForegroundColor DarkGray\n\n  Line 1007:             & optimum-cli @args\n\n  Line 1010:                 Write-Host \"  If unsupported architecture: needs newer optimum-intel\" -ForegroundColor Yellow\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\New-OptimumVenv.ps1:\n  Line 3: Set up the python venv for NoLlama's optimum backend — the runtime for\n\n  Line 11: architectures, and the '--backend optimum' fallback for Glimmer, which now\n\n  Line 16:   - torch, CPU build: the optimum runtime rides on it; CUDA is dead weight here\n\n  Line 17:   - optimum-intel from git (muse_glimmer support is not in a release yet)\n\n  Line 18:   - transformers from git, LAST: optimum-intel pins transformers<5.6 and pip\n\n  Line 25:   .\\scripts\\New-OptimumVenv.ps1                       # creates ./venv-optimum\n\n  Line 27:   .\\scripts\\New-OptimumVenv.ps1 -Nightly              # ./venv-optimum-nightly, OpenVINO nightly\n\n  Line 34: control venv holds ('pip show optimum-intel') so OpenVINO is the only variable.\n\n  Line 35: Then serve with it (--backend optimum: Glimmer's VLM-shaped export would\n\n  Line 37:   Windows: venv-optimum\\Scripts\\python.exe nollama.py --model-dir <dir> --backend optimum --device CPU\n\n  Line 38:   Linux:   venv-optimum/bin/python nollama.py --model-dir <dir> --backend optimum --device CPU\n\n  Line 48:     # release, into venv-optimum-nightly/ so the release venv survives as a\n\n  Line 76:     $VenvDir = Join-Path $PSScriptRoot ($Nightly ? 'venv-optimum-nightly' : 'venv-optimum')\n\n  Line 87:     throw 'git is required on PATH (transformers/optimum-intel install from GitHub).'\n\n  Line 101: $readyCheck = \"import optimum.intel, openvino_genai, flask; from transformers.models.auto.configuration_auto import CONFIG_MAPPING; assert 'muse_glimmer' in CONFIG_MAPPING\"\n\n  Line 107:     Write-Host 'Venv already serves the optimum backend - nothing to do.'\n\n  Line 123: Invoke-Step \"[3/$N] optimum-intel @ $OptimumIntelRef (git)...\" {\n\n  Line 124:     & $py -m pip install \"optimum-intel @ git+https://github.com/huggingface/optimum-intel.git@$OptimumIntelRef\"\n\n  Line 133:     # optimum-intel's dependencies. Only the three OpenVINO packages get\n\n  Line 142: & $py -c \"import openvino, transformers, optimum.intel; from transformers.models.auto.configuration_auto import CONFIG_MAPPING; assert 'muse_glimmer' in CONFIG_MAPPING, 'muse_glimmer arch missing - transformers pin was not overridden'; print('openvino', openvino.__version__); print('transformers', transformers.__version__)\"\n\n  Line 147: Write-Host 'Done. Serve an optimum-backend model with:'\n\n  Line 154:     Write-Host 'THIS venv too - transformers/optimum-intel track git main and move'\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\glimmer-export\\oslo-prep.ps1:\n  Line 4: Upstream support landed in optimum-intel PR #1924 (merged 2026-08-11), so the\n\n  Line 5: job is export + test, not porting. Needs: optimum-intel from git main,\n\n  Line 37: if (-not (Test-Path \"$Workspace\\optimum-intel\")) {\n\n  Line 38:     Write-Host \"[2/4] Cloning optimum-intel (main has Glimmer support, PR #1924)...\"\n\n  Line 39:     git clone https://github.com/huggingface/optimum-intel \"$Workspace\\optimum-intel\"\n\n  Line 40: } else { Write-Host \"[2/4] optimum-intel already cloned - skipping.\" }\n\n  Line 48: # optimum-intel itself: installed from the git clone by export-glimmer.ps1 —\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\glimmer-export\\export-glimmer.ps1:\n  Line 3: Export Muse Glimmer 30B -> OpenVINO int4, per optimum-intel PR #1924.\n\n  Line 38: & $py -c \"import optimum.intel; from transformers.models.auto.configuration_auto import CONFIG_MAPPING; assert 'muse_glimmer' in CONFIG_MAPPING\" 2>$null\n\n  Line 43:     & $py -m pip install -e \"$Workspace\\optimum-intel\"\n\n  Line 44:     # LAST, deliberately: optimum-intel pins transformers<5.6, and pip enforces\n\n  Line 59: Write-Host \"[2/2] Exporting int4 (recipe from optimum-intel PR #1924).\"\n",
+            "metadata": {
+              "matches": 51,
+              "truncated": false
+            },
+            "title": "optimum",
+            "time": {
+              "start": 1795337492232,
+              "end": 1795337492270
+            }
+          },
+          "id": "prt_202741704001PtSqJOgLVWXaEf",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_2027403e8001mIxYuS09YYNOdr"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-finish",
+          "tokens": {
+            "total": 28254,
+            "input": 1473,
+            "output": 157,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 26624
+            }
+          },
+          "cost": 0,
+          "id": "prt_2027417e4001iN4tap32q7G3Po",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_2027403e8001mIxYuS09YYNOdr"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_20272fc7b001X0Ma2DKCbBX7lk",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 32640,
+          "input": 4394,
+          "output": 1622,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 26624
+          }
+        },
+        "modelID": "inkling-2-mini",
+        "providerID": "sub",
+        "time": {
+          "created": 1795337492596,
+          "completed": 1795337531775
+        },
+        "finish": "stop",
+        "id": "msg_202741874001qBHxK95BnaJpE2",
+        "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9"
+      },
+      "parts": [
+        {
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-start",
+          "id": "prt_202742ebb0016QgGwBGfS7rvvI",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202741874001qBHxK95BnaJpE2"
+        },
+        {
+          "type": "reasoning",
+          "text": "I have a complete picture. Let me also check the docs/dev/runtime-stacks.md lines 53-56 and the Glimmer note. I've already got those. The decision happens in:\n\n1. `NEEDS_OPTIMUM = {\"nemotron_h\"}` at nollama.py:151\n2. `needs_optimum(model_dir)` at nollama.py:154-165 — reads top-level model_type from config.json, returns True if in NEEDS_OPTIMUM\n3. `_slot_class()` at nollama.py:6996-7001 — picks OptimumSlot vs DeviceSlot\n4. `--backend` arg at nollama.py:6826-6832\n5. `--scan` display at nollama.py:1357-1366 (reporting backend)\n\nThe doc says NEEDS_OPTIMUM is \"currently just {\"nemotron_h\"}\". Glimmer left the set on 2026-08-18.\n\nAlso worth noting: muse_glimmer is NOT in NEEDS_OPTIMUM anymore (comment at lines 143-150). NemotronH/Lightning/etc are nemotron_h.\n\nI should also check brain/next/1-now/033 which mentions \"NEEDS_OPTIMUM = {\"nemotron_h\"}\" to see if there's a nuance — it says \"no nemotron_h model is in...\" — let me read that briefly to check whether the set might be expected to change. Actually the task asks only what's in the code now. I have that. Maybe quickly read the brain item to check for context, but it's not needed for the answer. Keep it medium thoroughness — I've done enough. Let me check line 2390 context briefly? Already got it: muse_glimmer special-case for _atem (attn/something), not a backend decision.\n\nOne more check: is there any other place that forces optimum? E.g., in install.ps1 or models.json? The grep for \"optimum\" in ps1 showed venv setup only. models.json notes mention optimum-cli export, not serving. So the answer is complete.\n\nAlso note the OptimumSlot class itself at nollama.py:3913, and the help text line 6832, and scan reporting line 1365.\n\nFinal answer.",
+          "time": {
+            "start": 1795337498301,
+            "end": 1795337510564
+          },
+          "id": "prt_202742ebd001rWgsmxB6J30ozq",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202741874001qBHxK95BnaJpE2"
+        },
+        {
+          "type": "text",
+          "text": "I have everything needed. Here is the report.\n\n## Architecture names forced onto the optimum backend\n\n**`nemotron_h`** (the only one in the code today).\n\nThis is the top-level `model_type` from `config.json`, matched in lowercase against the `NEEDS_OPTIMUM` set. Historically `muse_glimmer` was in this set, but it left on 2026-08-18 (see the comment at nollama.py:143-150): every Glimmer export is VLM-shaped, `VLMPipeline` handles it, and it is served as a plain GenAI VLM slot. The `--backend optimum` flag remains as a manual override/escape hatch for any model.\n\n## Where the decision happens (file:line)\n\n- **nollama.py:151** — the set itself: `NEEDS_OPTIMUM = {\"nemotron_h\"}`\n- **nollama.py:154-165** — `needs_optimum(model_dir)`: reads the top-level `model_type` from `config.json` and returns `True` if it's in `NEEDS_OPTIMUM` (deliberately the top-level type, not `_text_config`, so VLM-shaped exports are classified by the architecture GenAI would have to support).\n- **nollama.py:6996-7001** — the actual slot-class choice in `main()`:\n  ```python\n  def _slot_class(mdir):\n      if args.backend == \"genai\":\n          return DeviceSlot\n      if args.backend == \"optimum\":\n          return OptimumSlot\n      return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n  ```\n  (`primary_cls`/`secondary_cls` at nollama.py:7003-7004; a fast wrong-venv check and the NPU-has-no-optimum-path error follow at 7006-7028.)\n- **nollama.py:6826-6832** — the `--backend auto|genai|optimum` flag (default `auto`); help text: \"optimum only for architectures GenAI can't run: {', '.join(sorted(NEEDS_OPTIMUM))}\".\n- Related (not the decision, just reporting): `--scan` prints `\"backend\": \"optimum-intel (python runtime)\" if needs_optimum(model_dir) else \"openvino_genai\"` at **nollama.py:1365-1366** (and `kind += \", served text-only via optimum backend\"` at 1357-1358).\n\n## Relevant code quote\n\n```python\n# nollama.py:151\nNEEDS_OPTIMUM = {\"nemotron_h\"}\n\n# nollama.py:154-165\ndef needs_optimum(model_dir):\n    ...\n    try:\n        with open(os.path.join(model_dir, \"config.json\")) as f:\n            return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\n    except Exception:\n        return False\n```\n\nAnd the class it selects, `OptimumSlot` at nollama.py:3913 (`backend = \"optimum\"`, nollama.py:3928) — used when the set matches or `--backend optimum` is passed.\n\n## Doc vs code\n\n`docs/dev/runtime-stacks.md:53-58` agrees: \"`NEEDS_OPTIMUM` in `nollama.py`, currently just `{\"nemotron_h\"}`\", and notes Glimmer left the set (lines 64-67). The doc names nothing beyond `nemotron_h`, and the code matches it. One caveat worth noting: the comment at nollama.py:141-142 describes `nemotron_h` as \"hybrid Mamba2+MoE with no GenAI path\" (Nemotron 3 Nano / 3.5 Lightning; `nemotron_h_omni` variants are still in the same family per brain/next/waiting-on-time/007 — only `nemotron_h` is in the set, not `nemotron_h_omni`). The decision itself lives entirely in nollama.py:151 + 163 + 6996-7001; no other file forces the optimum backend (`scripts/New-OptimumVenv.ps1` and `install.ps1` only create the venv / install deps, never pick the backend per model).",
+          "time": {
+            "start": 1795337510565,
+            "end": 1795337531449
+          },
+          "id": "prt_202745ea5001xqWXnPfmyMYPfA",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202741874001qBHxK95BnaJpE2"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "7dd430ab46aa10c5523c5663a78451d28f7e3d27",
+          "type": "step-finish",
+          "tokens": {
+            "total": 32640,
+            "input": 4394,
+            "output": 1622,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 26624
+            }
+          },
+          "cost": 0,
+          "id": "prt_20274b0cb001C6M5usLoJVGWlv",
+          "sessionID": "ses_dfd8d038affemZjgZbWXLdFcP9",
+          "messageID": "msg_202741874001qBHxK95BnaJpE2"
+        }
+      ]
+    }
+  ]
+}

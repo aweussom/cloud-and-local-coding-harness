@@ -1,0 +1,52 @@
+diff --git a/billing/report.py b/billing/report.py
+index f2153cb..bf2fb57 100644
+--- a/billing/report.py
++++ b/billing/report.py
+@@ -8,3 +8,24 @@ def report_total(lines):
+     Why: the monthly report shows one figure in the bank's currency, whatever the invoices were in.
+     """
+     return round(sum(line_total_nok(line) for line in lines), 2)
++
++
++def format_nok(amount):
++    """Format amount as a NOK string with space thousands separators, two decimals.
++
++    Why: the report prints figures for a Norwegian reader, who expects "1 234.50 kr", not "1234.50".
++    """
++    sign = "-" if amount < 0 else ""
++    absolute = abs(amount)
++    whole = int(absolute)
++    cents = round((absolute - whole) * 100)
++    if cents == 100:
++        whole += 1
++        cents = 0
++    digits = str(whole)
++    grouped = []
++    while digits:
++        grouped.append(digits[-3:])
++        digits = digits[:-3]
++    grouped.reverse()
++    return "{}{}.{:02d} kr".format(sign, " ".join(grouped), cents)
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 37bdaff..b6d7deb 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -1,5 +1,6 @@
+ import sys, os
+-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))from billing.invoice import Line
++sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++from billing.invoice import Line
+ from billing.report import report_total
+ 
+ 
+@@ -10,6 +11,10 @@ def test_nok_only_report():
+ def test_mixed_currency_report():
+     assert report_total([Line("hosting", 100.0, "NOK"), Line("licence", 10.0, "EUR")]) == 215.0
+ 
++def test_format_nok():
++    from billing.report import format_nok
++    assert format_nok(1234.5) == "1 234.50 kr"
++
+ if __name__ == "__main__":
+     fails = 0
+     for name, fn in sorted(globals().items()):

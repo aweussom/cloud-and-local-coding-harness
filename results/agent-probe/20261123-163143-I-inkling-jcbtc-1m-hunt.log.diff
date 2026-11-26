@@ -1,0 +1,105 @@
+diff --git a/billing/currency.py b/billing/currency.py
+index 525fa8a..2f01fbb 100644
+--- a/billing/currency.py
++++ b/billing/currency.py
+@@ -1,7 +1,7 @@
+-"""Currency conversion for invoice lines."""
+-from billing.rates import nok_per_unit
+-
+-
+-def to_nok(amount, currency):
+-    """Convert amount in currency to NOK, rounded to two decimals."""
+-    return round(amount / nok_per_unit(currency), 2)
++"""Currency conversion for invoice lines."""
++from billing.rates import nok_per_unit
++
++
++def to_nok(amount, currency):
++    """Convert amount in currency to NOK, rounded to two decimals."""
++    return round(amount * nok_per_unit(currency), 2)
+diff --git a/tests/test_invoice.py b/tests/test_invoice.py
+index 87086ec..7fbae51 100644
+--- a/tests/test_invoice.py
++++ b/tests/test_invoice.py
+@@ -1,16 +1,17 @@
+-import sys, os
+-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))from billing.invoice import Line, line_total_nok
+-
+-
+-def test_nok_line():
+-    assert line_total_nok(Line("hosting", 100.0, "NOK")) == 100.0
+-
+-if __name__ == "__main__":
+-    fails = 0
+-    for name, fn in sorted(globals().items()):
+-        if name.startswith("test_"):
+-            try:
+-                fn(); print("ok  ", name)
+-            except AssertionError as e:
+-                fails += 1; print("FAIL", name, e)
+-    raise SystemExit(1 if fails else 0)
++import sys, os
++sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++from billing.invoice import Line, line_total_nok
++
++
++def test_nok_line():
++    assert line_total_nok(Line("hosting", 100.0, "NOK")) == 100.0
++
++if __name__ == "__main__":
++    fails = 0
++    for name, fn in sorted(globals().items()):
++        if name.startswith("test_"):
++            try:
++                fn(); print("ok  ", name)
++            except AssertionError as e:
++                fails += 1; print("FAIL", name, e)
++    raise SystemExit(1 if fails else 0)
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 37bdaff..9292354 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -1,21 +1,22 @@
+-import sys, os
+-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))from billing.invoice import Line
+-from billing.report import report_total
+-
+-
+-def test_nok_only_report():
+-    assert report_total([Line("hosting", 100.0, "NOK"), Line("support", 50.0, "NOK")]) == 150.0
+-
+-
+-def test_mixed_currency_report():
+-    assert report_total([Line("hosting", 100.0, "NOK"), Line("licence", 10.0, "EUR")]) == 215.0
+-
+-if __name__ == "__main__":
+-    fails = 0
+-    for name, fn in sorted(globals().items()):
+-        if name.startswith("test_"):
+-            try:
+-                fn(); print("ok  ", name)
+-            except AssertionError as e:
+-                fails += 1; print("FAIL", name, e)
+-    raise SystemExit(1 if fails else 0)
++import sys, os
++sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++from billing.invoice import Line
++from billing.report import report_total
++
++
++def test_nok_only_report():
++    assert report_total([Line("hosting", 100.0, "NOK"), Line("support", 50.0, "NOK")]) == 150.0
++
++
++def test_mixed_currency_report():
++    assert report_total([Line("hosting", 100.0, "NOK"), Line("licence", 10.0, "EUR")]) == 215.0
++
++if __name__ == "__main__":
++    fails = 0
++    for name, fn in sorted(globals().items()):
++        if name.startswith("test_"):
++            try:
++                fn(); print("ok  ", name)
++            except AssertionError as e:
++                fails += 1; print("FAIL", name, e)
++    raise SystemExit(1 if fails else 0)
