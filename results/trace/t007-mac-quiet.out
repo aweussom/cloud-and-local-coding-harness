@@ -1,0 +1,3 @@
+=== window probe: inkling-mac-1m-0.40.18 (inkling-2-mini at http://<mac-host>:11435, Claude Code told 1048576 tokens) ===
+  corpus: 150 files; PASS per size = 5/5 codes recalled with tools disabled
+    750000 chars  81 files: PASS           read 81/81 files, 0 compactions, 519s + 307s

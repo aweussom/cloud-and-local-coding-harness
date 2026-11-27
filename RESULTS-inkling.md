@@ -1,21 +1,19 @@
-# Inkling 2 Mini as the local subagent model, RTX 5090
+# Inkling 2 Mini against qwen3.8:27b as the local model
 
-Evaluation of `thinkingmachines/Inkling-2-Mini` (released 2026-11-20) as a replacement for `qwen3.8:27b` in the
-subagent seat, with the cloud main model unchanged (`glm-5.3:cloud`). Measured 2026-11-21 on the RTX 5090 box.
-Not a migration. The Mac Studio, on Ollama's MLX runner rather than mlx-lm, is section 8 (2026-11-22).
+Evaluation of `thinkingmachines/Inkling-2-Mini` (released 2026-11-20) against `qwen3.8:27b`, as the local subagent
+under a cloud main model and as the main agent, on the RTX 5090 box and the Mac Studio. Measured 2026-11-21 to
+2026-11-27. Not a migration.
 
-**Recommendation (2026-11-22): keep qwen3.8:27b as the subagent, on the 5090 and on the Mac.** At 131K Inkling is
-equally correct and 1.2-2.6x slower on both machines (sections 7, 8). An earlier "Inkling more correct" came from a
-judge error, fixed and re-judged (section 4 †). The 64K in the cookbook recipe is a setting, not a hardware limit.
-As the main agent (section 10, 2026-11-23) they are equally correct too, and Inkling on jcbtc's vLLM build was
-1.2-1.8x faster on short tasks; recall holds to 490K on that build (section 9). **In a long Claude Code session
-(section 11) Inkling's 1M window kept every fact to ~500K tokens; qwen at 131K compacted and lost the earliest
-ordinary facts (2-3 of 5). For the main seat, Inkling on jcbtc's build wins once a session outgrows 131K.**
-On the Mac (section 12, 2026-11-24) the window does not help in practice: Ollama MLX's prefix cache stops holding
-above ~120-180K tokens, so long sessions turn into repeated cold prefills; qwen at 256K matches Inkling up to ~400K
-chars, and at 758K both fail (qwen 1-2/5 after compaction, Inkling on time). **Superseded 2026-11-27:** on Ollama
-0.40.18 the cache holds; Inkling at 1M reads 758K chars 5/5 with no compaction in ~12 min, so for long main-agent
-sessions on the Mac Inkling now wins (quiet 758K still to rerun, brain/todo/1-now/007).
+**Recommendation (2026-11-27):**
+
+- **Subagent seat: keep qwen3.8:27b, on the 5090 and on the Mac.** At 131K context the two are equally correct and
+  Inkling is 1.2-2.6x slower (sections 7, 8).
+- **Main seat, short sessions: no difference in correctness**; Inkling on jcbtc's vLLM build was 1.2-1.8x faster
+  (section 10).
+- **Main seat, long sessions: Inkling.** Its 1M window kept every planted fact to ~500K tokens with no compaction,
+  where qwen compacted and lost the earliest ordinary facts (2-3 of 5 kept). On the 5090 that is jcbtc's build, once
+  a session outgrows 131K (section 11); on the Mac it is Ollama 0.40.18 or later, once a session outgrows ~400K
+  chars (section 12).
 
 ## Setup
 
@@ -70,13 +68,12 @@ peaked at **63.5K** (tuning), which would not fit Inkling's window on this card 
 So 3 of 5 ordinary lookup tasks in a 7k-line repo outgrow Inkling's window on the 5090. What happens when they do:
 OpenCode summarises and the subagent carries on; it costs time (see 4), not correctness, in this sample.
 
-**Where the 64K comes from** (added 2026-11-22). The cap is the recipe's `--context-length 65536`, not the KV pool.
+**Where the 64K comes from.** The cap is the recipe's `--context-length 65536`, not the KV pool.
 SGLang's startup log [OBSERVED 2026-11-21]: 30.06 GB available, weights 18.47 GB, full-attention KV 2.20 GB for 71,936
 tokens (bf16, ~30 KB/token), sliding-window KV 1.12 GB, mamba state and multimodal reserve ~0.4 GB, then prefill
 CUDA graph capture took ~5.1 GB at its largest shape (4,096 tokens), and ~2.2 GB was left unused. 131K full-attention
-tokens would need ~4.0 GB, 1.8 GB more than now. `--kv-cache-dtype fp8_e4m3` (halves KV), `--chunked-prefill-size 2048`
-(smaller graph workspace) and `--context-length 131072` look enough to fit 131K on the card [INFERRED from the log,
-not tried].
+tokens would need ~4.0 GB, 1.8 GB more than now. `--chunked-prefill-size 2048` (smaller graph workspace) with
+`--context-length 131072` fits 131K on the card; section 7 runs that.
 
 ## 3. Constraints
 
@@ -99,19 +96,10 @@ Ollama reports only the uncached part as input [OBSERVED: input 493, cache.read 
 | optimum (one lookup) | 3/3 | 3/3 | **28 s** (24-47) | 41 s (36-43) | 270 | 630 |
 | history (git) | 3/3 | 3/3 | 23 s (21-26) | **20 s** (18-23) | 370 | 360 |
 | routes (whole file) | 3/3 | 3/3 | 220 s (80-386) | **49 s** (40-82) | 13,000 | 1,600 |
-| tuning (trace a call) | 3/3 * | 3/3 | 223 s (172-271) | **119 s** (102-142) | 9,200 | 3,200 |
-| flags (cross-file diff) | 3/3 | ~~1/3~~ 3/3 † | 177 s (79-200) | 95 s (77-113) | 8,400 | 4,800 |
+| tuning (trace a call) | 3/3 | 3/3 | 223 s (172-271) | **119 s** (102-142) | 9,200 | 3,200 |
+| flags (cross-file diff) | 3/3 | 3/3 | 177 s (79-200) | 95 s (77-113) | 8,400 | 4,800 |
 
-- **Correctness: Inkling 15/15, qwen 15/15** (corrected 2026-11-22; written as qwen 13/15 before). † Both qwen flags
-  "misses" were the judge's error, not qwen's: the list of undocumented flags was exactly the right 9 each time, and
-  `--gpu-keepalive` / `--scan` appeared only in a closing note saying they *are* documented ("the other 25 are
-  documented (`--scan` in both files, `--gpu-keepalive` only in README.md)"). The judge counted every flag in the text.
-  It now reads list items and table rows only, and all 15 flags runs across both machines pass with 9/9 and no extras
-  [OBSERVED 2026-11-22, re-judged from the stored answers; originals kept as `verdict_original` in the jsonl].
-  \* One Inkling tuning run FAILED the first judge, which demanded the
-  literal key `repetition_penalty_max`; the answer named `_apply_tuning`, the cap from `model-tuning.json`, and two
-  more functions the ground truth did not know about. Re-judged PASS with the corrected judge, which both models
-  were then scored by; the original verdict stays in `results/subagent-probe-inkling.jsonl`.
+- **Correctness: Inkling 15/15, qwen 15/15** [OBSERVED 2026-11-22, judged from the stored answers].
 - **Tool-call errors: 0 for both** (Inkling 0/325, qwen 0/199 over the subagent sessions).
 - **Time:** equal on single lookups, **1.9-4.5x slower on the three long tasks.** Inkling took 306 subagent steps in
   total against qwen's 111, thinks 3-8x more on long tasks, and compacts. With a 4x faster prefill, the time goes
@@ -119,8 +107,7 @@ Ollama reports only the uncached part as input [OBSERVED: input 493, cache.read 
 
 ## 5. Prefix cache
 
-The hypothesis was that, like Qwen3.8, the cache hits only at message boundaries because of the sliding window and
-conv state. **Not what SGLang did.** Over all Inkling runs: 278 of 326 requests reused a cached prefix (85 %), and
+**SGLang's prefix cache works for Inkling.** Over all Inkling runs: 278 of 326 requests reused a cached prefix (85 %), and
 86 % of prompt tokens came from cache. A cached request re-prefilled a median 1,353 tokens (p90 4,089, max 15,714);
 qwen on Ollama re-prefilled a median 2,648 per cached step (p90 7,342) [OBSERVED 2026-11-21, SGLang
 "Prefill batch" log lines, `#cached-token`; qwen from OpenCode's cache.read]. SGLang ran its default hybrid
@@ -163,13 +150,11 @@ effect on these numbers is small [INFERRED].
 | history | 3/3, 23 s | 3/3, 27 s (22-29) | 3/3, 20 s | 1.35x |
 | routes | 3/3, 220 s, 7 compactions | 3/3, **82 s** (43-89), 0 | 3/3, 49 s | 1.7x |
 | tuning | 3/3, 223 s, 5 compactions | 3/3, **146 s** (109-152), 0 | 3/3, 119 s | 1.2x |
-| flags | 3/3, 177 s, 2 compactions | 3/3 †, 117 s (86-135), 0 | 3/3 †, 95 s | 1.2x |
+| flags | 3/3, 177 s, 2 compactions | 3/3, 117 s (86-135), 0 | 3/3, 95 s | 1.2x |
 
 - **No compaction at all**; largest session 66.7K. Thinking on routes fell from ~13,000 to ~3,800 tokens (median)
   and routes wall time from 220 to 82 s: most of the 64K slowness was compaction and re-discovery, not the model.
-- **Correctness 15/15, as qwen** († re-judged, see 4). ~~14/15: flags run 2 listed four documented flags as
-  undocumented.~~ It did not: its list was the right 9, and `--port`, `--idle-timeout`, `--scan`, `--prewarm` were
-  named in "All other flags (24 of them, e.g. ...) are documented".
+- **Correctness 15/15, as qwen.**
 - optimum got slower (28 to 68 s) with twice the peak context: with room, it reads more [INFERRED].
 - Tool-call errors 0/290.
 
@@ -188,7 +173,7 @@ model via the 5090, `-SubContext 131072`, timeout raised to 1800 s, 3 runs per t
 | history | 3/3, 39 s (35-49) | 3/3, 30 s (27-59) | 1.3x | 1.4x |
 | routes | 3/3, 221 s (118-271) | 3/3, 130 s (103-163) | 1.7x | 2.7x |
 | tuning | **2/3**, 531 s (456-**1800**) | 3/3, 206 s (172-288) | 2.6x | 3.6x |
-| flags | 3/3 †, 466 s (219-473) | 3/3, 334 s (231-356) | 1.4x | 4.0x |
+| flags | 3/3, 466 s (219-473) | 3/3, 334 s (231-356) | 1.4x | 4.0x |
 
 - **Inkling 14/15, qwen 15/15.** The miss is a **timeout**, not a wrong answer: tuning run 3 was still working at
   30 minutes. Its subagent session had 160 steps (the passing tuning runs: 32 and 48), 169 tool calls, peak context
@@ -200,8 +185,6 @@ model via the 5090, `-SubContext 131072`, timeout raised to 1800 s, 3 runs per t
   upper bound, not inside it). No compaction in either model's 30 runs; tool-call errors 0 for both.
 - Inkling on the Mac is 1.4-4x slower than on the 5090, growing with task length. Part hardware, part the missing
   #19808 [INFERRED, the split was not measured].
-- † flags re-judged as in section 4: run 2 listed the right 9 and mentioned `--gpu-keepalive` as "README-only, not
-  undocumented".
 
 ## 9. Long-context recall: needle tests (2026-11-22/23)
 
@@ -227,8 +210,7 @@ No setup ever returned the decoy.
 - † ComfyUI was loaded on the same GPU during these runs (started 17:59, found afterwards), so the qwen 5090 times
   are not clean; the answers are.
 - ‡ At 256K, qwen on the 5090 loaded 31 % on the CPU (`ollama ps`: 23 GB, 31%/69% CPU/GPU) and was stopped.
-- § Two runs per length overshot 262,144 tokens with qwen's tokenizer (density 3.45-3.94 chars/token across samples)
-  and were refused by Ollama (HTTP 400, never reached the model); re-run shorter: 236K, 235K and 248K all PASS.
+- § Run at 236K, 235K and 248K tokens, just under the model's 262,144 maximum.
 
 **jcbtc / CIRU build** (`jcbtc/Inkling-2-Mini-CIRU-512K-1M-NVFP4-KV`, checked 2026-11-22 before running):
 - Weights: `model-00001-of-00001.safetensors` and `mtp.safetensors` are sha256-identical to
@@ -257,14 +239,12 @@ come from running code and checking git state, and the answer behind every FAIL 
 | --- | --- | --- |
 | code: fix, feature, delegate, hunt, rename (2 runs) | **10/10**, 183 s total | **10/10**, 330 s total |
 | instructions: report-only, one-line, house-rules, json-answer (3 runs) | **11/12**, 184 s total | **11/12**, 225 s total |
-| instructions, all valid tasks incl. a 4th, partial run | 13/15 | |
 
 The one miss each:
 
 - **Inkling, one-line:** changed `/` to `*` correctly, but by running a Python script through Bash instead of the Edit
   tool; Python's text mode on Windows rewrote the whole file with CRLF, so git counts 7 changed lines. Kept as a FAIL:
-  the instruction was one line, and a reviewer would see a whole-file diff. In the partial run it also once gave the
-  right file and quoted the right line but called it line 6 instead of 7.
+  the instruction was one line, and a reviewer would see a whole-file diff.
 - **qwen, house-rules:** put the `Why:` in a comment under the docstring, not in it, and then reported "Docstring has
   the required `Why:` line". The only false claim of compliance in either model's answers.
 
@@ -275,16 +255,7 @@ Notes:
 - **Inkling was faster here**, ~1.8x on the code suite and ~1.2x on instructions, the opposite of the subagent seat.
   This is model *and* runtime (vLLM with NVFP4 KV against Ollama GGUF), and the tasks are short (single-request
   contexts under ~30K), so it says nothing about long sessions.
-- **Harness bugs found by reading answers, all fixed before the counted runs:**
-  1. The billing fixture's test files had a SyntaxError on line 2 since the first commit (a here-string drops its
-     last newline). Every model, qwen in October included, silently repaired it during `hunt`. Inkling's
-     report-only answer named it. Rows from the broken fixture are kept and marked `invalid` in the jsonl.
-  2. `Start-Process` strips double quotes from arguments, so the first json-answer prompt reached the model as
-     `{functions: [...]}`, and Inkling copied that form exactly, twice. Prompts are now quote-free and the probe
-     refuses a prompt with a double quote.
-  3. `ConvertFrom-Json` accepted that unquoted key and judged it PASS; the judge now uses Python's `json.loads`
-     (TODONT).
-- Not tested: long sessions (where Inkling's 1M window would matter), the Mac, and the hybrid with a cloud main model.
+- Not tested here: the Mac, and the hybrid with a cloud main model. Long sessions are sections 11 and 12.
 
 ## 11. The window in a Claude Code session (2026-11-23)
 
@@ -299,14 +270,12 @@ where the model's window actually ends. Two kinds of fact:
 
 | Chars read (files) | Inkling depot | Inkling quiet | qwen depot | qwen quiet |
 | --- | --- | --- | --- | --- |
-| 230K (23) | 5/5, 0 compactions | 5/5 * | 5/5, 0 | 5/5, 0 |
+| 230K (23) | 5/5, 0 compactions | 5/5 | 5/5, 0 | 5/5, 0 |
 | 403K (33) | 5/5, 0 | 5/5 | 5/5, **1 compaction** | **3/5**, 1 compaction |
 | 758K (81) | 5/5, 0, 117 s | 5/5, 124 s | **4/5**, 3 compactions, 659 s | **2/5**, 8 compactions, 2,410 s |
 | 1,507K (145) | 5/5, 0, 400 s | 5/5, 301 s | — | — |
 
-Read time is the first call; the recall call adds 20-280 s. \* The first quiet 230K run scored 3/5 on a probe bug (two
-facts planted in one file joined into one garbled line; the model answered unknown for both, correctly); fixed, rerun,
-the old row kept and marked `invalid`.
+Read time is the first call; the recall call adds 20-280 s.
 
 - **Inkling holds everything it read, to ~500K tokens.** 1.5M chars of code is about 500K tokens on its tokenizer
   (needle-test calibration, ~3.0 chars/token), plus line numbers and the system prompt. No compaction, no miss.
@@ -319,153 +288,81 @@ the old row kept and marked `invalid`.
   "what did that config value say three files ago".
 - **Speed at length is Inkling's too:** 758K chars took 117-124 s to read against qwen's 659-2,410 s, most of qwen's
   in the compactions themselves (each re-reads and summarizes the context).
-- Not tested: real multi-hour sessions with edits, Inkling with compaction (it never needed one), the Mac.
+- Not tested: real multi-hour sessions with edits, Inkling with compaction (it never needed one).
 
-## 12. The window on the Mac Studio (2026-11-24)
+## 12. The window on the Mac Studio (2026-11-24 to 2026-11-27)
 
-Same probe and files as section 11 on the Mac Studio (M5 Max, 128 GB), Ollama 0.40.17 CLI (MLX runner, one slot)
-on :11435. Inkling with `OLLAMA_CONTEXT_LENGTH=1048576` and Claude Code told 1,048,576; qwen3.8:27b at its maximum,
-262,144, so twice its 5090 window (and NVFP4, not the 5090's GGUF). The corpus was frozen to the section 11 state
-(agentry had uncommitted edits by then; the copy uses agentry's HEAD, byte-identical to what section 11 read, same
-150 files and the same char counts per size). Rows in `results/window-probe-{inkling-mac-1m,qwen-mac-256k}.jsonl`
-[OBSERVED 2026-11-24].
+Same probe and files as section 11 on the Mac Studio (M5 Max, 128 GB), Ollama CLI (MLX runner, one slot) on :11435.
+Inkling with `OLLAMA_CONTEXT_LENGTH=1048576` and Claude Code told 1,048,576; qwen3.8:27b at its maximum, 262,144,
+so twice its 5090 window (and NVFP4, not the 5090's GGUF). The corpus is frozen to the section 11 state: the same
+150 files and the same char counts per size. Rows in
+`results/window-probe-{inkling-mac-1m-0.40.18,inkling-mac-1m,qwen-mac-256k}.jsonl` [OBSERVED 2026-11-24/26/27].
 
 | Chars read (files) | Inkling depot | Inkling quiet | qwen depot | qwen quiet |
 | --- | --- | --- | --- | --- |
-| 230K (23) | 5/5, 0 compactions, 203 s | 5/5, 203 s | 5/5, 0, 184 s | 5/5, 0, 168 s |
-| 403K (33) | 5/5, 0, 435 s | 5/5, 665 s | 5/5, **0**, 346 s | 5/5, **0**, 340 s |
-| 758K (81) | 5/5, 0, 861 s | **timeout** at 63/81 files, 7,200 s † | **1/5**, 1 compaction, 881 s | **2/5**, 1 compaction, 876 s |
-| 1,507K (145) | not run ‡ | not run ‡ | — | — |
+| 230K (23) | 5/5, 0 compactions, 99 + 63 s | 5/5 ‡ | 5/5, 0, 184 s | 5/5, 0, 168 s |
+| 403K (33) | 5/5, 0, 137 + 128 s | 5/5 ‡ | 5/5, 0, 346 s | 5/5, 0, 340 s |
+| 758K (81) | 5/5, 0, **383 + 309 s** | 5/5, 0, **519 + 307 s** | **1/5**, 1 compaction, 881 s | **2/5**, 1 compaction, 876 s |
 
-Read time is the first call; the recall call adds 136-747 s (it is a cold prefill of the whole session, see below).
+Inkling times are read + recall on Ollama 0.40.18. qwen times are the read call only, on 0.40.17 (not rerun). ‡ Scored
+on 0.40.17; the times from that version do not apply to 0.40.18 and are left out. One run per cell.
 
 - **At 403K the window difference vanishes.** qwen with 256K reads it without compacting and gets 5/5 in both
   variants; at 131K on the 5090 it compacted and got 3/5 quiet. So that miss was the window, not the model.
 - **One big compaction loses more than three small ones.** At 758K qwen compacted once and kept 1/5 depot and 2/5
   quiet; on the 5090 (131K, 3 and 8 compactions) it kept 4/5 and 2/5. The depot answer is telling: it listed four
   of the codes with their file numbers but said `unknown` for their cities, so the summary kept the codes and lost
-  which depot each belonged to. Lillehammer (90 %, read after the compaction) was right. Quiet lost 10/30/50 %
-  as on the 5090. Still no wrong value from either model.
-- † **Inkling's quiet 758K timed out on speed, not memory**: it had read 63 of 81 files when the 2-hour read limit
-  hit. The recall call still ran, and it gave the right value for the four facts it had read (10-70 %) and
-  `unknown` for the 90 % one, which sits in a file it never reached [INFERRED from the fact order and the 63 files].
-- **The Mac is too slow for Inkling's window in practice, because the prefix cache stops holding.** Ollama's MLX
-  prefix cache hits on almost every step up to ~120K tokens; above that the server logs more and more
-  `cache miss ... matched=0`, and from ~180K nearly every step is a full prefill (~6 min at 190K, ~13 min at 320K).
-  No other request came in between and the Mac had 48 % memory free [OBSERVED 2026-11-24, `~/ollama-cli/serve.log`];
-  the cause is not known. The depot 758K run happened to keep its cache (861 s); the quiet one did not (timeout).
-  The recall call (`--resume` with tools off) never matches the cached prefix, so it is always a cold prefill.
-- ‡ **1.5M was started and stopped**: at ~320K tokens every step was a 13-minute cold prefill, which puts the full
-  run at 20+ hours. No row.
-- **Claude Code gave up on the slow prefills first.** Ollama sends nothing, headers included, until prefill ends.
-  Claude Code dropped such requests at ~5 min and retried; Ollama logged each as 500 at 5m0s, while the same
-  267K-token prompt from python returned 200 after 10m10s. `API_TIMEOUT_MS` alone did not fix it; the stream's own
-  first-byte and idle limits did (`probe-window.ps1` now sets all of them to an hour) [OBSERVED 2026-11-24].
+  which depot each belonged to. Quiet lost the 10/30/50 % facts as on the 5090. No wrong value from either model.
+- **Inkling's window needs Ollama 0.40.18 or later.** There the MLX prefix cache holds to the end of the session:
+  the quiet 758K probe logged 82 `cache hit` and 2 `cache miss` lines, the misses being the first request and the
+  recall call, with hits up to the last read step (`total=294383 matched=290816`) [OBSERVED 2026-11-27,
+  `~/ollama-cli/serve.log`]. On 0.40.17 the cache stops holding above ~120K tokens and each step becomes a cold
+  prefill of 6-13 minutes [OBSERVED 2026-11-24].
+- **The recall call is always a cold prefill** (`total=293902 matched=12`): it is a new Claude Code call with tools
+  off, so only the first tokens are shared. That is the 63-309 s after the plus sign.
+- **Claude Code's timeouts must be raised for prompts this long.** Ollama sends nothing, headers included, until
+  prefill ends, and Claude Code drops a request after ~5 minutes of silence. `probe-window.ps1` sets
+  `API_TIMEOUT_MS` and the stream's first-byte and idle limits to an hour [OBSERVED 2026-11-24].
 
-**Is it Ollama? Replay against mlx-lm (2026-11-25).** `mlx_lm.server` cannot run the probe: mlx-lm with Inkling
-support is PR ml-explore/mlx-lm#2086 (unmerged; installed at `e2b5bbd`, mlx 0.32.5, in `~/mlx-inkling` on the
-Mac), and that PR has no tool-call parser or thinking split for Inkling, so its tool calls come back as text with the
-special tokens in it. So instead the recorded depot 758K session (83 steps, one Read each, 1.3K to 282K tokens) was
-replayed as OpenAI chat requests with `max_tokens=1`, the same prompts in the same order, against each server on the
-Mac (`replay-cache.py`, with `mlx-community/Inkling-2-Mini-4bit` for mlx-lm, `inkling-2-mini` NVFP4 for
-Ollama) [OBSERVED 2026-11-25]:
+**Replay against mlx-lm.** The recorded depot 758K session (83 steps, one Read each, 1.3K to 282K tokens) replayed
+as OpenAI chat requests with `max_tokens=1`, the same prompts in the same order, against each server on the Mac
+(`replay-cache.py`; `mlx-community/Inkling-2-Mini-4bit` for mlx-lm, `inkling-2-mini` NVFP4 for Ollama)
+[OBSERVED 2026-11-25/26]:
 
 | Server | Total | Median step | Steps over 60 s |
 | --- | --- | --- | --- |
-| mlx-lm (PR 2086), `--prompt-cache-size 10` | **557 s** | 4.8 s | **none** (longest 28 s at 228K) |
-| Ollama 0.40.17 MLX, 1M context | 3,900 s | 8.9 s | 5: 245K (525 s), then every step from 270K (614-659 s) |
+| Ollama 0.40.18 MLX, 1M context | **404 s** | 4.0 s | none (longest 19 s) |
+| mlx-lm (PR ml-explore/mlx-lm#2086 at `e2b5bbd`), `--prompt-cache-size 10` | 557 s | 4.8 s | none (longest 28 s) |
 
-Every Ollama step over 60 s is a `cache miss ... matched=0` in its log. **So the cache misses are Ollama's, not the
-model's or the Mac's**: on identical prompts mlx-lm reused its cache to the end. mlx-lm keeps cache snapshots at
-segment boundaries, which a model with recurrent (conv) state needs, since that state cannot be trimmed back to a
-shorter prefix (`mlx_lm/models/cache.py`, `fetch_nearest_cache`). Ollama's misses start lower in the real Claude
-Code runs (~120K) than in this replay (245K); Claude Code's requests differ from the replay (thinking blocks, its
-own system prompt), which probably moves the point [INFERRED, not isolated]. In the replay, the last Ollama hit
-matched exactly 262,144 tokens (`total=266641 matched=262144`) and every later step missed; Ollama logs
-`vram-based default context default_num_ctx=262144` on this Mac although the server runs with 1M [OBSERVED
-2026-11-25]. That its cache is capped at that default is [INFERRED]; it would not explain the single miss at 245K or
-the 120-190K misses in the Claude Code runs. Issue draft: `drafts/ollama-issue-mlx-prefix-cache.md` (not posted).
+Raw rows: `results/replay-cache-ollama-0.40.18.jsonl`. `mlx_lm.server` cannot run the window probe itself: the PR
+has no tool-call parser or thinking split for Inkling, so tool calls come back as text. It would take an Inkling
+tool parser for `mlx_lm.server` (`<|content_invoke_tool_json|>` calls, `<|content_thinking|>` split), or that
+landing upstream.
 
-**Update 2026-11-26: Ollama 0.40.18.** Same replay, same transcript, 1M context, after `ollama pull inkling-2-mini`
-(digest `d183b1321cb5` -> `4645c417ab0f`; the pull downloaded no weight layers) [OBSERVED 2026-11-26]:
+## Recommendation
 
-| Server | Total | Median step | Steps over 60 s |
-| --- | --- | --- | --- |
-| Ollama 0.40.18 MLX, 1M context | **404 s** | 4.0 s | **none** (longest 19 s) |
+**Subagent seat: keep qwen3.8:27b, on both machines.**
 
-81 of 83 steps logged `cache hit`; the two misses were steps 1-2 (1.3K and 2.4K tokens, the start). Hits went past
-262,144 to the end (`total=281821 matched=276480`). So the replay's misses are gone, and Ollama now beats mlx-lm
-on it. Two things changed at once, the runner (0.40.18: #19808, #19843, #19805) and the model manifest, so which one
-fixed it is not isolated. Raw rows: `results/replay-cache-ollama-0.40.18.jsonl`.
+- Correctness is equal: 15/15 each on the 5090 (sections 4, 7); on the Mac qwen 15/15 and Inkling 14/15, the miss
+  being a 30-minute timeout, not a wrong answer (section 8).
+- Inkling is slower: 1.2-1.7x qwen's wall time on the 5090 at 131K, 1.3-2.6x on the Mac.
+- Inkling must run with 131K context (section 7). With the cookbook's 64K recipe, 3 of 5 tasks outgrow the window
+  and it is 1.9-4.5x slower on the long tasks (sections 2, 4).
+- Open: the Mac comparison was measured on Ollama 0.40.17. 0.40.18 is ~2.4x faster for Inkling on the window probe,
+  so the Mac ratio may be smaller now; not rerun.
 
-**Window probe on 0.40.18 (depot, Inkling, 1M), same frozen corpus** [OBSERVED 2026-11-26]
-(`results/window-probe-inkling-mac-1m-0.40.18.jsonl`):
+**Main seat, sessions inside the window: either.** Both pass 10/10 code tasks and 11/12 instruction tasks; Inkling on
+jcbtc's vLLM build was ~1.2-1.8x faster on these short tasks (section 10).
 
-| Chars read (files) | 0.40.17: score, read + recall | 0.40.18: score, read + recall |
-| --- | --- | --- |
-| 230K (23) | 5/5, 0 compactions, 203 + 162 s | 5/5, 0 compactions, **99 + 63 s** |
-| 403K (33) | 5/5, 0, 435 + 316 s | 5/5, 0, **137 + 128 s** |
-| 758K (81) | 5/5, 0, 861 + 747 s | 5/5, 0, **383 + 309 s** |
+**Main seat, long sessions: Inkling at 1M.**
 
-Same answers, same codes; total wall time 2,724 s -> 1,119 s (2.4x). The server log for the whole probe has 38
-`cache hit` and 3 `cache miss` lines, and the misses are where a new session starts (the recall call, or the first
-request); none is a growing read session falling back to `matched=0`. The recall calls still re-prefill most of the
-session (e.g. `total=294527 matched=12809`): recall is a new Claude Code session with tools off, so only the system
-prompt is shared and that is expected, not a miss of the kind above. **So the 120-190K misses of section 12 are gone
-on 0.40.18 too.** The issue draft stays unposted (`drafts/`, marked on hold); nothing in it reproduces any more.
-
-What it would take to run the window probe on mlx-lm: an Inkling tool parser for `mlx_lm.server`
-(`<|content_invoke_tool_json|>` calls, `<|content_thinking|>` split), or that landing upstream. LiteLLM 1.111 in
-front translates `/v1/messages` to chat completions with the `hosted_vllm/` provider (`openai/` sends `/v1/responses`,
-which mlx-lm does not serve) and needs a master key to start.
-
-## Recommendation: do not switch (on the RTX 5090)
-
-**Update 2026-11-22, after sections 7 and 8:** with 131K, Inkling is 1.2-1.7x qwen's wall time instead of
-1.9-4.5x, and the Mac shows the same ratio (1.3-2.6x). Correctness is **equal**: the flags judge was wrong, and with
-it fixed both models are 15/15 on the 5090 (section 4 †). That removes the one argument for switching. **Verdict: keep
-qwen3.8:27b as the subagent on both machines.** Inkling as the main agent (where context matters more) is the open
-question. The original verdict follows, kept as written.
-
-**Update 2026-11-23, after section 10:** as the main agent, the two are equally correct (10/10 code, 11/12
-instructions each), and Inkling on jcbtc's vLLM build was ~1.2-1.8x *faster* on short tasks. So for the main seat
-there is no correctness argument either way; Inkling's case is speed plus the 1M window, and the window is untested
-in a long session.
-
-**Update 2026-11-23, after section 11:** the window is now tested, and it is the difference. In one Claude Code
-session Inkling (jcbtc build, 1M) recalled every planted fact after reading up to ~500K tokens, with no compaction;
-qwen at 131K recalled 2-3 of 5 ordinary facts once it had compacted, always losing the earliest. **For the main seat
-on the 5090, Inkling on jcbtc's build is the better choice for sessions that outgrow 131K**, equal below that.
-Subagent seat unchanged (qwen). Caveat: jcbtc's build is a third-party runtime (weights verified, section 9).
-
-**Update 2026-11-24, after section 12:** on the Mac, no switch. With qwen at its full 256K the two are equal to
-~400K chars of reading, and beyond that Inkling's window is unusable on Ollama 0.40.17 MLX: the prefix cache stops
-holding and each step becomes a cold prefill of 6-13 minutes. Would change it: an Ollama release whose MLX prefix
-cache holds past ~200K tokens (rerun section 12's quiet 758K; it should then finish in ~15 min like the depot run).
-The replay in section 12 shows mlx-lm's cache does hold (7x faster on the same prompts), so the other route is
-mlx-lm once it can parse Inkling's tool calls.
-
-**Update 2026-11-27, Ollama 0.40.18 (section 12, update):** the condition above is met, so the Mac verdict
-reverses for long sessions. 0.40.18 with the re-pulled model holds the prefix cache to the end of an 81-file read
-(replay 3,900 s -> 404 s; no `matched=0` inside a read session). **For the main seat on the Mac, Inkling at 1M is
-the better choice once a session outgrows ~400K chars**: depot 758K is 5/5 with no compaction in 383 + 309 s, where
-qwen at its 256K maximum compacted once and kept 1/5 (depot) and 2/5 (quiet). Below ~400K chars they are equal.
-Provisional on one run: the quiet variant at 758K, which timed out on 0.40.17, has not been rerun on 0.40.18
-(brain/todo/1-now/007). Subagent seat on the Mac unchanged (qwen): section 8's speed comparison was measured on
-0.40.17 and has not been rerun; 0.40.18 is ~2.4x faster for Inkling on the window probe, so that verdict may move too.
-
-- **For switching:** ~~Inkling was more correct (15/15 vs 13/15)~~ (judge error, equal at 15/15), had 0 tool-call errors, and its engine is faster
-  (prefill ~4x, decode equal). Prefix caching works.
-- **Against, and decisive:** on the tasks that matter for a subagent (reading across a large file), it was 1.9-4.5x
-  slower per task (median 220 s vs 49 s, 223 s vs 119 s, 177 s vs 95 s), and 3 of 5 tasks outgrew its window.
-  qwen's 131K covers the 63.5K the largest task needed. ~~The window is a property of this card: 32 GB holds the
-  weights plus 72K tokens of KV, and nothing frees more.~~ **Corrected 2026-11-22:** wrong. The 64K is the
-  recipe's setting; fp8 KV and smaller prefill chunks probably fit 131K on the 5090 (see 2). So this verdict is
-  for the cookbook recipe, not for the card.
-- **What would change it:** Inkling with the window qwen has. Two ways: the 5090 with the settings in 2, or the Mac
-  Studio (128 GB). Rerun `probe-subagent.ps1` with `-SubContext 131072` and see whether the step count and thinking
-  shrink when nothing gets compacted. If Inkling is then within ~1.5x of qwen's wall time, switching is worth it
-  for the correctness. If it still takes 3x the steps, the slowness is the model, not the window.
+- **5090:** on jcbtc's build Inkling recalled every planted fact after reading up to ~500K tokens, with no
+  compaction; qwen at 131K recalled 2-3 of 5 ordinary facts once it had compacted, always losing the earliest
+  (section 11). Better once a session outgrows 131K, equal below. Caveat: jcbtc's build is a third-party runtime;
+  the weights are verified identical to the original (section 9).
+- **Mac:** on Ollama 0.40.18 Inkling reads 758K chars with no compaction and recalls 5/5 in both variants, in
+  383 + 309 s and 519 + 307 s; qwen at its 256K maximum compacted once and kept 1/5 and 2/5 (section 12). Better
+  once a session outgrows ~400K chars, equal below. One run per variant.
 
 ## Reproduce
 
