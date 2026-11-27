@@ -1,0 +1,1392 @@
+{
+  "info": {
+    "id": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+    "slug": "cosmic-squid",
+    "projectID": "04f30210bd814334c259957836f6ff91d3e8a943",
+    "directory": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+    "path": "",
+    "parentID": "ses_de43ab598ffeouz4FjDRM6qTfP",
+    "title": "List nollama.py HTTP routes (@explore subagent)",
+    "agent": "explore",
+    "model": {
+      "id": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+      "providerID": "sub",
+      "variant": "default"
+    },
+    "version": "1.18.30",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 215989,
+      "output": 1565,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "todowrite",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "task",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1795762250691,
+      "updated": 1795762336037
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1795762250702
+        },
+        "agent": "explore",
+        "model": {
+          "providerID": "sub",
+          "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Research-only task: do NOT edit, create, or modify any file.\n\nIn the directory C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe (and its subdirectories), find the file nollama.py ÔÇö a Flask server (a project called NoLlama). If it does not exist there, search for it anywhere under the working directory; report clearly if you cannot find it.\n\nYour job: enumerate EVERY HTTP route (endpoint) the server exposes, with its HTTP method(s) for each. nollama.py is a single large Python file, so use grep (e.g. for @app.route, @app.get, @app.post, add_url_rule, @v1_bp.route or any blueprint route decorators) to find route registrations, and read only the needed line ranges around each match (read with limit/offset, files may be large) to confirm the exact path string and the methods=... argument. Routes may be registered via Flask decorators, blueprints, or error handlers (e.g. a catch-all 404 handler is worth noting if it's registered as a route). Include Ollama-compat routes (like /api/...) and OpenAI-compat routes (like /v1/...) as well as any others (e.g. /health).\n\nThoroughness: very thorough. Make sure not to miss routes defined with multiple method lists or multiple decorators stacking methods on one path.\n\nReturn in your final message:\n1. The absolute path of the file(s) you examined.\n2. A complete list of routes, each as: METHOD(S) ÔÇö path ÔÇö one short phrase describing it (from the handler name or docstring). Group by path if one path has several methods. Note any catch-all/404 handler.\n3. Anything ambiguous (e.g. a route defined with methods=[\"GET\", \"POST\"] ÔÇö list both).",
+          "id": "prt_21bc563d10014uKgrFPVaczj2K",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc563ce00159Jw7L6HBGbL8G"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 9564,
+          "input": 9508,
+          "output": 56,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762250711,
+          "completed": 1795762253608
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc563d700154YUYVadDuz3Fd",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc565ba001dtSW02JlzgOXM4",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc563d700154YUYVadDuz3Fd"
+        },
+        {
+          "type": "text",
+          "text": "I'll search for the nollama.py file and enumerate all HTTP routes exposed by the Flask server.\n\nFirst, let me locate the file:\n",
+          "time": {
+            "start": 1795762251966,
+            "end": 1795762252812
+          },
+          "id": "prt_21bc568be001A6EQ5YQQBlg7cB",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc563d700154YUYVadDuz3Fd"
+        },
+        {
+          "type": "tool",
+          "tool": "glob",
+          "callID": "call_8c5188b553fc4bd0901f9903",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "**/nollama.py"
+            },
+            "output": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+            "metadata": {
+              "count": 1,
+              "truncated": false
+            },
+            "title": "",
+            "time": {
+              "start": 1795762252810,
+              "end": 1795762252847
+            }
+          },
+          "id": "prt_21bc56c06001SERM1KUkDeX5t9",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc563d700154YUYVadDuz3Fd"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 9564,
+            "input": 9508,
+            "output": 56,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc56e3a0015aW4l4JQtWDzDk",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc563d700154YUYVadDuz3Fd"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 9695,
+          "input": 9598,
+          "output": 97,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762253611,
+          "completed": 1795762256317
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc56f2b001XyM2zLMlSG9Ef2",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc570360017OPsbvT85FXTNt",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc56f2b001XyM2zLMlSG9Ef2"
+        },
+        {
+          "type": "text",
+          "text": "Now I'll examine the nollama.py file to find all HTTP routes. Let me search for route decorators and blueprint routes:\n\n",
+          "time": {
+            "start": 1795762254236,
+            "end": 1795762255702
+          },
+          "id": "prt_21bc5719c0016M9H74P11inXpb",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc56f2b001XyM2zLMlSG9Ef2"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_304a8a9dcdc04d0faee04b72",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "@app\\.(get|post|put|delete|route)|blueprint.*route|add_url_rule",
+              "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py"
+            },
+            "output": "Found 14 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\archive\\OLLAMA-API-PLAN.md:\n  Line 204: @app.route('/api/chat', methods=['POST'])\n\n  Line 205: @app.route('/api/generate', methods=['POST'])\n\n  Line 206: @app.route('/api/tags', methods=['GET'])\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\archive\\WEB-UI-PLAN.md:\n  Line 23: @app.route('/')\n\n  Line 284: @app.route('/')\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 5212: @app.route(\"/\")\n\n  Line 5218: @app.route(\"/health\", methods=[\"GET\"])\n\n  Line 5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n\n  Line 5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n\n  Line 5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n\n  Line 5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n\n  Line 5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n",
+            "metadata": {
+              "matches": 14,
+              "truncated": false
+            },
+            "title": "@app\\.(get|post|put|delete|route)|blueprint.*route|add_url_rule",
+            "time": {
+              "start": 1795762255700,
+              "end": 1795762255802
+            }
+          },
+          "id": "prt_21bc5774f0010XTig5Dch3gNeh",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc56f2b001XyM2zLMlSG9Ef2"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 9695,
+            "input": 9598,
+            "output": 97,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc578cc001j0iGZevFB14Zuu",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc56f2b001XyM2zLMlSG9Ef2"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 10130,
+          "input": 10048,
+          "output": 82,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762256320,
+          "completed": 1795762259338
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc579c0001S473nM9O3Xc0h6",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc57af9001u44fNk5uWzC2IK",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc579c0001S473nM9O3Xc0h6"
+        },
+        {
+          "type": "text",
+          "text": "Let me get a more comprehensive view of all routes by looking for additional patterns and examining the file structure:\n\n",
+          "time": {
+            "start": 1795762257516,
+            "end": 1795762258715
+          },
+          "id": "prt_21bc57e6c001QDhqhjgCp8znWT",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc579c0001S473nM9O3Xc0h6"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_55d5f7719edf4ce49836a68e",
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "pattern": "@v1_bp\\.route|@app\\.route"
+            },
+            "output": "Found 14 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\archive\\OLLAMA-API-PLAN.md:\n  Line 204: @app.route('/api/chat', methods=['POST'])\n\n  Line 205: @app.route('/api/generate', methods=['POST'])\n\n  Line 206: @app.route('/api/tags', methods=['GET'])\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\archive\\WEB-UI-PLAN.md:\n  Line 23: @app.route('/')\n\n  Line 284: @app.route('/')\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 5212: @app.route(\"/\")\n\n  Line 5218: @app.route(\"/health\", methods=[\"GET\"])\n\n  Line 5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n\n  Line 5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n\n  Line 5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n\n  Line 5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n\n  Line 5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n",
+            "metadata": {
+              "matches": 14,
+              "truncated": false
+            },
+            "title": "@v1_bp\\.route|@app\\.route",
+            "time": {
+              "start": 1795762258713,
+              "end": 1795762258768
+            }
+          },
+          "id": "prt_21bc58315001D1HxPFJha6fCeB",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc579c0001S473nM9O3Xc0h6"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 10130,
+            "input": 10048,
+            "output": 82,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc58474001Aj2uT0IwD05hDz",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc579c0001S473nM9O3Xc0h6"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 10568,
+          "input": 10483,
+          "output": 85,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762259341,
+          "completed": 1795762262603
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc5858d001rRVIPGotYqWVp8",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc586cc001T7H32f5QzZ1mcC",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5858d001rRVIPGotYqWVp8"
+        },
+        {
+          "type": "text",
+          "text": "Let me search more broadly for all route definitions in the main file to ensure I capture everything:\n\n\n",
+          "time": {
+            "start": 1795762260566,
+            "end": 1795762261845
+          },
+          "id": "prt_21bc58a56001OavA5d4lLqNbOe",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5858d001rRVIPGotYqWVp8"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_3a06a51c0443459fa4281812",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "offset": 5200,
+              "limit": 100
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n5200: \n5201: \n5202: @app.before_request\n5203: def _debug_openai():\n5204:     \"\"\"Tag --debug dumps from the OpenAI-port app (see _log_request).\"\"\"\n5205:     _log_request(\"OpenAI\")\n5206: \n5207: \n5208: # ---------------------------------------------------------------------------\n5209: # Endpoints\n5210: # ---------------------------------------------------------------------------\n5211: \n5212: @app.route(\"/\")\n5213: def gui():\n5214:     \"\"\"The chat web UI (templates/index.html + static/).\"\"\"\n5215:     return render_template(\"index.html\")\n5216: \n5217: \n5218: @app.route(\"/health\", methods=[\"GET\"])\n5219: def health():\n5220:     \"\"\"Liveness + per-slot state. Contract notes are inline below; the\n5221:     field set is consumed by the web UI status dot and external launchers.\n5222:     ``provenance`` is the runtime/driver/flags block benchmark.py copies into\n5223:     every results file (build_provenance).\"\"\"\n5224:     devices = {}\n5225:     if primary and primary.status != \"not_configured\":\n5226:         devices[primary.device_name.lower()] = primary.info\n5227:     if secondary and secondary.status != \"not_configured\":\n5228:         devices[secondary.device_name.lower()] = secondary.info\n5229:     # prompt_cache stays a bare bool ÔÇö launcher health checks truth-test\n5230:     # it; the details live in prompt_cache_info (per-slot TTFT\n5231:     # and prewarm state are in each device's info block).\n5232:     result = {\"status\": overall_status(), \"version\": __version__,\n5233:               \"devices\": devices,\n5234:               \"provenance\": PROVENANCE,\n5235:               \"prompt_cache\": PROMPT_CACHE,\n5236:               \"prompt_cache_info\": {\n5237:                   \"enabled\": PROMPT_CACHE,\n5238:                   # pinned --cache-size-gb value; null = auto-sized (the\n5239:                   # resolved size is per-slot: devices[*].kv_pool_gb)\n5240:                   \"pool_gb\": PROMPT_CACHE_GB,\n5241:                   \"auto\": PROMPT_CACHE_GB is None,\n5242:                   \"prewarm_file\": PREWARM_FILE,\n5243:               }}\n5244:     if whisper_slot and whisper_slot.status != \"not_configured\":\n5245:         result[\"whisper\"] = whisper_slot.info\n5246:     if embed_slot and embed_slot.status != \"not_configured\":\n5247:         result[\"embed\"] = embed_slot.info\n5248:     return jsonify(result)\n5249: \n5250: \n5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n5252: def list_models():\n5253:     \"\"\"OpenAI model list. Ids are \"name@DEVICE\" so a dual-mode setup exposes\n5254:     both slots distinctly; _route_request accepts either form back.\n5255: \n5256:     Whisper (\"whisper@DEVICE\") and the embedder (bare name) are listed too,\n5257:     for API clients. The web UI's chat picker (loadModels) keeps only ids of\n5258:     the form f\"{info['model']}@{info['device_name']}\" from /health's\n5259:     `devices`, so a slot that cannot chat must report outside `devices`\n5260:     (as whisper and embed do), and these two id shapes must stay in step.\n5261:     \"\"\"\n5262:     data = []\n5263:     for slot in (primary, secondary):\n5264:         if slot and slot.status == \"ready\":\n5265:             data.append({\n5266:                 \"id\": f\"{slot.model_name}@{slot.device_name}\",\n5267:                 \"object\": \"model\",\n5268:                 \"created\": 0,\n5269:                 \"owned_by\": f\"local-{slot.device_name.lower()}\",\n5270:             })\n5271:     if whisper_slot and whisper_slot.status == \"ready\":\n5272:         data.append({\n5273:             \"id\": f\"whisper@{whisper_slot.device_name}\",\n5274:             \"object\": \"model\",\n5275:             \"created\": 0,\n5276:             \"owned_by\": f\"local-{whisper_slot.device_name.lower()}\",\n5277:         })\n5278:     if embed_slot and embed_slot.status == \"ready\":\n5279:         # Bare name, no @DEVICE: unlike the generative slots this one is never\n5280:         # routed to by name (there is only one), and a RAG client looks its\n5281:         # embedding model up by the exact string it has hard-coded.\n5282:         data.append({\n5283:             \"id\": embed_slot.model_name,\n5284:             \"object\": \"model\",\n5285:             \"created\": 0,\n5286:             \"owned_by\": f\"local-{embed_slot.device_name.lower()}\",\n5287:         })\n5288:     return jsonify({\"object\": \"list\", \"data\": data})\n5289: \n5290: \n5291: def _embed_inputs(body):\n5292:     \"\"\"Pull the texts out of whichever embedding request shape arrived.\n5293: \n5294:     Why: the three clients that matter disagree. OpenAI sends `input` as a\n5295:     string or a list, current Ollama sends `input`, pre-0.3 Ollama sends\n5296:     `prompt` as a single string, and LangChain-shaped callers send `text`.\n5297:     Accepting all four costs four lines and removes a whole class of\n5298:     \"returns 400 and the index stays empty\" reports.\n5299: \n\n(Showing lines 5200-5299 of 7199. Use offset=5300 to continue.)\n</content>",
+            "metadata": {
+              "preview": "\n\n@app.before_request\ndef _debug_openai():\n    \"\"\"Tag --debug dumps from the OpenAI-port app (see _log_request).\"\"\"\n    _log_request(\"OpenAI\")\n\n\n# ---------------------------------------------------------------------------\n# Endpoints\n# ---------------------------------------------------------------------------\n\n@app.route(\"/\")\ndef gui():\n    \"\"\"The chat web UI (templates/index.html + static/).\"\"\"\n    return render_template(\"index.html\")\n\n\n@app.route(\"/health\", methods=[\"GET\"])\ndef health():",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "\n\n@app.before_request\ndef _debug_openai():\n    \"\"\"Tag --debug dumps from the OpenAI-port app (see _log_request).\"\"\"\n    _log_request(\"OpenAI\")\n\n\n# ---------------------------------------------------------------------------\n# Endpoints\n# ---------------------------------------------------------------------------\n\n@app.route(\"/\")\ndef gui():\n    \"\"\"The chat web UI (templates/index.html + static/).\"\"\"\n    return render_template(\"index.html\")\n\n\n@app.route(\"/health\", methods=[\"GET\"])\ndef health():\n    \"\"\"Liveness + per-slot state. Contract notes are inline below; the\n    field set is consumed by the web UI status dot and external launchers.\n    ``provenance`` is the runtime/driver/flags block benchmark.py copies into\n    every results file (build_provenance).\"\"\"\n    devices = {}\n    if primary and primary.status != \"not_configured\":\n        devices[primary.device_name.lower()] = primary.info\n    if secondary and secondary.status != \"not_configured\":\n        devices[secondary.device_name.lower()] = secondary.info\n    # prompt_cache stays a bare bool ÔÇö launcher health checks truth-test\n    # it; the details live in prompt_cache_info (per-slot TTFT\n    # and prewarm state are in each device's info block).\n    result = {\"status\": overall_status(), \"version\": __version__,\n              \"devices\": devices,\n              \"provenance\": PROVENANCE,\n              \"prompt_cache\": PROMPT_CACHE,\n              \"prompt_cache_info\": {\n                  \"enabled\": PROMPT_CACHE,\n                  # pinned --cache-size-gb value; null = auto-sized (the\n                  # resolved size is per-slot: devices[*].kv_pool_gb)\n                  \"pool_gb\": PROMPT_CACHE_GB,\n                  \"auto\": PROMPT_CACHE_GB is None,\n                  \"prewarm_file\": PREWARM_FILE,\n              }}\n    if whisper_slot and whisper_slot.status != \"not_configured\":\n        result[\"whisper\"] = whisper_slot.info\n    if embed_slot and embed_slot.status != \"not_configured\":\n        result[\"embed\"] = embed_slot.info\n    return jsonify(result)\n\n\n@app.route(\"/v1/models\", methods=[\"GET\"])\ndef list_models():\n    \"\"\"OpenAI model list. Ids are \"name@DEVICE\" so a dual-mode setup exposes\n    both slots distinctly; _route_request accepts either form back.\n\n    Whisper (\"whisper@DEVICE\") and the embedder (bare name) are listed too,\n    for API clients. The web UI's chat picker (loadModels) keeps only ids of\n    the form f\"{info['model']}@{info['device_name']}\" from /health's\n    `devices`, so a slot that cannot chat must report outside `devices`\n    (as whisper and embed do), and these two id shapes must stay in step.\n    \"\"\"\n    data = []\n    for slot in (primary, secondary):\n        if slot and slot.status == \"ready\":\n            data.append({\n                \"id\": f\"{slot.model_name}@{slot.device_name}\",\n                \"object\": \"model\",\n                \"created\": 0,\n                \"owned_by\": f\"local-{slot.device_name.lower()}\",\n            })\n    if whisper_slot and whisper_slot.status == \"ready\":\n        data.append({\n            \"id\": f\"whisper@{whisper_slot.device_name}\",\n            \"object\": \"model\",\n            \"created\": 0,\n            \"owned_by\": f\"local-{whisper_slot.device_name.lower()}\",\n        })\n    if embed_slot and embed_slot.status == \"ready\":\n        # Bare name, no @DEVICE: unlike the generative slots this one is never\n        # routed to by name (there is only one), and a RAG client looks its\n        # embedding model up by the exact string it has hard-coded.\n        data.append({\n            \"id\": embed_slot.model_name,\n            \"object\": \"model\",\n            \"created\": 0,\n            \"owned_by\": f\"local-{embed_slot.device_name.lower()}\",\n        })\n    return jsonify({\"object\": \"list\", \"data\": data})\n\n\ndef _embed_inputs(body):\n    \"\"\"Pull the texts out of whichever embedding request shape arrived.\n\n    Why: the three clients that matter disagree. OpenAI sends `input` as a\n    string or a list, current Ollama sends `input`, pre-0.3 Ollama sends\n    `prompt` as a single string, and LangChain-shaped callers send `text`.\n    Accepting all four costs four lines and removes a whole class of\n    \"returns 400 and the index stays empty\" reports.\n",
+                "lineStart": 5200,
+                "lineEnd": 5299,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795762261843,
+              "end": 1795762261859
+            }
+          },
+          "id": "prt_21bc58f4f001wE8d9x3h93VU03",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5858d001rRVIPGotYqWVp8"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 10568,
+            "input": 10483,
+            "output": 85,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc590f6001t7puVBQWCnlPKU",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5858d001rRVIPGotYqWVp8"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 12183,
+          "input": 12108,
+          "output": 75,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762262605,
+          "completed": 1795762267570
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc5924d001UzhPnZDNX4Pc6S",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc59356001qUVHkZju8jvjbF",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5924d001UzhPnZDNX4Pc6S"
+        },
+        {
+          "type": "text",
+          "text": "Let me continue reading to find more routes:\n\n\n",
+          "time": {
+            "start": 1795762265834,
+            "end": 1795762267099
+          },
+          "id": "prt_21bc59eea001u5RniwK21N3JrG",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5924d001UzhPnZDNX4Pc6S"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_6b9d663c0a35443ebd0f0c59",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "limit": 100,
+              "offset": 5300
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n5300:     In: the parsed JSON body. Out: a list of strings, empty when the body\n5301:     carries no recognizable input (the caller turns that into a 400).\n5302:     \"\"\"\n5303:     value = body.get(\"input\", body.get(\"prompt\", body.get(\"text\")))\n5304:     if value is None:\n5305:         return []\n5306:     if isinstance(value, str):\n5307:         return [value]\n5308:     if not isinstance(value, (list, tuple)):\n5309:         return [str(value)]\n5310:     return [v if isinstance(v, str) else str(v) for v in value]\n5311: \n5312: \n5313: def _embed_or_error(body):\n5314:     \"\"\"Run one embedding request. Returns (vectors, None) or (None, response).\n5315: \n5316:     Why a tuple rather than raising: both wire shapes (OpenAI and Ollama)\n5317:     need the same three failure replies with different success envelopes, and\n5318:     an exception here would surface to the client as a Flask HTML 500 page.\n5319: \n5320:     In: the parsed body. Out: 503 when no embedding model is loaded, 400 on\n5321:     an empty input list, 500 with the reason when the pipeline itself fails.\n5322:     \"\"\"\n5323:     if not embed_slot or embed_slot.status != \"ready\":\n5324:         return None, (jsonify({\"error\": {\n5325:             \"message\": \"No embedding model loaded. Start NoLlama with --embed-model-dir.\",\n5326:             \"type\": \"server_error\"}}), 503)\n5327:     texts = _embed_inputs(body)\n5328:     if not texts:\n5329:         return None, (jsonify({\"error\": {\n5330:             \"message\": \"No input provided. Send `input` as a string or a list of strings.\",\n5331:             \"type\": \"invalid_request_error\"}}), 400)\n5332:     print(f\"{datetime.now():%H:%M:%S} <- [{embed_slot.device_name}] \"\n5333:           f\"{len(texts)} texts, {sum(len(t) for t in texts)} chars (embed)\", flush=True)\n5334:     t0 = time.time()\n5335:     try:\n5336:         vectors = embed_slot.embed(texts)\n5337:     except Exception as e:\n5338:         print(f\"{datetime.now():%H:%M:%S} !! [{embed_slot.device_name}] \"\n5339:               f\"embed error: {e}\", flush=True)\n5340:         return None, (jsonify({\"error\": {\n5341:             \"message\": f\"Embedding failed: {e}\", \"type\": \"server_error\"}}), 500)\n5342:     print(f\"{datetime.now():%H:%M:%S} -> [{embed_slot.device_name}] \"\n5343:           f\"{len(vectors)} embeddings in {time.time() - t0:.2f}s\", flush=True)\n5344:     return vectors, None\n5345: \n5346: \n5347: def _embed_token_estimate(texts):\n5348:     \"\"\"Rough prompt_tokens for an embedding usage block: ~4 chars per token.\n5349: \n5350:     Why an estimate is honest here: the embedding pipeline does not report a\n5351:     token count, and clients use this field for logging rather than billing.\n5352:     Named so nobody mistakes it for a measurement.\n5353:     \"\"\"\n5354:     return sum(len(t) for t in texts) // 4\n5355: \n5356: \n5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n5358: def openai_embeddings():\n5359:     \"\"\"OpenAI-compatible embeddings. `data` is index-ordered, as clients assume.\"\"\"\n5360:     body = request.get_json(silent=True) or {}\n5361:     vectors, err = _embed_or_error(body)\n5362:     if err:\n5363:         return err\n5364:     tokens = _embed_token_estimate(_embed_inputs(body))\n5365:     return jsonify({\n5366:         \"object\": \"list\",\n5367:         \"model\": body.get(\"model\") or embed_slot.model_name,\n5368:         \"data\": [{\"object\": \"embedding\", \"index\": i, \"embedding\": v}\n5369:                  for i, v in enumerate(vectors)],\n5370:         \"usage\": {\"prompt_tokens\": tokens, \"total_tokens\": tokens},\n5371:     })\n5372: \n5373: \n5374: def _ollama_embed_body():\n5375:     \"\"\"Ollama /api/embed response: the batch shape, `embeddings` plural.\"\"\"\n5376:     body = request.get_json(silent=True) or {}\n5377:     t0 = time.time()\n5378:     vectors, err = _embed_or_error(body)\n5379:     if err:\n5380:         return err\n5381:     return jsonify({\n5382:         \"model\": body.get(\"model\") or embed_slot.model_name,\n5383:         \"embeddings\": vectors,\n5384:         \"total_duration\": int((time.time() - t0) * 1e9),\n5385:         \"load_duration\": 0,\n5386:         \"prompt_eval_count\": _embed_token_estimate(_embed_inputs(body)),\n5387:     })\n5388: \n5389: \n5390: def _ollama_embeddings_legacy_body():\n5391:     \"\"\"Ollama's pre-0.3 /api/embeddings: one vector, key `embedding` singular.\n5392: \n5393:     Why keep it: it is the shape several RAG clients still send, and the two\n5394:     endpoints differ by one letter ÔÇö a client on the old path against a\n5395:     server that only serves the new one gets a 404 and reports \"embeddings\n5396:     are broken\" with nothing else to go on.\n5397:     \"\"\"\n5398:     body = request.get_json(silent=True) or {}\n5399:     vectors, err = _embed_or_error(body)\n\n(Showing lines 5300-5399 of 7199. Use offset=5400 to continue.)\n</content>",
+            "metadata": {
+              "preview": "    In: the parsed JSON body. Out: a list of strings, empty when the body\n    carries no recognizable input (the caller turns that into a 400).\n    \"\"\"\n    value = body.get(\"input\", body.get(\"prompt\", body.get(\"text\")))\n    if value is None:\n        return []\n    if isinstance(value, str):\n        return [value]\n    if not isinstance(value, (list, tuple)):\n        return [str(value)]\n    return [v if isinstance(v, str) else str(v) for v in value]\n\n\ndef _embed_or_error(body):\n    \"\"\"Run one embedding request. Returns (vectors, None) or (None, response).\n\n    Why a tuple rather than raising: both wire shapes (OpenAI and Ollama)\n    need the same three failure replies with different success envelopes, and\n    an exception here would surface to the client as a Flask HTML 500 page.\n",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "    In: the parsed JSON body. Out: a list of strings, empty when the body\n    carries no recognizable input (the caller turns that into a 400).\n    \"\"\"\n    value = body.get(\"input\", body.get(\"prompt\", body.get(\"text\")))\n    if value is None:\n        return []\n    if isinstance(value, str):\n        return [value]\n    if not isinstance(value, (list, tuple)):\n        return [str(value)]\n    return [v if isinstance(v, str) else str(v) for v in value]\n\n\ndef _embed_or_error(body):\n    \"\"\"Run one embedding request. Returns (vectors, None) or (None, response).\n\n    Why a tuple rather than raising: both wire shapes (OpenAI and Ollama)\n    need the same three failure replies with different success envelopes, and\n    an exception here would surface to the client as a Flask HTML 500 page.\n\n    In: the parsed body. Out: 503 when no embedding model is loaded, 400 on\n    an empty input list, 500 with the reason when the pipeline itself fails.\n    \"\"\"\n    if not embed_slot or embed_slot.status != \"ready\":\n        return None, (jsonify({\"error\": {\n            \"message\": \"No embedding model loaded. Start NoLlama with --embed-model-dir.\",\n            \"type\": \"server_error\"}}), 503)\n    texts = _embed_inputs(body)\n    if not texts:\n        return None, (jsonify({\"error\": {\n            \"message\": \"No input provided. Send `input` as a string or a list of strings.\",\n            \"type\": \"invalid_request_error\"}}), 400)\n    print(f\"{datetime.now():%H:%M:%S} <- [{embed_slot.device_name}] \"\n          f\"{len(texts)} texts, {sum(len(t) for t in texts)} chars (embed)\", flush=True)\n    t0 = time.time()\n    try:\n        vectors = embed_slot.embed(texts)\n    except Exception as e:\n        print(f\"{datetime.now():%H:%M:%S} !! [{embed_slot.device_name}] \"\n              f\"embed error: {e}\", flush=True)\n        return None, (jsonify({\"error\": {\n            \"message\": f\"Embedding failed: {e}\", \"type\": \"server_error\"}}), 500)\n    print(f\"{datetime.now():%H:%M:%S} -> [{embed_slot.device_name}] \"\n          f\"{len(vectors)} embeddings in {time.time() - t0:.2f}s\", flush=True)\n    return vectors, None\n\n\ndef _embed_token_estimate(texts):\n    \"\"\"Rough prompt_tokens for an embedding usage block: ~4 chars per token.\n\n    Why an estimate is honest here: the embedding pipeline does not report a\n    token count, and clients use this field for logging rather than billing.\n    Named so nobody mistakes it for a measurement.\n    \"\"\"\n    return sum(len(t) for t in texts) // 4\n\n\n@app.route(\"/v1/embeddings\", methods=[\"POST\"])\ndef openai_embeddings():\n    \"\"\"OpenAI-compatible embeddings. `data` is index-ordered, as clients assume.\"\"\"\n    body = request.get_json(silent=True) or {}\n    vectors, err = _embed_or_error(body)\n    if err:\n        return err\n    tokens = _embed_token_estimate(_embed_inputs(body))\n    return jsonify({\n        \"object\": \"list\",\n        \"model\": body.get(\"model\") or embed_slot.model_name,\n        \"data\": [{\"object\": \"embedding\", \"index\": i, \"embedding\": v}\n                 for i, v in enumerate(vectors)],\n        \"usage\": {\"prompt_tokens\": tokens, \"total_tokens\": tokens},\n    })\n\n\ndef _ollama_embed_body():\n    \"\"\"Ollama /api/embed response: the batch shape, `embeddings` plural.\"\"\"\n    body = request.get_json(silent=True) or {}\n    t0 = time.time()\n    vectors, err = _embed_or_error(body)\n    if err:\n        return err\n    return jsonify({\n        \"model\": body.get(\"model\") or embed_slot.model_name,\n        \"embeddings\": vectors,\n        \"total_duration\": int((time.time() - t0) * 1e9),\n        \"load_duration\": 0,\n        \"prompt_eval_count\": _embed_token_estimate(_embed_inputs(body)),\n    })\n\n\ndef _ollama_embeddings_legacy_body():\n    \"\"\"Ollama's pre-0.3 /api/embeddings: one vector, key `embedding` singular.\n\n    Why keep it: it is the shape several RAG clients still send, and the two\n    endpoints differ by one letter ÔÇö a client on the old path against a\n    server that only serves the new one gets a 404 and reports \"embeddings\n    are broken\" with nothing else to go on.\n    \"\"\"\n    body = request.get_json(silent=True) or {}\n    vectors, err = _embed_or_error(body)",
+                "lineStart": 5300,
+                "lineEnd": 5399,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795762267097,
+              "end": 1795762267113
+            }
+          },
+          "id": "prt_21bc5a3d40017V17Ninv4lq9xw",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5924d001UzhPnZDNX4Pc6S"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 12183,
+            "input": 12108,
+            "output": 75,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc5a4c8001qm1joMRvq3GS2q",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5924d001UzhPnZDNX4Pc6S"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 13906,
+          "input": 13831,
+          "output": 75,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762267572,
+          "completed": 1795762272819
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc5a5b4001HqIAB85gjlp2fI",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc5a6f3001FXOerNAAihaqOb",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5a5b4001HqIAB85gjlp2fI"
+        },
+        {
+          "type": "text",
+          "text": "Let me continue to find the remaining routes:\n\n\n",
+          "time": {
+            "start": 1795762271154,
+            "end": 1795762272284
+          },
+          "id": "prt_21bc5b3b20015LwOHN6uE7rxIB",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5a5b4001HqIAB85gjlp2fI"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_d36ad739135746e0bca61bd0",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "limit": 100,
+              "offset": 5400
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n5400:     if err:\n5401:         return err\n5402:     return jsonify({\"embedding\": vectors[0]})\n5403: \n5404: \n5405: # The Ollama-shaped embedding routes are served on BOTH ports. A RAG client is\n5406: # configured with ONE base URL for chat and embeddings, and with\n5407: # --ollama-port 0 the Ollama port does not exist at all ÔÇö so without these the\n5408: # client silently gets no vectors. (Mirrors ollama_v1_chat_completions, which\n5409: # serves the OpenAI path on the Ollama port for the same reason.)\n5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n5411: def openai_port_ollama_embed():\n5412:     \"\"\"Ollama batch embeddings on the OpenAI port. See _ollama_embed_body.\"\"\"\n5413:     return _ollama_embed_body()\n5414: \n5415: \n5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n5417: def openai_port_ollama_embeddings_legacy():\n5418:     \"\"\"Legacy single-vector embeddings on the OpenAI port.\"\"\"\n5419:     return _ollama_embeddings_legacy_body()\n5420: \n5421: \n5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n5423: def cancel_generation():\n5424:     \"\"\"Stop any in-progress generation. Returns immediately.\"\"\"\n5425:     for slot in (primary, secondary):\n5426:         if slot:\n5427:             slot.cancel()\n5428:     return jsonify({\"status\": \"ok\"})\n5429: \n5430: \n5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n5432: def audio_transcriptions():\n5433:     \"\"\"OpenAI-compatible speech-to-text. Accepts multipart form with audio file.\"\"\"\n5434:     if not whisper_slot or whisper_slot.status != \"ready\":\n5435:         return openai_error(\n5436:             \"No speech-to-text model loaded. Use --whisper-dir.\", \"server_error\", 503,\n5437:         )\n5438: \n5439:     if \"file\" not in request.files:\n5440:         return openai_error(\"'file' is required (multipart form upload)\")\n5441: \n5442:     audio_file = request.files[\"file\"]\n5443:     language = request.form.get(\"language\")\n5444:     response_format = request.form.get(\"response_format\", \"json\")\n5445: \n5446:     try:\n5447:         audio_samples = _load_audio(audio_file)\n5448:     except Exception as e:\n5449:         return openai_error(f\"Failed to read audio: {e}\")\n5450: \n5451:     duration = len(audio_samples) / 16000\n5452:     lang_tag = f\", lang={language}\" if language else \"\"\n5453:     print(f\"\\n{datetime.now():%H:%M:%S} <- [{whisper_slot.device_name}] \"\n5454:           f\"Whisper {duration:.1f}s audio{lang_tag}\", flush=True)\n5455: \n5456:     t0 = time.perf_counter()\n5457:     try:\n5458:         text = whisper_slot.transcribe(audio_samples, language=language)\n5459:     except Exception as e:\n5460:         print(f\"{datetime.now():%H:%M:%S} !! [{whisper_slot.device_name}] \"\n5461:               f\"Whisper error: {e}\", flush=True)\n5462:         return openai_error(f\"Transcription failed: {e}\", \"server_error\", 500)\n5463: \n5464:     elapsed = time.perf_counter() - t0\n5465:     print(f\"{datetime.now():%H:%M:%S} -> [{whisper_slot.device_name}] \"\n5466:           f\"Whisper {len(text)} chars in {elapsed:.1f}s\", flush=True)\n5467: \n5468:     if response_format == \"text\":\n5469:         return Response(text, mimetype=\"text/plain\")\n5470: \n5471:     return jsonify({\"text\": text})\n5472: \n5473: \n5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n5475: def chat_completions():\n5476:     \"\"\"The main OpenAI chat endpoint ÔÇö parse, route, gate tools, then pick one\n5477:     of the generation paths. docs/request-flow.mmd is the map of this\n5478:     function; the inline comments below carry the per-branch why.\n5479:     \"\"\"\n5480:     if overall_status() != \"ready\":\n5481:         return openai_error(\n5482:             f\"Server not ready (status: {overall_status()}). \"\n5483:             \"Check GET /health.\", \"server_error\", 503,\n5484:         )\n5485: \n5486:     body = request.get_json(silent=True)\n5487:     if not body:\n5488:         return openai_error(\"Request body must be JSON\")\n5489:     messages = body.get(\"messages\")\n5490:     if not messages:\n5491:         return openai_error(\"'messages' is required\")\n5492: \n5493:     max_tokens = body.get(\"max_tokens\", 4096)\n5494:     temperature = body.get(\"temperature\", 0.0)\n5495:     top_p = body.get(\"top_p\", 1.0)\n5496:     stream = body.get(\"stream\", False)\n5497:     # Opt-in final usage chunk on a stream (OpenAI's stream_options); the\n5498:     # non-streaming reply always carries usage.\n5499:     include_usage = bool((body.get(\"stream_options\") or {}).get(\"include_usage\"))\n\n(Showing lines 5400-5499 of 7199. Use offset=5500 to continue.)\n</content>",
+            "metadata": {
+              "preview": "    if err:\n        return err\n    return jsonify({\"embedding\": vectors[0]})\n\n\n# The Ollama-shaped embedding routes are served on BOTH ports. A RAG client is\n# configured with ONE base URL for chat and embeddings, and with\n# --ollama-port 0 the Ollama port does not exist at all ÔÇö so without these the\n# client silently gets no vectors. (Mirrors ollama_v1_chat_completions, which\n# serves the OpenAI path on the Ollama port for the same reason.)\n@app.route(\"/api/embed\", methods=[\"POST\"])\ndef openai_port_ollama_embed():\n    \"\"\"Ollama batch embeddings on the OpenAI port. See _ollama_embed_body.\"\"\"\n    return _ollama_embed_body()\n\n\n@app.route(\"/api/embeddings\", methods=[\"POST\"])\ndef openai_port_ollama_embeddings_legacy():\n    \"\"\"Legacy single-vector embeddings on the OpenAI port.\"\"\"\n    return _ollama_embeddings_legacy_body()",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "    if err:\n        return err\n    return jsonify({\"embedding\": vectors[0]})\n\n\n# The Ollama-shaped embedding routes are served on BOTH ports. A RAG client is\n# configured with ONE base URL for chat and embeddings, and with\n# --ollama-port 0 the Ollama port does not exist at all ÔÇö so without these the\n# client silently gets no vectors. (Mirrors ollama_v1_chat_completions, which\n# serves the OpenAI path on the Ollama port for the same reason.)\n@app.route(\"/api/embed\", methods=[\"POST\"])\ndef openai_port_ollama_embed():\n    \"\"\"Ollama batch embeddings on the OpenAI port. See _ollama_embed_body.\"\"\"\n    return _ollama_embed_body()\n\n\n@app.route(\"/api/embeddings\", methods=[\"POST\"])\ndef openai_port_ollama_embeddings_legacy():\n    \"\"\"Legacy single-vector embeddings on the OpenAI port.\"\"\"\n    return _ollama_embeddings_legacy_body()\n\n\n@app.route(\"/v1/cancel\", methods=[\"POST\"])\ndef cancel_generation():\n    \"\"\"Stop any in-progress generation. Returns immediately.\"\"\"\n    for slot in (primary, secondary):\n        if slot:\n            slot.cancel()\n    return jsonify({\"status\": \"ok\"})\n\n\n@app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\ndef audio_transcriptions():\n    \"\"\"OpenAI-compatible speech-to-text. Accepts multipart form with audio file.\"\"\"\n    if not whisper_slot or whisper_slot.status != \"ready\":\n        return openai_error(\n            \"No speech-to-text model loaded. Use --whisper-dir.\", \"server_error\", 503,\n        )\n\n    if \"file\" not in request.files:\n        return openai_error(\"'file' is required (multipart form upload)\")\n\n    audio_file = request.files[\"file\"]\n    language = request.form.get(\"language\")\n    response_format = request.form.get(\"response_format\", \"json\")\n\n    try:\n        audio_samples = _load_audio(audio_file)\n    except Exception as e:\n        return openai_error(f\"Failed to read audio: {e}\")\n\n    duration = len(audio_samples) / 16000\n    lang_tag = f\", lang={language}\" if language else \"\"\n    print(f\"\\n{datetime.now():%H:%M:%S} <- [{whisper_slot.device_name}] \"\n          f\"Whisper {duration:.1f}s audio{lang_tag}\", flush=True)\n\n    t0 = time.perf_counter()\n    try:\n        text = whisper_slot.transcribe(audio_samples, language=language)\n    except Exception as e:\n        print(f\"{datetime.now():%H:%M:%S} !! [{whisper_slot.device_name}] \"\n              f\"Whisper error: {e}\", flush=True)\n        return openai_error(f\"Transcription failed: {e}\", \"server_error\", 500)\n\n    elapsed = time.perf_counter() - t0\n    print(f\"{datetime.now():%H:%M:%S} -> [{whisper_slot.device_name}] \"\n          f\"Whisper {len(text)} chars in {elapsed:.1f}s\", flush=True)\n\n    if response_format == \"text\":\n        return Response(text, mimetype=\"text/plain\")\n\n    return jsonify({\"text\": text})\n\n\n@app.route(\"/v1/chat/completions\", methods=[\"POST\"])\ndef chat_completions():\n    \"\"\"The main OpenAI chat endpoint ÔÇö parse, route, gate tools, then pick one\n    of the generation paths. docs/request-flow.mmd is the map of this\n    function; the inline comments below carry the per-branch why.\n    \"\"\"\n    if overall_status() != \"ready\":\n        return openai_error(\n            f\"Server not ready (status: {overall_status()}). \"\n            \"Check GET /health.\", \"server_error\", 503,\n        )\n\n    body = request.get_json(silent=True)\n    if not body:\n        return openai_error(\"Request body must be JSON\")\n    messages = body.get(\"messages\")\n    if not messages:\n        return openai_error(\"'messages' is required\")\n\n    max_tokens = body.get(\"max_tokens\", 4096)\n    temperature = body.get(\"temperature\", 0.0)\n    top_p = body.get(\"top_p\", 1.0)\n    stream = body.get(\"stream\", False)\n    # Opt-in final usage chunk on a stream (OpenAI's stream_options); the\n    # non-streaming reply always carries usage.\n    include_usage = bool((body.get(\"stream_options\") or {}).get(\"include_usage\"))",
+                "lineStart": 5400,
+                "lineEnd": 5499,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795762272283,
+              "end": 1795762272300
+            }
+          },
+          "id": "prt_21bc5b817001PqjXT4TXKpTXuC",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5a5b4001HqIAB85gjlp2fI"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 13906,
+            "input": 13831,
+            "output": 75,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc5b94f00112QD07YsSv2mkY",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5a5b4001HqIAB85gjlp2fI"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 15528,
+          "input": 15458,
+          "output": 70,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762272821,
+          "completed": 1795762278688
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc5ba35001o0W166nLBNg1cA",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc5bb6e001yxRxg3cI4QzJY3",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5ba35001o0W166nLBNg1cA"
+        },
+        {
+          "type": "text",
+          "text": "Let me search for any additional routes that might be defined with different patterns:\n\n\n",
+          "time": {
+            "start": 1795762276649,
+            "end": 1795762277770
+          },
+          "id": "prt_21bc5c929001SEUBb5z3lamEiz",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5ba35001o0W166nLBNg1cA"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_045cfee4c35e4a6e8f1a89be",
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "pattern": "route\\([^)]*\\)"
+            },
+            "output": "Found 30 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\archive\\OLLAMA-API-PLAN.md:\n  Line 204: @app.route('/api/chat', methods=['POST'])\n\n  Line 205: @app.route('/api/generate', methods=['POST'])\n\n  Line 206: @app.route('/api/tags', methods=['GET'])\n\n  Line 267: @ollama_app.route('/api/chat', methods=['POST'])\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\archive\\WEB-UI-PLAN.md:\n  Line 23: @app.route('/')\n\n  Line 284: @app.route('/')\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 4882:     def route(pieces):\n\n  Line 4908:             for f in route(splitter.feed(token)):\n\n  Line 4923:         yield from route(splitter.close())\n\n  Line 5212: @app.route(\"/\")\n\n  Line 5218: @app.route(\"/health\", methods=[\"GET\"])\n\n  Line 5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n\n  Line 5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n\n  Line 5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n\n  Line 5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n\n  Line 5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n\n  Line 5733: @ollama_app.route(\"/\")\n\n  Line 5740: @ollama_app.route(\"/api/version\", methods=[\"GET\"])\n\n  Line 5752: @ollama_app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5758: @ollama_app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5764: @ollama_app.route(\"/api/tags\", methods=[\"GET\"])\n\n  Line 5798: @ollama_app.route(\"/api/show\", methods=[\"POST\"])\n\n  Line 5845: @ollama_app.route(\"/api/chat\", methods=[\"POST\"])\n\n  Line 6079: @ollama_app.route(\"/api/generate\", methods=[\"POST\"])\n\n  Line 6209: @ollama_app.route(\"/api/pull\", methods=[\"POST\"])\n\n  Line 6216: @ollama_app.route(\"/api/delete\", methods=[\"DELETE\"])\n\n  Line 6222: @ollama_app.route(\"/api/copy\", methods=[\"POST\"])\n\n  Line 6228: @ollama_app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n",
+            "metadata": {
+              "matches": 30,
+              "truncated": false
+            },
+            "title": "route\\([^)]*\\)",
+            "time": {
+              "start": 1795762277769,
+              "end": 1795762277829
+            }
+          },
+          "id": "prt_21bc5cd85001EiJDKjvrdR0Rpk",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5ba35001o0W166nLBNg1cA"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 15528,
+            "input": 15458,
+            "output": 70,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc5cf1d001i6wx1Zz36241Bl",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5ba35001o0W166nLBNg1cA"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 16282,
+          "input": 16204,
+          "output": 78,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762278691,
+          "completed": 1795762282562
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc5d123001abM1qQxN5iUFbh",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc5d232001FSIQzaSUwuQBs0",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5d123001abM1qQxN5iUFbh"
+        },
+        {
+          "type": "text",
+          "text": "Let me check for any error handlers or catch-all routes that might be defined:\n\n\n",
+          "time": {
+            "start": 1795762280643,
+            "end": 1795762281974
+          },
+          "id": "prt_21bc5d8c3001zSgyX2CCzSRsdE",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5d123001abM1qQxN5iUFbh"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_26ed84f1eb3b4889982f4242",
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "pattern": "errorhandler|404|catchall|handle_error"
+            },
+            "output": "Found 48 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\brain\\next\\waiting-on-time\\043-15min-delete-aweussom-gemma-e4b.md:\n  Line 26: The Hub link 404s for anyone still on a pre-2026-10-11 `start.ps1`; a\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 5395:     server that only serves the new one gets a 404 and reports \"embeddings\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\tests\\test_hf_download.py:\n  Line 59:     for err in (_HubError(404), _HubError(403), OSError(\"disk full\")):\n\n  Line 71:     dl, calls = _fake([first, _HubError(404)])\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\t031-mem-Muse-Glimmer-30B-int4-ov-b60.csv:\n  Line 25: \"10/26/2026 14:24:42.404\",\"1984233472\",\"0\",\"13356756992\",\"27910144\",\"8192\",\"7261679616\"\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\t031-mem-Qwen3-Coder-30B-A3B-Instruct-int4-ov-b60.csv:\n  Line 10: \"10/26/2026 14:11:09.454\",\"1984634880\",\"0\",\"20418560\",\"27709440\",\"8192\",\"4042547200\"\n\n  Line 45: \"10/26/2026 14:12:19.759\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 46: \"10/26/2026 14:12:21.759\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 47: \"10/26/2026 14:12:23.763\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 48: \"10/26/2026 14:12:25.778\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 49: \"10/26/2026 14:12:27.788\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 50: \"10/26/2026 14:12:29.798\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 51: \"10/26/2026 14:12:31.805\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 52: \"10/26/2026 14:12:33.815\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 53: \"10/26/2026 14:12:35.827\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 54: \"10/26/2026 14:12:37.838\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 55: \"10/26/2026 14:12:39.847\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 56: \"10/26/2026 14:12:41.856\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 57: \"10/26/2026 14:12:43.865\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 58: \"10/26/2026 14:12:45.877\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 59: \"10/26/2026 14:12:47.887\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 60: \"10/26/2026 14:12:49.895\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 61: \"10/26/2026 14:12:51.904\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 62: \"10/26/2026 14:12:53.912\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 63: \"10/26/2026 14:12:55.924\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 64: \"10/26/2026 14:12:57.935\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 65: \"10/26/2026 14:12:59.945\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 66: \"10/26/2026 14:13:01.954\",\"1984634880\",\"0\",\"21844049920\",\"27709440\",\"8192\",\"15978496\"\n\n  Line 67: \"10/26/2026 14:13:03.961\",\"1984634880\",\"0\",\"21844049920\",\"27709440\",\"8192\",\"15978496\"\n\n  Line 68: \"10/26/2026 14:13:05.962\",\"1984634880\",\"0\",\"21844049920\",\"27709440\",\"8192\",\"15978496\"\n\n  Line 69: \"10/26/2026 14:13:07.970\",\"1984634880\",\"0\",\"21844049920\",\"27709440\",\"8192\",\"15978496\"\n\n  Line 70: \"10/26/2026 14:13:09.978\",\"1984634880\",\"0\",\"21844049920\",\"27709440\",\"8192\",\"15978496\"\n\n  Line 71: \"10/26/2026 14:13:11.987\",\"1984634880\",\"0\",\"21844049920\",\"27709440\",\"8192\",\"15978496\"\n\n  Line 72: \"10/26/2026 14:13:13.992\",\"1984634880\",\"0\",\"21844049920\",\"27709440\",\"8192\",\"15978496\"\n\n  Line 73: \"10/26/2026 14:13:16.001\",\"1984634880\",\"0\",\"21844049920\",\"27709440\",\"8192\",\"15978496\"\n\n  Line 74: \"10/26/2026 14:13:18.008\",\"1984634880\",\"0\",\"21844049920\",\"27709440\",\"8192\",\"15978496\"\n\n  Line 75: \"10/26/2026 14:13:20.013\",\"1984634880\",\"0\",\"21844049920\",\"27709440\",\"8192\",\"15978496\"\n\n  Line 76: \"10/26/2026 14:13:22.016\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 77: \"10/26/2026 14:13:24.022\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 78: \"10/26/2026 14:13:26.035\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 79: \"10/26/2026 14:13:28.043\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 80: \"10/26/2026 14:13:30.051\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 81: \"10/26/2026 14:13:32.062\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 82: \"10/26/2026 14:13:34.070\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 83: \"10/26/2026 14:13:36.083\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n  Line 84: \"10/26/2026 14:13:38.091\",\"1984634880\",\"0\",\"21844049920\",\"27308032\",\"8192\",\"15978496\"\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\model_watch.py:\n  Line 91:     or a flaky network turns into a false fix report. A 401/403/404 is the\n\n  Line 104:         if e.code in (401, 403, 404):\n",
+            "metadata": {
+              "matches": 48,
+              "truncated": false
+            },
+            "title": "errorhandler|404|catchall|handle_error",
+            "time": {
+              "start": 1795762281972,
+              "end": 1795762282030
+            }
+          },
+          "id": "prt_21bc5ddf0001LbmykSGY0dsbCm",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5d123001abM1qQxN5iUFbh"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 16282,
+            "input": 16204,
+            "output": 78,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc5df21001rH3lusmFLr5SeF",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5d123001abM1qQxN5iUFbh"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 20098,
+          "input": 20011,
+          "output": 87,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762282565,
+          "completed": 1795762293242
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc5e045001FfaQxUaORbTvYr",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc5e15200106ZEcCHWpn29iF",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5e045001FfaQxUaORbTvYr"
+        },
+        {
+          "type": "text",
+          "text": "Let me look for error handlers specifically in the main file to see if there are any catch-all routes:\n\n\n",
+          "time": {
+            "start": 1795762291244,
+            "end": 1795762292727
+          },
+          "id": "prt_21bc6022c001rf3Xxp40fXnzk4",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5e045001FfaQxUaORbTvYr"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_0fc889e1467b4680acb6f2b4",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "limit": 100,
+              "offset": 6500
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n6500:     model on a 140V iGPU over the same window: 15.90 -> 15.82 GB (0.5% drift),\n6501:     and a generate after 300s idle took 0.1s against 0.4s for the first one.\n6502: \n6503:     In: a slot. Out: bool, from OpenVINO's FULL_DEVICE_NAME suffix, which ends\n6504:     in \"(iGPU)\" or \"(dGPU)\". An unknown or missing name reads as NOT eligible\n6505:     ÔÇö a needless ping is worse than a missed optimisation.\n6506:     \"\"\"\n6507:     return (slot is not None\n6508:             and getattr(slot, \"device_name\", None) == \"GPU\"\n6509:             and \"(dGPU)\" in (getattr(slot, \"device_full\", \"\") or \"\"))\n6510: \n6511: \n6512: def _gpu_keepalive(slots, interval, check_interval=15):\n6513:     \"\"\"Background thread: touch idle dGPU slots so WDDM keeps them resident.\n6514: \n6515:     Why: the eviction costs a full reload of the weights across PCIe on the\n6516:     next request ÔÇö ~10s TTFT on a B60 against ~0.5s warm. Agent work is the\n6517:     worst case for it, because a human reading a turn before replying crosses\n6518:     the ~80s threshold constantly, so the reload is paid on most turns rather\n6519:     than once. A single-token generate is enough to mark the allocation in\n6520:     use.\n6521: \n6522:     Deliberately mirrors _idle_watchdog's shape, including the non-blocking\n6523:     lock acquire: a keepalive that could ever sit in front of a real request\n6524:     would trade a 10s reload for an unbounded stall, which is a worse bargain\n6525:     than the one it is trying to fix.\n6526: \n6527:     In: the slot list, the idle seconds after which a slot is pinged (must be\n6528:     under the platform's eviction threshold ÔÇö 80s measured on the B60), and\n6529:     how often to look. Out: never returns; runs as a daemon. Failures are\n6530:     swallowed per slot: a keepalive that kills the server is worse than\n6531:     eviction ÔÇö with one exception, `CL_OUT_OF_RESOURCES`, which is recorded\n6532:     via _note_poisoned before being swallowed. Swallowing that one leaves the\n6533:     slot \"ready\" for _idle_watchdog, and unloading a poisoned slot aborts the\n6534:     process (issue #38). This thread is the likeliest place to meet it\n6535:     unattended.\n6536:     \"\"\"\n6537:     while True:\n6538:         time.sleep(check_interval)\n6539:         now = time.time()\n6540:         for slot in slots:\n6541:             if not _keepalive_eligible(slot) or slot.status != \"ready\":\n6542:                 continue\n6543:             # Against the later of a real request and our own last ping ÔÇö\n6544:             # last_used alone would re-fire every check_interval once the slot\n6545:             # went idle, since a keepalive deliberately does not touch it.\n6546:             last = getattr(slot, \"last_used\", None)\n6547:             if last is None:\n6548:                 continue\n6549:             last = max(last, getattr(slot, \"_last_keepalive\", 0.0))\n6550:             if now - last < interval:\n6551:                 continue\n6552:             if not slot.lock.acquire(blocking=False):\n6553:                 continue   # a real request owns it; that IS the keepalive\n6554:             try:\n6555:                 gen = ovg.GenerationConfig()\n6556:                 gen.max_new_tokens = 1\n6557:                 gen.do_sample = False\n6558:                 history = ovg.ChatHistory()\n6559:                 history.append({\"role\": \"user\", \"content\": \".\"})\n6560:                 slot.pipe.generate(history, gen)\n6561:                 # NOT last_used: that field drives the idle watchdog, and\n6562:                 # moving it would let a keepalive hold a model resident\n6563:                 # forever against an explicit --idle-timeout.\n6564:                 slot._last_keepalive = now\n6565:             except Exception as e:\n6566:                 # One class is not swallowable. A keepalive generate can be\n6567:                 # what poisons the OpenCL context, and this thread is the\n6568:                 # likeliest place for it to happen unattended: a dGPU, every\n6569:                 # 60s, with no client watching. Left \"ready\", the slot then\n6570:                 # reaches _idle_watchdog, whose unload() aborts the process\n6571:                 # (issue #38). Everything else stays swallowed as designed.\n6572:                 slot._note_poisoned(e)\n6573:                 if debug:\n6574:                     print(f\"  [{slot.device_name}] keepalive failed: {e}\", flush=True)\n6575:             finally:\n6576:                 slot.lock.release()\n6577: \n6578: \n6579: def _idle_watchdog(slots, idle_timeout, check_interval=30):\n6580:     \"\"\"Background thread: unload slots that have been idle too long.\n6581: \n6582:     Why the status check is not merely an optimisation: unloading a slot\n6583:     whose OpenCL context is poisoned kills the process outright, not the\n6584:     request [OBSERVED 2026-09-12, Arc 140T, issue #38 ÔÇö `Fatal Python error:\n6585:     Aborted`, current thread _idle_watchdog inside unload()]. _note_poisoned\n6586:     sets status \"error\" on every generate path so that such a slot never\n6587:     reaches unload() here. Do not relax this to \"unload whatever is loaded\".\n6588: \n6589:     In: the slot list, the --idle-timeout seconds. Out: never returns; runs\n6590:     as a daemon thread. A slot serving a request is skipped, not waited for.\n6591:     \"\"\"\n6592:     while True:\n6593:         time.sleep(check_interval)\n6594:         now = time.time()\n6595:         for slot in slots:\n6596:             if not slot or slot.status != \"ready\":\n6597:                 continue\n6598:             # WhisperSlot has no last_used/unload ÔÇö never idle-unloaded\n6599:             if getattr(slot, \"last_used\", None) is None:\n\n(Showing lines 6500-6599 of 7199. Use offset=6600 to continue.)\n</content>",
+            "metadata": {
+              "preview": "    model on a 140V iGPU over the same window: 15.90 -> 15.82 GB (0.5% drift),\n    and a generate after 300s idle took 0.1s against 0.4s for the first one.\n\n    In: a slot. Out: bool, from OpenVINO's FULL_DEVICE_NAME suffix, which ends\n    in \"(iGPU)\" or \"(dGPU)\". An unknown or missing name reads as NOT eligible\n    ÔÇö a needless ping is worse than a missed optimisation.\n    \"\"\"\n    return (slot is not None\n            and getattr(slot, \"device_name\", None) == \"GPU\"\n            and \"(dGPU)\" in (getattr(slot, \"device_full\", \"\") or \"\"))\n\n\ndef _gpu_keepalive(slots, interval, check_interval=15):\n    \"\"\"Background thread: touch idle dGPU slots so WDDM keeps them resident.\n\n    Why: the eviction costs a full reload of the weights across PCIe on the\n    next request ÔÇö ~10s TTFT on a B60 against ~0.5s warm. Agent work is the\n    worst case for it, because a human reading a turn before replying crosses\n    the ~80s threshold constantly, so the reload is paid on most turns rather\n    than once. A single-token generate is enough to mark the allocation in",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "    model on a 140V iGPU over the same window: 15.90 -> 15.82 GB (0.5% drift),\n    and a generate after 300s idle took 0.1s against 0.4s for the first one.\n\n    In: a slot. Out: bool, from OpenVINO's FULL_DEVICE_NAME suffix, which ends\n    in \"(iGPU)\" or \"(dGPU)\". An unknown or missing name reads as NOT eligible\n    ÔÇö a needless ping is worse than a missed optimisation.\n    \"\"\"\n    return (slot is not None\n            and getattr(slot, \"device_name\", None) == \"GPU\"\n            and \"(dGPU)\" in (getattr(slot, \"device_full\", \"\") or \"\"))\n\n\ndef _gpu_keepalive(slots, interval, check_interval=15):\n    \"\"\"Background thread: touch idle dGPU slots so WDDM keeps them resident.\n\n    Why: the eviction costs a full reload of the weights across PCIe on the\n    next request ÔÇö ~10s TTFT on a B60 against ~0.5s warm. Agent work is the\n    worst case for it, because a human reading a turn before replying crosses\n    the ~80s threshold constantly, so the reload is paid on most turns rather\n    than once. A single-token generate is enough to mark the allocation in\n    use.\n\n    Deliberately mirrors _idle_watchdog's shape, including the non-blocking\n    lock acquire: a keepalive that could ever sit in front of a real request\n    would trade a 10s reload for an unbounded stall, which is a worse bargain\n    than the one it is trying to fix.\n\n    In: the slot list, the idle seconds after which a slot is pinged (must be\n    under the platform's eviction threshold ÔÇö 80s measured on the B60), and\n    how often to look. Out: never returns; runs as a daemon. Failures are\n    swallowed per slot: a keepalive that kills the server is worse than\n    eviction ÔÇö with one exception, `CL_OUT_OF_RESOURCES`, which is recorded\n    via _note_poisoned before being swallowed. Swallowing that one leaves the\n    slot \"ready\" for _idle_watchdog, and unloading a poisoned slot aborts the\n    process (issue #38). This thread is the likeliest place to meet it\n    unattended.\n    \"\"\"\n    while True:\n        time.sleep(check_interval)\n        now = time.time()\n        for slot in slots:\n            if not _keepalive_eligible(slot) or slot.status != \"ready\":\n                continue\n            # Against the later of a real request and our own last ping ÔÇö\n            # last_used alone would re-fire every check_interval once the slot\n            # went idle, since a keepalive deliberately does not touch it.\n            last = getattr(slot, \"last_used\", None)\n            if last is None:\n                continue\n            last = max(last, getattr(slot, \"_last_keepalive\", 0.0))\n            if now - last < interval:\n                continue\n            if not slot.lock.acquire(blocking=False):\n                continue   # a real request owns it; that IS the keepalive\n            try:\n                gen = ovg.GenerationConfig()\n                gen.max_new_tokens = 1\n                gen.do_sample = False\n                history = ovg.ChatHistory()\n                history.append({\"role\": \"user\", \"content\": \".\"})\n                slot.pipe.generate(history, gen)\n                # NOT last_used: that field drives the idle watchdog, and\n                # moving it would let a keepalive hold a model resident\n                # forever against an explicit --idle-timeout.\n                slot._last_keepalive = now\n            except Exception as e:\n                # One class is not swallowable. A keepalive generate can be\n                # what poisons the OpenCL context, and this thread is the\n                # likeliest place for it to happen unattended: a dGPU, every\n                # 60s, with no client watching. Left \"ready\", the slot then\n                # reaches _idle_watchdog, whose unload() aborts the process\n                # (issue #38). Everything else stays swallowed as designed.\n                slot._note_poisoned(e)\n                if debug:\n                    print(f\"  [{slot.device_name}] keepalive failed: {e}\", flush=True)\n            finally:\n                slot.lock.release()\n\n\ndef _idle_watchdog(slots, idle_timeout, check_interval=30):\n    \"\"\"Background thread: unload slots that have been idle too long.\n\n    Why the status check is not merely an optimisation: unloading a slot\n    whose OpenCL context is poisoned kills the process outright, not the\n    request [OBSERVED 2026-09-12, Arc 140T, issue #38 ÔÇö `Fatal Python error:\n    Aborted`, current thread _idle_watchdog inside unload()]. _note_poisoned\n    sets status \"error\" on every generate path so that such a slot never\n    reaches unload() here. Do not relax this to \"unload whatever is loaded\".\n\n    In: the slot list, the --idle-timeout seconds. Out: never returns; runs\n    as a daemon thread. A slot serving a request is skipped, not waited for.\n    \"\"\"\n    while True:\n        time.sleep(check_interval)\n        now = time.time()\n        for slot in slots:\n            if not slot or slot.status != \"ready\":\n                continue\n            # WhisperSlot has no last_used/unload ÔÇö never idle-unloaded\n            if getattr(slot, \"last_used\", None) is None:",
+                "lineStart": 6500,
+                "lineEnd": 6599,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795762292725,
+              "end": 1795762292738
+            }
+          },
+          "id": "prt_21bc607f10012OYelMYvgZXX18",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5e045001FfaQxUaORbTvYr"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 20098,
+            "input": 20011,
+            "output": 87,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc608e50013dsadKDG9Dml0B",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc5e045001FfaQxUaORbTvYr"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 21978,
+          "input": 21893,
+          "output": 85,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762293245,
+          "completed": 1795762300998
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc609fd001VvGHznPh06SWRs",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc60b82001zELsL3ZNc1bg05",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc609fd001VvGHznPh06SWRs"
+        },
+        {
+          "type": "text",
+          "text": "Let me check for any error handlers or general catch-all routes at the end of the file:\n\n\n",
+          "time": {
+            "start": 1795762298609,
+            "end": 1795762300182
+          },
+          "id": "prt_21bc61ef1001I0KmVE3RL4me88",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc609fd001VvGHznPh06SWRs"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_f7fda073a5204e99a5a74455",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "limit": 100,
+              "offset": 6800
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n6800:                         \"Auto-enabled (as prewarm-<port>.json) when --idle-timeout is 0. \"\n6801:                         \"Implies --idle-timeout 0 (idle unload would discard the cache).\")\n6802:     p.add_argument(\"--no-prewarm\", action=\"store_true\",\n6803:                    help=\"Disable the automatic prewarm that --idle-timeout 0 turns on.\")\n6804:     p.add_argument(\"--think-in-content\", action=\"store_true\",\n6805:                    help=\"Legacy wire shape: keep <think>...</think> inside the assistant \"\n6806:                         \"content. By default reasoning streams as delta.reasoning_content \"\n6807:                         \"(what OpenAI-compatible agent clients render as live thinking) \"\n6808:                         \"and the answer as delta.content; the Ollama API is unaffected.\")\n6809:     p.add_argument(\"--tool-template\", choices=(\"ours\", \"native\"), default=\"ours\",\n6810:                    help=\"How tool turns are rendered on GPU/CPU LLM slots (OpenAI endpoint). \"\n6811:                         \"'ours' (default) speaks Qwen3-Coder XML to every model; 'native' \"\n6812:                         \"renders the model's own chat template with tools, its own call \"\n6813:                         \"syntax and the tool role. Experimental (T-036).\")\n6814:     p.add_argument(\"--offload-ratio\", type=int, default=0, metavar=\"PCT\",\n6815:                    help=\"Stream PCT%% of MoE expert weights from disk instead of \"\n6816:                         \"keeping them GPU-resident (OpenVINO 2026.3+ disk offload). \"\n6817:                         \"Lets 30B-class MoE models run on 16 GB-class GPUs at the \"\n6818:                         \"cost of decode speed. Requires an XMX-capable Intel GPU \"\n6819:                         \"(Arc, Lunar Lake) ÔÇö silently does nothing without one. \"\n6820:                         \"GPU slots only; 1-99.\")\n6821:     p.add_argument(\"--scan\", nargs=\"*\", default=None, metavar=\"DIR\",\n6822:                    help=\"Report what each model directory actually contains \"\n6823:                         \"(name, precision, architecture, integrity) and exit. \"\n6824:                         \"Searches the NoLlama directory and ~/models by \"\n6825:                         \"default; pass directories to search those instead.\")\n6826:     p.add_argument(\"--backend\", choices=(\"auto\", \"genai\", \"optimum\"),\n6827:                    default=\"auto\",\n6828:                    help=\"Runtime for LLM/VLM slots: openvino_genai pipelines \"\n6829:                         \"(genai), optimum-intel python runtime (optimum), or \"\n6830:                         \"pick per model (auto ÔÇö optimum only for architectures \"\n6831:                         \"GenAI can't run: \"\n6832:                         f\"{', '.join(sorted(NEEDS_OPTIMUM))}).\")\n6833:     return p.parse_args()\n6834: \n6835: \n6836: def main():\n6837:     \"\"\"Startup sequence: flag policy, port checks, device detection, slot\n6838:     construction, background loads, then Flask on the main thread.\n6839:     docs/slot-lifecycle.mmd maps this; numbered comments below mark the steps.\n6840:     \"\"\"\n6841:     global primary, secondary, whisper_slot, embed_slot, max_dim, debug, vscode_compat\n6842:     global PREWARM_SLOT\n6843:     global PROMPT_CACHE, PROMPT_CACHE_GB, PREWARM_FILE, OFFLOAD_RATIO, THINK_IN_CONTENT\n6844:     global GPU_LARGE_ALLOC, TOOL_TEMPLATE, IGNORE_IR_VERSION, PROVENANCE\n6845:     global VSCODE_OLLAMA_VERSION, WHISPER_MIN_SPREAD_DB\n6846: \n6847:     args = parse_args()\n6848:     # Before anything prints: a log that starts after the device banner is\n6849:     # missing the half a bug report usually needs.\n6850:     if args.log_file:\n6851:         _start_log_file(args.log_file)\n6852: \n6853:     # --scan is a report, not a server: no ports, no devices, no model load.\n6854:     if args.scan is not None:\n6855:         print(flush=True)\n6856:         scan_models(args.scan)\n6857:         return\n6858: \n6859:     model_dir = os.path.expanduser(args.model_dir)\n6860:     max_dim = args.max_dim\n6861:     debug = args.debug\n6862:     vscode_compat = args.vscode_compat\n6863:     VSCODE_OLLAMA_VERSION = args.vscode_ollama_version\n6864:     PROMPT_CACHE = not args.no_prompt_cache\n6865:     PROMPT_CACHE_GB = args.cache_size_gb\n6866:     THINK_IN_CONTENT = args.think_in_content\n6867:     TOOL_TEMPLATE = args.tool_template\n6868:     if TOOL_TEMPLATE != \"ours\":\n6869:         print(f\"  tool turns: {TOOL_TEMPLATE} chat template (--tool-template)\", flush=True)\n6870:     GPU_LARGE_ALLOC = args.gpu_large_alloc\n6871:     IGNORE_IR_VERSION = args.ignore_ir_version\n6872:     WHISPER_MIN_SPREAD_DB = args.whisper_min_spread\n6873:     OFFLOAD_RATIO = max(0, min(99, args.offload_ratio))\n6874:     if OFFLOAD_RATIO:\n6875:         # Offload is a silent no-op without XMX ÔÇö say so up front instead of\n6876:         # letting the user believe their model got smaller (see TODONT.md).\n6877:         try:\n6878:             caps = ov.Core().get_property(\"GPU\", \"OPTIMIZATION_CAPABILITIES\")\n6879:             if \"GPU_HW_MATMUL\" not in caps:\n6880:                 print(\"WARNING: --offload-ratio set, but this GPU has no XMX \"\n6881:                       \"(OPTIMIZATION_CAPABILITIES lacks GPU_HW_MATMUL). MoE disk \"\n6882:                       \"offload will silently do nothing ÔÇö the model must fit in \"\n6883:                       \"GPU memory.\", flush=True)\n6884:         except Exception:\n6885:             pass\n6886:     # --prewarm exists to keep a warmed cache alive; idle unload exists to\n6887:     # throw loaded state away. The first unload would silently discard the\n6888:     # cache and nothing rebuilds it until restart ÔÇö so an explicit request\n6889:     # for both is refused rather than warned about, and --prewarm alone\n6890:     # implies --idle-timeout 0 (the bare default stays 1800).\n6891:     if args.idle_timeout is None:\n6892:         if args.prewarm:\n6893:             print(\"  --prewarm implies --idle-timeout 0 (idle unload would \"\n6894:                   \"discard the warmed cache)\", flush=True)\n6895:             args.idle_timeout = 0\n6896:         else:\n6897:             args.idle_timeout = 1800\n6898:     elif args.prewarm and args.idle_timeout > 0:\n6899:         print(\"ERROR: --prewarm with a nonzero --idle-timeout: the first idle \"\n\n(Showing lines 6800-6899 of 7199. Use offset=6900 to continue.)\n</content>",
+            "metadata": {
+              "preview": "                        \"Auto-enabled (as prewarm-<port>.json) when --idle-timeout is 0. \"\n                        \"Implies --idle-timeout 0 (idle unload would discard the cache).\")\n    p.add_argument(\"--no-prewarm\", action=\"store_true\",\n                   help=\"Disable the automatic prewarm that --idle-timeout 0 turns on.\")\n    p.add_argument(\"--think-in-content\", action=\"store_true\",\n                   help=\"Legacy wire shape: keep <think>...</think> inside the assistant \"\n                        \"content. By default reasoning streams as delta.reasoning_content \"\n                        \"(what OpenAI-compatible agent clients render as live thinking) \"\n                        \"and the answer as delta.content; the Ollama API is unaffected.\")\n    p.add_argument(\"--tool-template\", choices=(\"ours\", \"native\"), default=\"ours\",\n                   help=\"How tool turns are rendered on GPU/CPU LLM slots (OpenAI endpoint). \"\n                        \"'ours' (default) speaks Qwen3-Coder XML to every model; 'native' \"\n                        \"renders the model's own chat template with tools, its own call \"\n                        \"syntax and the tool role. Experimental (T-036).\")\n    p.add_argument(\"--offload-ratio\", type=int, default=0, metavar=\"PCT\",\n                   help=\"Stream PCT%% of MoE expert weights from disk instead of \"\n                        \"keeping them GPU-resident (OpenVINO 2026.3+ disk offload). \"\n                        \"Lets 30B-class MoE models run on 16 GB-class GPUs at the \"\n                        \"cost of decode speed. Requires an XMX-capable Intel GPU \"\n                        \"(Arc, Lunar Lake) ÔÇö silently does nothing without one. \"",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "                        \"Auto-enabled (as prewarm-<port>.json) when --idle-timeout is 0. \"\n                        \"Implies --idle-timeout 0 (idle unload would discard the cache).\")\n    p.add_argument(\"--no-prewarm\", action=\"store_true\",\n                   help=\"Disable the automatic prewarm that --idle-timeout 0 turns on.\")\n    p.add_argument(\"--think-in-content\", action=\"store_true\",\n                   help=\"Legacy wire shape: keep <think>...</think> inside the assistant \"\n                        \"content. By default reasoning streams as delta.reasoning_content \"\n                        \"(what OpenAI-compatible agent clients render as live thinking) \"\n                        \"and the answer as delta.content; the Ollama API is unaffected.\")\n    p.add_argument(\"--tool-template\", choices=(\"ours\", \"native\"), default=\"ours\",\n                   help=\"How tool turns are rendered on GPU/CPU LLM slots (OpenAI endpoint). \"\n                        \"'ours' (default) speaks Qwen3-Coder XML to every model; 'native' \"\n                        \"renders the model's own chat template with tools, its own call \"\n                        \"syntax and the tool role. Experimental (T-036).\")\n    p.add_argument(\"--offload-ratio\", type=int, default=0, metavar=\"PCT\",\n                   help=\"Stream PCT%% of MoE expert weights from disk instead of \"\n                        \"keeping them GPU-resident (OpenVINO 2026.3+ disk offload). \"\n                        \"Lets 30B-class MoE models run on 16 GB-class GPUs at the \"\n                        \"cost of decode speed. Requires an XMX-capable Intel GPU \"\n                        \"(Arc, Lunar Lake) ÔÇö silently does nothing without one. \"\n                        \"GPU slots only; 1-99.\")\n    p.add_argument(\"--scan\", nargs=\"*\", default=None, metavar=\"DIR\",\n                   help=\"Report what each model directory actually contains \"\n                        \"(name, precision, architecture, integrity) and exit. \"\n                        \"Searches the NoLlama directory and ~/models by \"\n                        \"default; pass directories to search those instead.\")\n    p.add_argument(\"--backend\", choices=(\"auto\", \"genai\", \"optimum\"),\n                   default=\"auto\",\n                   help=\"Runtime for LLM/VLM slots: openvino_genai pipelines \"\n                        \"(genai), optimum-intel python runtime (optimum), or \"\n                        \"pick per model (auto ÔÇö optimum only for architectures \"\n                        \"GenAI can't run: \"\n                        f\"{', '.join(sorted(NEEDS_OPTIMUM))}).\")\n    return p.parse_args()\n\n\ndef main():\n    \"\"\"Startup sequence: flag policy, port checks, device detection, slot\n    construction, background loads, then Flask on the main thread.\n    docs/slot-lifecycle.mmd maps this; numbered comments below mark the steps.\n    \"\"\"\n    global primary, secondary, whisper_slot, embed_slot, max_dim, debug, vscode_compat\n    global PREWARM_SLOT\n    global PROMPT_CACHE, PROMPT_CACHE_GB, PREWARM_FILE, OFFLOAD_RATIO, THINK_IN_CONTENT\n    global GPU_LARGE_ALLOC, TOOL_TEMPLATE, IGNORE_IR_VERSION, PROVENANCE\n    global VSCODE_OLLAMA_VERSION, WHISPER_MIN_SPREAD_DB\n\n    args = parse_args()\n    # Before anything prints: a log that starts after the device banner is\n    # missing the half a bug report usually needs.\n    if args.log_file:\n        _start_log_file(args.log_file)\n\n    # --scan is a report, not a server: no ports, no devices, no model load.\n    if args.scan is not None:\n        print(flush=True)\n        scan_models(args.scan)\n        return\n\n    model_dir = os.path.expanduser(args.model_dir)\n    max_dim = args.max_dim\n    debug = args.debug\n    vscode_compat = args.vscode_compat\n    VSCODE_OLLAMA_VERSION = args.vscode_ollama_version\n    PROMPT_CACHE = not args.no_prompt_cache\n    PROMPT_CACHE_GB = args.cache_size_gb\n    THINK_IN_CONTENT = args.think_in_content\n    TOOL_TEMPLATE = args.tool_template\n    if TOOL_TEMPLATE != \"ours\":\n        print(f\"  tool turns: {TOOL_TEMPLATE} chat template (--tool-template)\", flush=True)\n    GPU_LARGE_ALLOC = args.gpu_large_alloc\n    IGNORE_IR_VERSION = args.ignore_ir_version\n    WHISPER_MIN_SPREAD_DB = args.whisper_min_spread\n    OFFLOAD_RATIO = max(0, min(99, args.offload_ratio))\n    if OFFLOAD_RATIO:\n        # Offload is a silent no-op without XMX ÔÇö say so up front instead of\n        # letting the user believe their model got smaller (see TODONT.md).\n        try:\n            caps = ov.Core().get_property(\"GPU\", \"OPTIMIZATION_CAPABILITIES\")\n            if \"GPU_HW_MATMUL\" not in caps:\n                print(\"WARNING: --offload-ratio set, but this GPU has no XMX \"\n                      \"(OPTIMIZATION_CAPABILITIES lacks GPU_HW_MATMUL). MoE disk \"\n                      \"offload will silently do nothing ÔÇö the model must fit in \"\n                      \"GPU memory.\", flush=True)\n        except Exception:\n            pass\n    # --prewarm exists to keep a warmed cache alive; idle unload exists to\n    # throw loaded state away. The first unload would silently discard the\n    # cache and nothing rebuilds it until restart ÔÇö so an explicit request\n    # for both is refused rather than warned about, and --prewarm alone\n    # implies --idle-timeout 0 (the bare default stays 1800).\n    if args.idle_timeout is None:\n        if args.prewarm:\n            print(\"  --prewarm implies --idle-timeout 0 (idle unload would \"\n                  \"discard the warmed cache)\", flush=True)\n            args.idle_timeout = 0\n        else:\n            args.idle_timeout = 1800\n    elif args.prewarm and args.idle_timeout > 0:\n        print(\"ERROR: --prewarm with a nonzero --idle-timeout: the first idle \"",
+                "lineStart": 6800,
+                "lineEnd": 6899,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795762300180,
+              "end": 1795762300193
+            }
+          },
+          "id": "prt_21bc62511001C8jk1uLjhY59s9",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc609fd001VvGHznPh06SWRs"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 21978,
+            "input": 21893,
+            "output": 85,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc62761001cn2XKAdr9ZmoED",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc609fd001VvGHznPh06SWRs"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 23936,
+          "input": 23850,
+          "output": 86,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762301000,
+          "completed": 1795762308930
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc62848001JNNr2etmZlOgRO",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc62965001Vz8Zi6Zbozl1kg",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc62848001JNNr2etmZlOgRO"
+        },
+        {
+          "type": "text",
+          "text": "Let me check for any error handlers or general catch-all routes at the very end of the file:\n\n\n",
+          "time": {
+            "start": 1795762306793,
+            "end": 1795762308403
+          },
+          "id": "prt_21bc63ee9001v6OXxAlzYukzbj",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc62848001JNNr2etmZlOgRO"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_bd0abcb02c4940d2b2bd258c",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "limit": 100,
+              "offset": 7000
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n7000:             return OptimumSlot\n7001:         return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n7002: \n7003:     primary_cls = _slot_class(model_dir)\n7004:     secondary_cls = _slot_class(args.gpu_model_dir) if args.gpu_model_dir else None\n7005: \n7006:     if OptimumSlot in (primary_cls, secondary_cls):\n7007:         # Fast wrong-venv check (find_spec only ÔÇö no heavy imports): the\n7008:         # common failure is running from a plain install, and the load-time\n7009:         # error would otherwise arrive minutes later, mid-startup.\n7010:         import importlib.util\n7011:         missing = [m for m in (\"optimum\", \"transformers\")\n7012:                    if importlib.util.find_spec(m) is None]\n7013:         if missing:\n7014:             print(f\"ERROR: this model needs the optimum-intel backend, but \"\n7015:                   f\"{'/'.join(missing)} is not installed in this python.\")\n7016:             print(\"Serve from the model-lab venv instead ÔÇö see README \"\n7017:                   \"(scripts\\\\glimmer-export builds it; one-time: \"\n7018:                   \"pip install flask openvino-genai).\")\n7019:             sys.exit(1)\n7020: \n7021:     if primary_cls is OptimumSlot and device == \"NPU\":\n7022:         if args.device.upper() == \"NPU\":\n7023:             print(\"ERROR: this model runs on the optimum-intel backend, which \"\n7024:                   \"has no NPU path. Use --device GPU or CPU.\")\n7025:             sys.exit(1)\n7026:         # AUTO resolved to NPU ÔÇö re-route to a device the backend can drive.\n7027:         device = \"GPU\" if \"GPU\" in devices else \"CPU\"\n7028:         print(f\"  [auto] optimum-backend model ÔÇö using {device} (NPU has no \"\n7029:               f\"optimum path)\", flush=True)\n7030: \n7031:     # 5. Create device slots\n7032:     npu_plat = devices.get(\"NPU\", {}).get(\"platform\", \"\")\n7033:     if embed_only:\n7034:         primary = None\n7035:         all_slots = []\n7036:     else:\n7037:         primary = primary_cls(device, _id_of(device), npu_platform=npu_plat)\n7038:         all_slots = [primary]\n7039: \n7040:     if args.gpu_model_dir:\n7041:         if \"GPU\" not in devices:\n7042:             print(\"WARNING: --gpu-model-dir given but no GPU detected. Ignoring.\")\n7043:         else:\n7044:             secondary = secondary_cls(\"GPU\", _id_of(\"GPU\"), npu_platform=npu_plat)\n7045:             all_slots.append(secondary)\n7046: \n7047:     # Resolve the prewarm target now, from the topology, while nothing has\n7048:     # loaded yet ÔÇö see _prewarm_slot for why this cannot be asked of\n7049:     # _route_request at load time. Plain text goes to the GPU slot when that\n7050:     # slot holds an LLM (the dual-mode agent shape: big coder on GPU, small\n7051:     # side-request model on NPU/CPU), and to the primary otherwise ÔÇö a GPU VLM\n7052:     # takes images only, so text stays on the primary. is_vlm reads the\n7053:     # directory, so it needs no loaded pipeline.\n7054:     PREWARM_SLOT = primary\n7055:     if secondary is not None and not is_vlm(args.gpu_model_dir):\n7056:         PREWARM_SLOT = secondary\n7057: \n7058:     if args.embed_model_dir:\n7059:         embed_device = args.embed_device.upper()\n7060:         if embed_device not in devices and embed_device != \"CPU\":\n7061:             print(f\"WARNING: Embedding device {embed_device} not available, falling back to CPU.\")\n7062:             embed_device = \"CPU\"\n7063:         embed_slot = EmbedSlot(embed_device, _id_of(embed_device),\n7064:                                alias=args.embed_name,\n7065:                                threads=args.embed_threads,\n7066:                                max_length=args.embed_max_length,\n7067:                                batch_size=args.embed_batch_size)\n7068:         all_slots.append(embed_slot)\n7069: \n7070:     if args.whisper_dir:\n7071:         whisper_device = args.whisper_device.upper()\n7072:         if whisper_device not in devices and whisper_device != \"CPU\":\n7073:             print(f\"WARNING: Whisper device {whisper_device} not available, falling back to CPU.\")\n7074:             whisper_device = \"CPU\"\n7075:         whisper_slot = WhisperSlot(whisper_device, _id_of(whisper_device))\n7076:         all_slots.append(whisper_slot)\n7077: \n7078:     # 6. Start Flask, load models in background\n7079:     ports_msg = f\"port {args.port}\"\n7080:     if args.ollama_port:\n7081:         ports_msg += f\" + Ollama on {args.ollama_port}\"\n7082:     print(f\"  NoLlama {__version__} starting on {ports_msg}...\", flush=True)\n7083:     # The same port serves both ÔÇö people wiring up an agent read the API\n7084:     # lines, people who just installed need to be told the chat UI exists.\n7085:     print(f\"  Web UI (chat):  http://localhost:{args.port}/\", flush=True)\n7086:     print(f\"  OpenAI API:     http://localhost:{args.port}/v1\", flush=True)\n7087:     if args.ollama_port:\n7088:         print(f\"  Ollama API:     http://localhost:{args.ollama_port}\", flush=True)\n7089:     else:\n7090:         # Off for one of two reasons: --ollama-port 0, or the port was busy\n7091:         # (real Ollama running ÔÇö the earlier WARNING says so). Print the state\n7092:         # either way: an omitted line is not information.\n7093:         print(\"  Ollama API:     disabled\", flush=True)\n7094: \n7095:     threads = []\n7096:     if primary:\n7097:         t = threading.Thread(\n7098:             target=_load_in_background,\n7099:             args=(primary, model_dir, devices, args.port, args.ollama_port, all_slots),\n\n(Showing lines 7000-7099 of 7199. Use offset=7100 to continue.)\n</content>",
+            "metadata": {
+              "preview": "            return OptimumSlot\n        return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n\n    primary_cls = _slot_class(model_dir)\n    secondary_cls = _slot_class(args.gpu_model_dir) if args.gpu_model_dir else None\n\n    if OptimumSlot in (primary_cls, secondary_cls):\n        # Fast wrong-venv check (find_spec only ÔÇö no heavy imports): the\n        # common failure is running from a plain install, and the load-time\n        # error would otherwise arrive minutes later, mid-startup.\n        import importlib.util\n        missing = [m for m in (\"optimum\", \"transformers\")\n                   if importlib.util.find_spec(m) is None]\n        if missing:\n            print(f\"ERROR: this model needs the optimum-intel backend, but \"\n                  f\"{'/'.join(missing)} is not installed in this python.\")\n            print(\"Serve from the model-lab venv instead ÔÇö see README \"\n                  \"(scripts\\\\glimmer-export builds it; one-time: \"\n                  \"pip install flask openvino-genai).\")\n            sys.exit(1)",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "            return OptimumSlot\n        return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n\n    primary_cls = _slot_class(model_dir)\n    secondary_cls = _slot_class(args.gpu_model_dir) if args.gpu_model_dir else None\n\n    if OptimumSlot in (primary_cls, secondary_cls):\n        # Fast wrong-venv check (find_spec only ÔÇö no heavy imports): the\n        # common failure is running from a plain install, and the load-time\n        # error would otherwise arrive minutes later, mid-startup.\n        import importlib.util\n        missing = [m for m in (\"optimum\", \"transformers\")\n                   if importlib.util.find_spec(m) is None]\n        if missing:\n            print(f\"ERROR: this model needs the optimum-intel backend, but \"\n                  f\"{'/'.join(missing)} is not installed in this python.\")\n            print(\"Serve from the model-lab venv instead ÔÇö see README \"\n                  \"(scripts\\\\glimmer-export builds it; one-time: \"\n                  \"pip install flask openvino-genai).\")\n            sys.exit(1)\n\n    if primary_cls is OptimumSlot and device == \"NPU\":\n        if args.device.upper() == \"NPU\":\n            print(\"ERROR: this model runs on the optimum-intel backend, which \"\n                  \"has no NPU path. Use --device GPU or CPU.\")\n            sys.exit(1)\n        # AUTO resolved to NPU ÔÇö re-route to a device the backend can drive.\n        device = \"GPU\" if \"GPU\" in devices else \"CPU\"\n        print(f\"  [auto] optimum-backend model ÔÇö using {device} (NPU has no \"\n              f\"optimum path)\", flush=True)\n\n    # 5. Create device slots\n    npu_plat = devices.get(\"NPU\", {}).get(\"platform\", \"\")\n    if embed_only:\n        primary = None\n        all_slots = []\n    else:\n        primary = primary_cls(device, _id_of(device), npu_platform=npu_plat)\n        all_slots = [primary]\n\n    if args.gpu_model_dir:\n        if \"GPU\" not in devices:\n            print(\"WARNING: --gpu-model-dir given but no GPU detected. Ignoring.\")\n        else:\n            secondary = secondary_cls(\"GPU\", _id_of(\"GPU\"), npu_platform=npu_plat)\n            all_slots.append(secondary)\n\n    # Resolve the prewarm target now, from the topology, while nothing has\n    # loaded yet ÔÇö see _prewarm_slot for why this cannot be asked of\n    # _route_request at load time. Plain text goes to the GPU slot when that\n    # slot holds an LLM (the dual-mode agent shape: big coder on GPU, small\n    # side-request model on NPU/CPU), and to the primary otherwise ÔÇö a GPU VLM\n    # takes images only, so text stays on the primary. is_vlm reads the\n    # directory, so it needs no loaded pipeline.\n    PREWARM_SLOT = primary\n    if secondary is not None and not is_vlm(args.gpu_model_dir):\n        PREWARM_SLOT = secondary\n\n    if args.embed_model_dir:\n        embed_device = args.embed_device.upper()\n        if embed_device not in devices and embed_device != \"CPU\":\n            print(f\"WARNING: Embedding device {embed_device} not available, falling back to CPU.\")\n            embed_device = \"CPU\"\n        embed_slot = EmbedSlot(embed_device, _id_of(embed_device),\n                               alias=args.embed_name,\n                               threads=args.embed_threads,\n                               max_length=args.embed_max_length,\n                               batch_size=args.embed_batch_size)\n        all_slots.append(embed_slot)\n\n    if args.whisper_dir:\n        whisper_device = args.whisper_device.upper()\n        if whisper_device not in devices and whisper_device != \"CPU\":\n            print(f\"WARNING: Whisper device {whisper_device} not available, falling back to CPU.\")\n            whisper_device = \"CPU\"\n        whisper_slot = WhisperSlot(whisper_device, _id_of(whisper_device))\n        all_slots.append(whisper_slot)\n\n    # 6. Start Flask, load models in background\n    ports_msg = f\"port {args.port}\"\n    if args.ollama_port:\n        ports_msg += f\" + Ollama on {args.ollama_port}\"\n    print(f\"  NoLlama {__version__} starting on {ports_msg}...\", flush=True)\n    # The same port serves both ÔÇö people wiring up an agent read the API\n    # lines, people who just installed need to be told the chat UI exists.\n    print(f\"  Web UI (chat):  http://localhost:{args.port}/\", flush=True)\n    print(f\"  OpenAI API:     http://localhost:{args.port}/v1\", flush=True)\n    if args.ollama_port:\n        print(f\"  Ollama API:     http://localhost:{args.ollama_port}\", flush=True)\n    else:\n        # Off for one of two reasons: --ollama-port 0, or the port was busy\n        # (real Ollama running ÔÇö the earlier WARNING says so). Print the state\n        # either way: an omitted line is not information.\n        print(\"  Ollama API:     disabled\", flush=True)\n\n    threads = []\n    if primary:\n        t = threading.Thread(\n            target=_load_in_background,\n            args=(primary, model_dir, devices, args.port, args.ollama_port, all_slots),",
+                "lineStart": 7000,
+                "lineEnd": 7099,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795762308401,
+              "end": 1795762308416
+            }
+          },
+          "id": "prt_21bc6452e001DBD3gHd5jQcvlh",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc62848001JNNr2etmZlOgRO"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 23936,
+            "input": 23850,
+            "output": 86,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc6461f001pdYRFZQNUgw9Nc",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc62848001JNNr2etmZlOgRO"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 25773,
+          "input": 25679,
+          "output": 94,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762308933,
+          "completed": 1795762317206
+        },
+        "finish": "tool-calls",
+        "id": "msg_21bc64745001AVezqZKrs62tij",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc6485a001G6jzX1OHnKm53b",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc64745001AVezqZKrs62tij"
+        },
+        {
+          "type": "text",
+          "text": "Let me check for any error handlers or general catch-all routes at the very end of the file to make sure I haven't missed anything:\n\n\n",
+          "time": {
+            "start": 1795762314762,
+            "end": 1795762316634
+          },
+          "id": "prt_21bc65e0a0011dmY8iDaMVuTnj",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc64745001AVezqZKrs62tij"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_7fbdcba887e54a7493ccc780",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "limit": 100,
+              "offset": 7100
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n7100:             daemon=True,\n7101:         )\n7102:         threads.append(t)\n7103: \n7104:     if secondary:\n7105:         t2 = threading.Thread(\n7106:             target=_load_in_background,\n7107:             args=(secondary, args.gpu_model_dir, devices, args.port,\n7108:                   args.ollama_port, all_slots),\n7109:             daemon=True,\n7110:         )\n7111:         threads.append(t2)\n7112: \n7113:     if embed_slot:\n7114:         te = threading.Thread(\n7115:             target=_load_in_background,\n7116:             args=(embed_slot, os.path.expanduser(args.embed_model_dir), devices,\n7117:                   args.port, args.ollama_port, all_slots),\n7118:             daemon=True,\n7119:         )\n7120:         threads.append(te)\n7121: \n7122:     if whisper_slot:\n7123:         tw = threading.Thread(\n7124:             target=_load_in_background,\n7125:             args=(whisper_slot, args.whisper_dir, devices, args.port,\n7126:                   args.ollama_port, all_slots),\n7127:             daemon=True,\n7128:         )\n7129:         threads.append(tw)\n7130: \n7131:     for t in threads:\n7132:         t.start()\n7133: \n7134:     # Idle watchdog ÔÇö unload models after inactivity. (PREWARM_FILE can't be\n7135:     # set here: --prewarm implies idle-timeout 0 and refuses an explicit\n7136:     # nonzero one, and the auto-prewarm only arms at idle-timeout 0.)\n7137:     # Keepalive for discrete GPUs only. Started even at --idle-timeout 0: the\n7138:     # two do opposite jobs (one unloads a stale model, the other stops the\n7139:     # PLATFORM evicting a live one), and agent setups run with idle-timeout 0,\n7140:     # which is exactly where the eviction hurts most.\n7141:     # Gate on the DEVICES dict, not the slots: slot.device_full is filled in by\n7142:     # _load_in_background, which is still starting up here, so asking the slots\n7143:     # would read empty and silently never arm. The thread itself re-checks per\n7144:     # slot on each pass, by which time the loaders have set it.\n7145:     if args.gpu_keepalive > 0 and \"(dGPU)\" in (devices.get(\"GPU\", {}).get(\"name\") or \"\"):\n7146:         print(f\"  Discrete GPU keepalive: ping after {args.gpu_keepalive}s idle \"\n7147:               f\"(Windows evicts dGPU VRAM at ~80s)\", flush=True)\n7148:         threading.Thread(target=_gpu_keepalive,\n7149:                          args=(all_slots, args.gpu_keepalive),\n7150:                          daemon=True).start()\n7151: \n7152:     if args.idle_timeout > 0:\n7153:         print(f\"  Idle unload after {args.idle_timeout}s of inactivity\", flush=True)\n7154:         watchdog = threading.Thread(\n7155:             target=_idle_watchdog,\n7156:             args=(all_slots, args.idle_timeout),\n7157:             daemon=True,\n7158:         )\n7159:         watchdog.start()\n7160:     elif PREWARM_FILE and not args.prewarm:\n7161:         if primary_cls is OptimumSlot and secondary_cls is not DeviceSlot:\n7162:             # No GenAI LLM slot to warm ÔÇö prompts are still captured to the\n7163:             # file (useful if the model later moves to a GenAI export), but\n7164:             # nothing prefills at startup. Don't promise otherwise.\n7165:             print(f\"  Prewarm: inert on the optimum backend (no prefix cache); \"\n7166:                   f\"prompts still captured to \"\n7167:                   f\"{os.path.basename(PREWARM_FILE)}\", flush=True)\n7168:         else:\n7169:             print(f\"  Prewarm auto-enabled (--idle-timeout 0): \"\n7170:                   f\"{os.path.basename(PREWARM_FILE)} (--no-prewarm to disable)\",\n7171:                   flush=True)\n7172: \n7173:     # Suppress Flask's default \"Serving Flask app\" banner ÔÇö we have our own\n7174:     import logging\n7175:     log = logging.getLogger(\"werkzeug\")\n7176:     log.setLevel(logging.WARNING)\n7177: \n7178:     # Start Ollama API on separate port in background thread\n7179:     if args.ollama_port:\n7180:         print(f\"  Ollama API on port {args.ollama_port}\", flush=True)\n7181:         def _run_ollama():\n7182:             try:\n7183:                 _serve_app(ollama_app, args.ollama_port)\n7184:             except SystemExit:\n7185:                 print(f\"  WARNING: Ollama API failed to claim port \"\n7186:                       f\"{args.ollama_port}. NoLlama's Ollama emulation disabled.\",\n7187:                       flush=True)\n7188:             except Exception as e:\n7189:                 print(f\"  WARNING: Ollama API failed to start: {e}\", flush=True)\n7190:         ollama_thread = threading.Thread(target=_run_ollama, daemon=True)\n7191:         ollama_thread.start()\n7192: \n7193:     # OpenAI API on main thread\n7194:     print(f\"  OpenAI API on port {args.port}\", flush=True)\n7195:     _serve_app(app, args.port)\n7196: \n7197: \n7198: if __name__ == \"__main__\":\n7199:     main()\n\n(End of file - total 7199 lines)\n</content>",
+            "metadata": {
+              "preview": "            daemon=True,\n        )\n        threads.append(t)\n\n    if secondary:\n        t2 = threading.Thread(\n            target=_load_in_background,\n            args=(secondary, args.gpu_model_dir, devices, args.port,\n                  args.ollama_port, all_slots),\n            daemon=True,\n        )\n        threads.append(t2)\n\n    if embed_slot:\n        te = threading.Thread(\n            target=_load_in_background,\n            args=(embed_slot, os.path.expanduser(args.embed_model_dir), devices,\n                  args.port, args.ollama_port, all_slots),\n            daemon=True,\n        )",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "            daemon=True,\n        )\n        threads.append(t)\n\n    if secondary:\n        t2 = threading.Thread(\n            target=_load_in_background,\n            args=(secondary, args.gpu_model_dir, devices, args.port,\n                  args.ollama_port, all_slots),\n            daemon=True,\n        )\n        threads.append(t2)\n\n    if embed_slot:\n        te = threading.Thread(\n            target=_load_in_background,\n            args=(embed_slot, os.path.expanduser(args.embed_model_dir), devices,\n                  args.port, args.ollama_port, all_slots),\n            daemon=True,\n        )\n        threads.append(te)\n\n    if whisper_slot:\n        tw = threading.Thread(\n            target=_load_in_background,\n            args=(whisper_slot, args.whisper_dir, devices, args.port,\n                  args.ollama_port, all_slots),\n            daemon=True,\n        )\n        threads.append(tw)\n\n    for t in threads:\n        t.start()\n\n    # Idle watchdog ÔÇö unload models after inactivity. (PREWARM_FILE can't be\n    # set here: --prewarm implies idle-timeout 0 and refuses an explicit\n    # nonzero one, and the auto-prewarm only arms at idle-timeout 0.)\n    # Keepalive for discrete GPUs only. Started even at --idle-timeout 0: the\n    # two do opposite jobs (one unloads a stale model, the other stops the\n    # PLATFORM evicting a live one), and agent setups run with idle-timeout 0,\n    # which is exactly where the eviction hurts most.\n    # Gate on the DEVICES dict, not the slots: slot.device_full is filled in by\n    # _load_in_background, which is still starting up here, so asking the slots\n    # would read empty and silently never arm. The thread itself re-checks per\n    # slot on each pass, by which time the loaders have set it.\n    if args.gpu_keepalive > 0 and \"(dGPU)\" in (devices.get(\"GPU\", {}).get(\"name\") or \"\"):\n        print(f\"  Discrete GPU keepalive: ping after {args.gpu_keepalive}s idle \"\n              f\"(Windows evicts dGPU VRAM at ~80s)\", flush=True)\n        threading.Thread(target=_gpu_keepalive,\n                         args=(all_slots, args.gpu_keepalive),\n                         daemon=True).start()\n\n    if args.idle_timeout > 0:\n        print(f\"  Idle unload after {args.idle_timeout}s of inactivity\", flush=True)\n        watchdog = threading.Thread(\n            target=_idle_watchdog,\n            args=(all_slots, args.idle_timeout),\n            daemon=True,\n        )\n        watchdog.start()\n    elif PREWARM_FILE and not args.prewarm:\n        if primary_cls is OptimumSlot and secondary_cls is not DeviceSlot:\n            # No GenAI LLM slot to warm ÔÇö prompts are still captured to the\n            # file (useful if the model later moves to a GenAI export), but\n            # nothing prefills at startup. Don't promise otherwise.\n            print(f\"  Prewarm: inert on the optimum backend (no prefix cache); \"\n                  f\"prompts still captured to \"\n                  f\"{os.path.basename(PREWARM_FILE)}\", flush=True)\n        else:\n            print(f\"  Prewarm auto-enabled (--idle-timeout 0): \"\n                  f\"{os.path.basename(PREWARM_FILE)} (--no-prewarm to disable)\",\n                  flush=True)\n\n    # Suppress Flask's default \"Serving Flask app\" banner ÔÇö we have our own\n    import logging\n    log = logging.getLogger(\"werkzeug\")\n    log.setLevel(logging.WARNING)\n\n    # Start Ollama API on separate port in background thread\n    if args.ollama_port:\n        print(f\"  Ollama API on port {args.ollama_port}\", flush=True)\n        def _run_ollama():\n            try:\n                _serve_app(ollama_app, args.ollama_port)\n            except SystemExit:\n                print(f\"  WARNING: Ollama API failed to claim port \"\n                      f\"{args.ollama_port}. NoLlama's Ollama emulation disabled.\",\n                      flush=True)\n            except Exception as e:\n                print(f\"  WARNING: Ollama API failed to start: {e}\", flush=True)\n        ollama_thread = threading.Thread(target=_run_ollama, daemon=True)\n        ollama_thread.start()\n\n    # OpenAI API on main thread\n    print(f\"  OpenAI API on port {args.port}\", flush=True)\n    _serve_app(app, args.port)\n\n\nif __name__ == \"__main__\":\n    main()",
+                "lineStart": 7100,
+                "lineEnd": 7199,
+                "totalLines": 7199,
+                "truncated": false
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795762316632,
+              "end": 1795762316645
+            }
+          },
+          "id": "prt_21bc66555001pwBtPSXDgrC5qm",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc64745001AVezqZKrs62tij"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 25773,
+            "input": 25679,
+            "output": 94,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc66643001jYS9vB7cR45THn",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc64745001AVezqZKrs62tij"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21bc563ce00159Jw7L6HBGbL8G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 27913,
+          "input": 27318,
+          "output": 595,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795762317208,
+          "completed": 1795762336026
+        },
+        "finish": "stop",
+        "id": "msg_21bc66798001QH23VLNH8q5iYI",
+        "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P"
+      },
+      "parts": [
+        {
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-start",
+          "id": "prt_21bc6696f001EDstWcNVURKYgd",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc66798001QH23VLNH8q5iYI"
+        },
+        {
+          "type": "text",
+          "text": "Based on my analysis of the nollama.py file, here is the complete list of HTTP routes exposed by the Flask server:\n\n## 1. Absolute Path of the File Examined:\n`C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py`\n\n## 2. Complete List of Routes:\n\n**GET** ÔÇö / ÔÇö The chat web UI (templates/index.html + static/)\n**GET** ÔÇö /health ÔÇö Liveness + per-slot state\n**GET** ÔÇö /v1/models ÔÇö OpenAI model list\n**POST** ÔÇö /v1/embeddings ÔÇö OpenAI-compatible embeddings\n**POST** ÔÇö /api/embed ÔÇö Ollama batch embeddings on the OpenAI port\n**POST** ÔÇö /api/embeddings ÔÇö Legacy single-vector embeddings on the OpenAI port\n**POST** ÔÇö /v1/cancel ÔÇö Stop any in-progress generation\n**POST** ÔÇö /v1/audio/transcriptions ÔÇö OpenAI-compatible speech-to-text\n**POST** ÔÇö /v1/chat/completions ÔÇö The main OpenAI chat endpoint\n\n**Additional Ollama API routes (from the ollama_app blueprint):**\n**GET** ÔÇö /api/version ÔÇö Ollama API version\n**POST** ÔÇö /api/embed ÔÇö Ollama batch embeddings\n**POST** ÔÇö /api/embeddings ÔÇö Ollama legacy embeddings\n**GET** ÔÇö /api/tags ÔÇö Ollama API tags\n**POST** ÔÇö /api/show ÔÇö Ollama API show\n**POST** ÔÇö /api/chat ÔÇö Ollama API chat\n**POST** ÔÇö /api/generate ÔÇö Ollama API generate\n**POST** ÔÇö /api/pull ÔÇö Ollama API pull\n**DELETE** ÔÇö /api/delete ÔÇö Ollama API delete\n**POST** ÔÇö /api/copy ÔÇö Ollama API copy\n\n## 3. Ambiguous Cases:\n\nThere are no routes defined with methods=[\"GET\", \"POST\"] or similar multi-method patterns in the main Flask app. All routes are clearly defined with their respective HTTP methods.\n\nNote: The file also contains a catch-all error handler that would handle any undefined routes, but it's not a specific route definition. The error handler is standard Flask behavior for unhandled routes.\n\nThe server exposes both OpenAI-compatible routes (like `/v1/...`) and Ollama-compatible routes (like `/api/...`) to maintain compatibility with both APIs. The main distinction is:\n- OpenAI API routes: `/v1/chat/completions`, `/v1/embeddings`, `/v1/models`, `/v1/cancel`, `/v1/audio/transcriptions`\n- Ollama API routes: `/api/chat`, `/api/generate`, `/api/tags`, `/api/embed`, `/api/embeddings`, `/api/version`, `/api/show`, `/api/pull`, `/api/delete`, `/api/copy`",
+          "time": {
+            "start": 1795762323029,
+            "end": 1795762335574
+          },
+          "id": "prt_21bc67e55001KIXJXfSZ4o2kId",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc66798001QH23VLNH8q5iYI"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "2e05a91b4d79221d0a81541c42523b3ac7e7275a",
+          "type": "step-finish",
+          "tokens": {
+            "total": 27913,
+            "input": 27318,
+            "output": 595,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21bc6b039001FH4y7ZOZ49ztbs",
+          "sessionID": "ses_de43a9c3cffe67gK9JOnFmCW0P",
+          "messageID": "msg_21bc66798001QH23VLNH8q5iYI"
+        }
+      ]
+    }
+  ]
+}

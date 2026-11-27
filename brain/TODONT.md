@@ -319,3 +319,61 @@ use, so B behaved as A. Subagents are a repo-size optimisation.
 ### Would Change This Decision
 
 Probe tasks on a large real repo where Explore gets used unprompted.
+
+## Do Not Fork OpenCode to Stabilise Its Prompt Prefix, Against Ollama
+
+**Tested:** 2026-11-26, OpenCode 1.18.30, Ollama 0.40.18 on the RTX 5090, qwen3.8:27b in the main and subagent seat,
+`probe-subagent.ps1 -Only optimum,routes` through `trace-proxy.py`, 19 requests.
+
+**Decision:** Do not reorder, "atomise" or pre-merge OpenCode's prompt to help the prefix cache on Ollama. Measure
+the same trace against NoLlama on the B60 before doing any of it there.
+
+### Result
+
+Three prompts reach the server: main (16.9K tokens), explore (9.5K), title (0.6K). Every turn inside one agent
+extends the previous request unchanged, and Ollama's `cached_tokens` equals the previous request's `prompt_tokens`
+to within 4 tokens (9,529 of 9,533; 16,235 of 16,239). After a switch of agent the server still reused the older
+prefix: 16,871 of 18,316 tokens cached on the main agent's turn that followed three explore turns, and 16,363 of
+16,865 on the first main turn of the next task, a new session [OBSERVED 2026-11-26,
+`results/trace/opencode-qwen-oneslot.jsonl`, `python trace-prefix.py` on it]. What is prefilled is the new tool
+result and nothing else.
+
+### Why This Is Rejected
+
+The harness already sends a stable prefix and the server already keeps more than one. There is no reuse left for a
+fork to recover; the remaining prefill is content the model has not seen.
+
+### Would Change This Decision
+
+A trace where `prev%` or `cached` drops inside one agent (compaction, a long session, OpenCode 2.x), or a server
+that holds one prefix only: not measured for NoLlama/OpenVINO on the B60.
+
+**Update 2026-11-27:** measured for NoLlama/OpenVINO on the B60, and the verdict holds there. After another agent's
+request, the subagent's next prompt shares 96-98 % with an earlier request and the first token comes in ~0.6 s, so
+NoLlama also keeps more than one prefix [OBSERVED 2026-11-27, `results/trace/night-B-coder-b60-cap12k.jsonl` joined
+by request order with `results/trace/night-nollama-Qwen3-Coder-30B-A3B-Instruct-int4-ov.log`].
+
+## Do Not Cap OpenCode's File Reads with `tool_output`
+
+### What Was Tried
+
+`tool_output: {max_lines: 300, max_bytes: 12288}` in `opencode.json` (`probe-subagent.ps1 -ToolOutputBytes 12288`),
+to keep a subagent with a 60K-token window on the B60 from filling it with two file reads.
+
+### Verdict
+
+Rejected: it does not touch `read`. Tested 2026-11-27, OpenCode 1.18.30.
+
+### Why This Is Rejected
+
+The capped config still got tool results of 57,175 and 58,220 characters from `read`, ending "(Output capped at
+50 KB ...)" [OBSERVED 2026-11-27, `results/trace/night-B-coder-b60-cap12k.jsonl`]. `read` has its own fixed limits
+(2,000 lines, 50 KB) and sets `metadata.truncated` itself; the tool wrapper applies the configured truncation only
+when a tool has not set that flag [DOCUMENTED opencode v1.18.30, `packages/opencode/src/tool/read.ts` lines 13-16,
+`tool.ts` line 131, `truncate.ts` lines 77-81].
+
+### Would Change This Decision
+
+Nothing for `read` short of a change in OpenCode. The setting does apply to tools that leave truncation to the
+wrapper (not measured which those are here). To make reads smaller: the `limit` argument, which only the model sets,
+so an agent prompt that asks for it.

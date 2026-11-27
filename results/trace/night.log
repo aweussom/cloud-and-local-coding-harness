@@ -1,0 +1,168 @@
+2026-11-27 00:08:44  === night run, phases A,B,C, 2 runs per config ===
+2026-11-27 00:08:44  config A-glm-5.3-flash : main=glm-5.3-flash:cloud sub=qwen3.8:27b at http://<5090-host>:11434 cap=0
+2026-11-27 00:13:23    
+2026-11-27 00:13:23      optimum  PASS          38s  subagents=1  steps=6 peak_in=9554 reasoning=0 tool_err=0/9 compact=0 30s  | names+line found
+2026-11-27 00:13:23      tuning   PASS          82s  subagents=1  steps=10 peak_in=5109 reasoning=0 tool_err=0/17 compact=0 70s  | function+cap found
+2026-11-27 00:13:23      routes   PASS          30s  subagents=1  steps=4 peak_in=6990 reasoning=0 tool_err=0/7 compact=0 21s  | 16/16 routes
+2026-11-27 00:13:23      flags    PASS          99s  subagents=1  steps=9 peak_in=34380 reasoning=0 tool_err=1/14 compact=1 90s  | recall 9/9, false positives 0 
+2026-11-27 00:13:23      history  PASS          21s  subagents=1  steps=3 peak_in=1356 reasoning=0 tool_err=0/4 compact=0 11s  | commit found
+2026-11-27 00:13:23    
+2026-11-27 00:13:23      5/5 passed for night-A-glm-5.3-flash  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-A-glm-5.3-flash.jsonl
+2026-11-27 00:17:26    
+2026-11-27 00:17:26      optimum  PASS          41s  subagents=1  steps=7 peak_in=8325 reasoning=0 tool_err=0/8 compact=0 31s  | names+line found
+2026-11-27 00:17:26      tuning   PASS          73s  subagents=1  steps=9 peak_in=7259 reasoning=0 tool_err=0/19 compact=0 63s  | function+cap found
+2026-11-27 00:17:26      routes   PASS          33s  subagents=1  steps=5 peak_in=2757 reasoning=0 tool_err=0/8 compact=0 23s  | 16/16 routes
+2026-11-27 00:17:26      flags    PASS          70s  subagents=1  steps=6 peak_in=15781 reasoning=0 tool_err=0/8 compact=0 61s  | recall 9/9, false positives 0 
+2026-11-27 00:17:26      history  PASS          20s  subagents=1  steps=3 peak_in=842 reasoning=0 tool_err=0/4 compact=0 11s  | commit found
+2026-11-27 00:17:26    
+2026-11-27 00:17:26      5/5 passed for night-A-glm-5.3-flash  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-A-glm-5.3-flash.jsonl
+2026-11-27 00:17:29  config A-minimax-m3.1-flash : main=minimax-m3.1-flash:cloud sub=qwen3.8:27b at http://<5090-host>:11434 cap=0
+2026-11-27 00:25:41    
+2026-11-27 00:25:41      optimum  PASS          77s  subagents=1  steps=8 peak_in=9192 reasoning=0 tool_err=0/15 compact=0 60s  | names+line found
+2026-11-27 00:25:41      tuning   PASS         148s  subagents=1  steps=14 peak_in=24971 reasoning=0 tool_err=0/38 compact=1 125s  | function+cap found
+2026-11-27 00:25:41      routes   PASS          83s  subagents=1  steps=11 peak_in=17700 reasoning=0 tool_err=0/15 compact=0 64s  | 16/16 routes
+2026-11-27 00:25:41      flags    PASS         128s  subagents=1  steps=9 peak_in=21764 reasoning=0 tool_err=0/19 compact=1 94s  | recall 9/9, false positives 0 
+2026-11-27 00:25:41      history  PASS          47s  subagents=1  steps=6 peak_in=9863 reasoning=0 tool_err=0/10 compact=0 36s  | commit found
+2026-11-27 00:25:41    
+2026-11-27 00:25:41      5/5 passed for night-A-minimax-m3.1-flash  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-A-minimax-m3.1-flash.jsonl
+2026-11-27 00:34:37    
+2026-11-27 00:34:37      optimum  PASS         136s  subagents=1  steps=16 peak_in=24649 reasoning=0 tool_err=2/30 compact=1 114s  | names+line found
+2026-11-27 00:34:37      tuning   PASS          94s  subagents=1  steps=10 peak_in=9726 reasoning=0 tool_err=0/24 compact=0 70s  | function+cap found
+2026-11-27 00:34:37      routes   PASS          81s  subagents=1  steps=13 peak_in=8208 reasoning=0 tool_err=0/16 compact=0 64s  | 16/16 routes
+2026-11-27 00:34:37      flags    PASS         174s  subagents=1  steps=14 peak_in=15402 reasoning=0 tool_err=0/18 compact=1 123s  | recall 9/9, false positives 0 
+2026-11-27 00:34:37      history  PASS          45s  subagents=1  steps=5 peak_in=10086 reasoning=0 tool_err=0/10 compact=0 31s  | commit found
+2026-11-27 00:34:37    
+2026-11-27 00:34:37      5/5 passed for night-A-minimax-m3.1-flash  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-A-minimax-m3.1-flash.jsonl
+2026-11-27 00:34:40  config A-mimo-v2.6-flash : main=mimo-v2.6-flash:cloud sub=qwen3.8:27b at http://<5090-host>:11434 cap=0
+2026-11-27 00:40:24    
+2026-11-27 00:40:24      optimum  PASS         105s  subagents=1  steps=10 peak_in=21389 reasoning=0 tool_err=0/16 compact=1 86s  | names+line found
+2026-11-27 00:40:24      tuning   PASS          86s  subagents=1  steps=12 peak_in=9662 reasoning=0 tool_err=0/19 compact=0 73s  | function+cap found
+2026-11-27 00:40:24      routes   PASS          35s  subagents=1  steps=6 peak_in=2432 reasoning=0 tool_err=0/7 compact=0 24s  | 16/16 routes
+2026-11-27 00:40:24      flags    PASS          91s  subagents=1  steps=8 peak_in=16068 reasoning=0 tool_err=0/13 compact=0 81s  | recall 9/9, false positives 0 
+2026-11-27 00:40:24      history  PASS          18s  subagents=1  steps=3 peak_in=445 reasoning=0 tool_err=0/2 compact=0 8s  | commit found
+2026-11-27 00:40:24    
+2026-11-27 00:40:24      5/5 passed for night-A-mimo-v2.6-flash  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-A-mimo-v2.6-flash.jsonl
+2026-11-27 00:45:14    
+2026-11-27 00:45:14      optimum  PASS          61s  subagents=1  steps=7 peak_in=22459 reasoning=0 tool_err=0/10 compact=0 50s  | names+line found
+2026-11-27 00:45:14      tuning   PASS          68s  subagents=1  steps=6 peak_in=9794 reasoning=0 tool_err=0/19 compact=0 55s  | function+cap found
+2026-11-27 00:45:14      routes   PASS          36s  subagents=1  steps=6 peak_in=7306 reasoning=0 tool_err=0/9 compact=0 26s  | 16/16 routes
+2026-11-27 00:45:14      flags    PASS          97s  subagents=1  steps=8 peak_in=16056 reasoning=0 tool_err=1/10 compact=0 88s  | recall 9/9, false positives 0 
+2026-11-27 00:45:14      history  PASS          21s  subagents=1  steps=3 peak_in=347 reasoning=0 tool_err=0/3 compact=0 13s  | commit found
+2026-11-27 00:45:14    
+2026-11-27 00:45:14      5/5 passed for night-A-mimo-v2.6-flash  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-A-mimo-v2.6-flash.jsonl
+2026-11-27 00:45:16  config A-deepseek-v4.1-flash : main=deepseek-v4.1-flash:cloud sub=qwen3.8:27b at http://<5090-host>:11434 cap=0
+2026-11-27 00:53:24    
+2026-11-27 00:53:24      optimum  PASS          46s  subagents=1  steps=5 peak_in=8715 reasoning=0 tool_err=0/10 compact=0 36s  | names+line found
+2026-11-27 00:53:24      tuning   PASS         174s  subagents=1  steps=15 peak_in=20819 reasoning=0 tool_err=0/30 compact=1 165s  | function+cap found
+2026-11-27 00:53:24      routes   PASS          43s  subagents=1  steps=8 peak_in=9479 reasoning=0 tool_err=0/13 compact=0 35s  | 16/16 routes
+2026-11-27 00:53:24      flags    PASS         196s  subagents=1  steps=13 peak_in=19703 reasoning=0 tool_err=0/49 compact=1 179s  | recall 9/9, false positives 0 
+2026-11-27 00:53:24      history  PASS          20s  subagents=1  steps=3 peak_in=9614 reasoning=0 tool_err=0/4 compact=0 13s  | commit found
+2026-11-27 00:53:24    
+2026-11-27 00:53:24      5/5 passed for night-A-deepseek-v4.1-flash  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-A-deepseek-v4.1-flash.jsonl
+2026-11-27 01:00:03    
+2026-11-27 01:00:03      optimum  PASS          32s  subagents=1  steps=6 peak_in=7635 reasoning=0 tool_err=0/9 compact=0 23s  | names+line found
+2026-11-27 01:00:03      tuning   PASS         134s  subagents=1  steps=18 peak_in=22865 reasoning=0 tool_err=0/46 compact=1 123s  | function+cap found
+2026-11-27 01:00:03      routes   PASS          38s  subagents=1  steps=7 peak_in=9563 reasoning=0 tool_err=0/11 compact=0 30s  | 16/16 routes
+2026-11-27 01:00:03      flags    PASS         166s  subagents=1  steps=12 peak_in=22186 reasoning=0 tool_err=0/36 compact=1 157s  | recall 9/9, false positives 0 
+2026-11-27 01:00:03      history  PASS          22s  subagents=1  steps=4 peak_in=9708 reasoning=0 tool_err=0/4 compact=0 14s  | commit found
+2026-11-27 01:00:03    
+2026-11-27 01:00:03      5/5 passed for night-A-deepseek-v4.1-flash  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-A-deepseek-v4.1-flash.jsonl
+2026-11-27 01:02:06  NoLlama ready: Qwen3-Coder-30B-A3B-Instruct@GPU, pool 6 GB, log C:\devel\aweussom\python\cloud-and-local-coding-harness\results\trace\night-nollama-Qwen3-Coder-30B-A3B-Instruct-int4-ov.log
+2026-11-27 01:02:06  config B-coder-b60-cap12k : main=glm-5.3-flash:cloud sub=Qwen3-Coder-30B-A3B-Instruct@GPU at http://127.0.0.1:8000 cap=12288
+2026-11-27 02:08:49    
+2026-11-27 02:08:49      optimum  PASS         216s  subagents=1  steps=13 peak_in=45973 reasoning=0 tool_err=0/11 compact=1 202s  | names+line found
+2026-11-27 02:08:49      tuning   PASS         497s  subagents=1  steps=26 peak_in=60699 reasoning=0 tool_err=2/23 compact=2 471s  | function+cap found
+2026-11-27 02:08:49      routes   PASS        1392s  subagents=1  steps=42 peak_in=45890 reasoning=0 tool_err=0/31 compact=10 1368s  | 16/16 routes
+2026-11-27 02:08:49      flags    TIMEOUT     1800s  subagents=0    | timeout
+2026-11-27 02:08:49      history  PASS          91s  subagents=1  steps=10 peak_in=17754 reasoning=0 tool_err=0/9 compact=0 82s  | commit found
+2026-11-27 02:08:49    
+2026-11-27 02:08:49      4/5 passed for night-B-coder-b60-cap12k  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-B-coder-b60-cap12k.jsonl
+2026-11-27 02:35:42    
+2026-11-27 02:35:42      optimum  PASS          67s  subagents=1  steps=6 peak_in=24736 reasoning=0 tool_err=0/5 compact=0 55s  | names+line found
+2026-11-27 02:35:42      tuning   PASS         244s  subagents=1  steps=23 peak_in=48412 reasoning=0 tool_err=0/21 compact=1 229s  | function+cap found
+2026-11-27 02:35:42      routes   FAIL         997s  subagents=1  steps=36 peak_in=45908 reasoning=0 tool_err=0/28 compact=7 984s  | 8/16 routes
+2026-11-27 02:35:42      flags    PASS         198s  subagents=1  steps=17 peak_in=39611 reasoning=0 tool_err=0/16 compact=0 167s  | recall 9/9, false positives 0 
+2026-11-27 02:35:42      history  PASS         100s  subagents=1  steps=23 peak_in=20798 reasoning=0 tool_err=0/22 compact=0 90s  | commit found
+2026-11-27 02:35:42    
+2026-11-27 02:35:42      4/5 passed for night-B-coder-b60-cap12k  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-B-coder-b60-cap12k.jsonl
+2026-11-27 02:35:44  config B-coder-b60-nocap : main=glm-5.3-flash:cloud sub=Qwen3-Coder-30B-A3B-Instruct@GPU at http://127.0.0.1:8000 cap=0
+2026-11-27 03:22:13    
+2026-11-27 03:22:13      optimum  PASS         605s  subagents=1  steps=23 peak_in=45841 reasoning=0 tool_err=0/18 compact=4 593s  | names+line found
+2026-11-27 03:22:13      tuning   PASS         244s  subagents=1  steps=18 peak_in=45803 reasoning=0 tool_err=1/16 compact=1 222s  | function+cap found
+2026-11-27 03:22:13      routes   PASS        1109s  subagents=1  steps=16 peak_in=45713 reasoning=0 tool_err=0/11 compact=3 1077s  | 16/16 routes
+2026-11-27 03:22:13      flags    FAIL         780s  subagents=1  steps=36 peak_in=61517 reasoning=0 tool_err=1/31 compact=4 732s  | recall 7/9, false positives 0 
+2026-11-27 03:22:13      history  PASS          41s  subagents=1  steps=4 peak_in=17189 reasoning=0 tool_err=0/3 compact=0 31s  | commit found
+2026-11-27 03:22:13    
+2026-11-27 03:22:13      4/5 passed for night-B-coder-b60-nocap  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-B-coder-b60-nocap.jsonl
+2026-11-27 04:06:11      routes : running
+2026-11-27 04:06:11      flags : running
+2026-11-27 04:06:11    ForEach-Object: C:\devel\aweussom\python\cloud-and-local-coding-harness\probe-subagent.ps1:178
+2026-11-27 04:06:11    Line |
+2026-11-27 04:06:11     178 |  ÔÇª ask_parts | ForEach-Object { $_.part.state.metadata.sessionId } | Whe ÔÇª
+2026-11-27 04:06:11         |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-11-27 04:06:11         | The property 'metadata' cannot be found on this object. Verify that the property exists.
+2026-11-27 04:06:11    
+2026-11-27 04:08:29  NoLlama ready: Qwen3.8-27B@GPU, pool 5 GB, log C:\devel\aweussom\python\cloud-and-local-coding-harness\results\trace\night-nollama-Qwen3.8-27B-int4-ov.log
+2026-11-27 04:08:29  config C-qwen38-b60-cap12k : main=glm-5.3-flash:cloud sub=Qwen3.8-27B@GPU at http://127.0.0.1:8000 cap=12288
+2026-11-27 05:25:02    
+2026-11-27 05:25:02      optimum  PASS         201s  subagents=1  steps=4 peak_in=24586 reasoning=0 tool_err=0/8 compact=0 191s  | names+line found
+2026-11-27 05:25:02      tuning   PASS        1378s  subagents=1  steps=12 peak_in=38569 reasoning=0 tool_err=0/46 compact=1 1367s  | function+cap found
+2026-11-27 05:25:02      routes   PASS        1076s  subagents=1  steps=10 peak_in=33807 reasoning=0 tool_err=0/35 compact=1 1067s  | 16/16 routes
+2026-11-27 05:25:02      flags    TIMEOUT     1800s  subagents=0    | timeout
+2026-11-27 05:25:02      history  PASS         130s  subagents=1  steps=3 peak_in=10219 reasoning=0 tool_err=0/5 compact=0 122s  | commit found
+2026-11-27 05:25:02    
+2026-11-27 05:25:02      4/5 passed for night-C-qwen38-b60-cap12k  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-C-qwen38-b60-cap12k.jsonl
+2026-11-27 06:45:11    
+2026-11-27 06:45:11      optimum  PASS         245s  subagents=1  steps=4 peak_in=28171 reasoning=0 tool_err=0/10 compact=0 236s  | names+line found
+2026-11-27 06:45:11      tuning   PASS        1662s  subagents=1  steps=17 peak_in=32467 reasoning=0 tool_err=0/54 compact=2 1647s  | function+cap found
+2026-11-27 06:45:12      routes   TIMEOUT     1800s  subagents=0    | timeout
+2026-11-27 06:45:12      flags    PASS        1016s  subagents=1  steps=9 peak_in=33960 reasoning=0 tool_err=1/15 compact=1 1006s  | recall 9/9, false positives 0 
+2026-11-27 06:45:12      history  PASS          81s  subagents=1  steps=3 peak_in=12236 reasoning=0 tool_err=0/4 compact=0 68s  | commit found
+2026-11-27 06:45:12    
+2026-11-27 06:45:12      4/5 passed for night-C-qwen38-b60-cap12k  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-C-qwen38-b60-cap12k.jsonl
+2026-11-27 06:45:24  === night run done ===
+2026-11-27 07:38:28  === night run, phases D, 2 runs per config ===
+2026-11-27 07:40:23  NoLlama ready: Qwen3-Coder-30B-A3B-Instruct@GPU, pool 6 GB, log C:\devel\aweussom\python\cloud-and-local-coding-harness\results\trace\night-nollama-Qwen3-Coder-30B-A3B-Instruct-int4-ov.log
+2026-11-27 07:45:32    replay: cold   row 40: 24567 chars, 9.3 s
+2026-11-27 07:45:32    replay: cold   row 41: 81805 chars, 49.2 s
+2026-11-27 07:45:32    replay: cold   row 42: 140123 chars, 124.9 s
+2026-11-27 07:45:32    replay: chain  row 40: 24532 chars, 8.9 s
+2026-11-27 07:45:32    replay: chain  row 41: 81770 chars, 40.5 s
+2026-11-27 07:45:32    replay: chain  row 42: 140088 chars, 75.5 s
+2026-11-27 07:45:32    replay: repeat row 42: 140088 chars, 0.1 s
+2026-11-27 07:45:32  config D-coder-b60-smallreads : main=glm-5.3-flash:cloud sub=Qwen3-Coder-30B-A3B-Instruct@GPU at http://127.0.0.1:8000 cap=0
+2026-11-27 07:50:41    
+2026-11-27 07:50:41      routes : running
+2026-11-27 07:50:41      flags : running
+2026-11-27 07:50:41    
+2026-11-27 07:50:41      routes   PASS          60s  subagents=1  steps=9 peak_in=17776 reasoning=0 tool_err=1/8 compact=0 47s  | 16/16 routes
+2026-11-27 07:50:41      flags    PASS         244s  subagents=1  steps=29 peak_in=32321 reasoning=0 tool_err=0/28 compact=0 197s  | recall 9/9, false positives 0 
+2026-11-27 07:50:41    
+2026-11-27 07:50:41      2/2 passed for night-D-coder-b60-smallreads  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-D-coder-b60-smallreads.jsonl
+2026-11-27 07:58:28    
+2026-11-27 07:58:28      routes : running
+2026-11-27 07:58:28      flags : running
+2026-11-27 07:58:28    
+2026-11-27 07:58:28      routes   PASS          98s  subagents=1  steps=13 peak_in=27318 reasoning=0 tool_err=0/12 compact=0 85s  | 16/16 routes
+2026-11-27 07:58:28      flags    FAIL         365s  subagents=1  steps=32 peak_in=43438 reasoning=0 tool_err=0/30 compact=1 318s  | recall 9/9, false positives 4 --device --port --scan --think-in-content
+2026-11-27 07:58:28    
+2026-11-27 07:58:28      1/2 passed for night-D-coder-b60-smallreads  ->  C:\devel\aweussom\python\cloud-and-local-coding-harness\results\subagent-probe-night-D-coder-b60-smallreads.jsonl
+2026-11-27 07:58:41  === night run done ===
+2026-11-27 07:59:04  === night run, phases E, 2 runs per config ===
+2026-11-27 08:04:25  NoLlama ready: Qwen3-Coder-30B-A3B-Instruct@GPU, pool 6 GB, log C:\devel\aweussom\python\cloud-and-local-coding-harness\results\trace\night-nollama-Qwen3-Coder-30B-A3B-Instruct-int4-ov-20261127-075904.log
+2026-11-27 08:09:34    replay Qwen3-Coder-30B-A3B-Instruct-int4-ov: cold   row 40: 24567 chars, 9.7 s
+2026-11-27 08:09:34    replay Qwen3-Coder-30B-A3B-Instruct-int4-ov: cold   row 41: 81805 chars, 49.4 s
+2026-11-27 08:09:34    replay Qwen3-Coder-30B-A3B-Instruct-int4-ov: cold   row 42: 140123 chars, 124.8 s
+2026-11-27 08:09:34    replay Qwen3-Coder-30B-A3B-Instruct-int4-ov: chain  row 40: 24532 chars, 9.0 s
+2026-11-27 08:09:34    replay Qwen3-Coder-30B-A3B-Instruct-int4-ov: chain  row 41: 81770 chars, 40.5 s
+2026-11-27 08:09:34    replay Qwen3-Coder-30B-A3B-Instruct-int4-ov: chain  row 42: 140088 chars, 75.6 s
+2026-11-27 08:09:34    replay Qwen3-Coder-30B-A3B-Instruct-int4-ov: repeat row 42: 140088 chars, 0.1 s
+2026-11-27 08:11:05  NoLlama ready: Qwen3-14B@GPU, pool 6 GB, log C:\devel\aweussom\python\cloud-and-local-coding-harness\results\trace\night-nollama-Qwen3-14B-int4-ov-20261127-080945.log
+2026-11-27 08:15:17    replay Qwen3-14B-int4-ov: cold   row 40: 24567 chars, 6.6 s
+2026-11-27 08:15:17    replay Qwen3-14B-int4-ov: cold   row 41: 81805 chars, 38.8 s
+2026-11-27 08:15:17    replay Qwen3-14B-int4-ov: cold   row 42: 140123 chars, 103.1 s
+2026-11-27 08:15:17    replay Qwen3-14B-int4-ov: chain  row 40: 24532 chars, 6.2 s
+2026-11-27 08:15:17    replay Qwen3-14B-int4-ov: chain  row 41: 81770 chars, 32.8 s
+2026-11-27 08:15:17    replay Qwen3-14B-int4-ov: chain  row 42: 140088 chars, 64.3 s
+2026-11-27 08:15:17    replay Qwen3-14B-int4-ov: repeat row 42: 140088 chars, 0.1 s
+2026-11-27 08:15:27  === night run done ===

@@ -1,3 +1,5 @@
 .claude/settings.local.json
 # window-probe transcripts hold the full text of every file read (MBs each)
 results/window-probe/
+# trace-proxy.py traces hold every prompt in full (up to 20 MB each); the logs beside them are tracked
+results/trace/*.jsonl

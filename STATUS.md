@@ -1,64 +1,96 @@
 # STATUS
 
-Claude Code runs against the RTX 5090's Ollama with `glm-5.3:cloud` as main model and `qwen3.8:27b` for
-subagents, or with qwen for everything. Three cheaper cloud main models pass too; `glm-5.3-flash` is the
-everyday candidate at about a ninth of glm-5.3's token price. Every config passes every synthetic probe task, so
-the probes no longer tell them apart on quality. The next step needs real tasks from the owner's backlog
-(N-001). The fully offline target, the Mac Studio, is waiting on delivery (N-005).
+2026-11-27. Two harnesses are measured here against the same local hardware: Claude Code (everything on one
+Ollama endpoint) and OpenCode 1.18.30 (a provider per agent, so a cloud main model and a local subagent need no
+router). A cloud flash model as main with `qwen3.8:27b` on the RTX 5090 as subagent passes every probe task in both.
+The Arc Pro B60 behind NoLlama works as a subagent seat but is 5-20x slower than the 5090 and not reliable yet;
+the cause is found and is not the prompt cache. The probes still do not separate the cloud models on quality; that
+needs real tasks from the owner's backlog (N-001).
 
 ## Verified
 
-- 2026-10-29: the 5090 (Ollama 0.40.13) serves `glm-5.3:cloud` and `qwen3.8:27b` from one
-  Anthropic `/v1/messages` endpoint. Raw tool calls: glm 3/3, qwen 5/5, muse-glimmer 3/3; qwen warm 0.4 s.
-- 2026-10-29: `claude-hybrid.ps1` (Claude Code 2.1.312) routes Explore and general-purpose subagents to qwen.
-  Token use per model proves it.
-- 2026-10-29: `probe-agent.ps1`, 5 tasks x 3 configs, one run each, 15/15 PASS:
+- **Cloud main model, 5090 subagent, OpenCode** [OBSERVED 2026-11-27, `results/subagent-probe-night-A-*.jsonl`].
+  Five read-only tasks on a clone of NoLlama, subagent `qwen3.8:27b` on the 5090's Ollama 0.40.18, two runs each.
+  All four main models 5/5 in both runs; seconds are the sum of the five tasks:
 
-  | Task | A cloud | B hybrid | qwen only |
+  | Main model (Ollama Cloud) | Run 1 | Run 2 |
+  |---|---|---|
+  | glm-5.3-flash | 270 s | 237 s |
+  | mimo-v2.6-flash | 335 s | 283 s |
+  | deepseek-v4.1-flash | 479 s | 392 s |
+  | minimax-m3.1-flash | 483 s | 530 s |
+
+- **OpenCode's prompt layout is already cache-stable against Ollama** [OBSERVED 2026-11-26, `brain/TODONT.md`]:
+  each turn extends the previous one and Ollama's `cached_tokens` equals the previous prompt within 4 tokens,
+  across agent switches too. No fork of OpenCode for prompt ordering.
+- **B60 subagent (NoLlama, OpenVINO 2026.4.1), main glm-5.3-flash** [OBSERVED 2026-11-27,
+  `results/subagent-probe-night-{B,C}-*.jsonl`]. Seconds per task, run 1 / run 2, timeout 1800 s:
+
+  | Task | 5090 qwen3.8:27b | B60 Qwen3-Coder-30B | B60 Qwen3.8-27B |
   |---|---|---|---|
-  | fix | 18 s | 14 s | 20 s |
-  | feature | 28 s | 25 s | 41 s |
-  | delegate | 18 s | 31 s | 36 s |
-  | hunt (multi-file root cause, trap, hidden test) | 29 s | 33 s | 47 s |
-  | rename (multi-file, told to leave files alone) | 49 s | 24 s | 56 s |
+  | optimum | 38 / 41 | 216 / 67 | 201 / 245 |
+  | tuning | 82 / 73 | 497 / 244 | 1378 / 1662 |
+  | routes | 30 / 33 | 1392 / FAIL 8 of 16 | 1076 / timeout |
+  | flags | 99 / 70 | timeout / 198 | timeout / 1016 |
+  | history | 21 / 20 | 91 / 100 | 130 / 81 |
 
-  qwen root-causes `hunt` and follows the `rename` constraint. In B, glm started a subagent only when told to.
-  On small repos B is effectively A. Run-to-run noise is large (A delegate 25 s, then 18 s). Raw rows in
-  `results/agent-probe-*.jsonl`.
-- 2026-10-30: cheaper Ollama Cloud models as main AND subagent model, same 5 tasks, one run each, 15/15 PASS.
-  Prices per 1M tokens input/output [DOCUMENTED ollama.com/pricing, 2026-10-30]:
-
-  | Task | glm-5.3-flash | minimax-m3.1-flash | mistral-large-4 |
-  |---|---|---|---|
-  | fix | 31 s | 30 s | 31 s |
-  | feature | 39 s | 81 s | 59 s |
-  | delegate | 28 s | 140 s | 48 s |
-  | hunt | 45 s | 84 s | 47 s |
-  | rename | 40 s | 113 s | 38 s |
-  | session quota, 5 tasks | 0.80 % | 0.44 % | 2.33 % |
-  | price in/out | $0.15 / $0.50 | $0.15 / $0.60 | $0.70 / $2.10 |
-
-  glm-5.3 for reference: $1.40 / $4.40. minimax makes the most tool calls (up to 33 per task) and is 2-3x
-  slower, but used the least quota, probably from its $0.015 cached input [INFERRED]. Quota is the session
-  percent read before and after each task.
+  Contexts: 65K on the 5090, 60K and 48K on the B60 (what fits beside the weights in 24 GB).
+- **Why the B60 is slow** [OBSERVED 2026-11-27, `results/trace/night-*.jsonl` joined with NoLlama's log]:
+  - NoLlama's prefix cache hits, also after another agent's request in between (96-98 % of the prompt shared with
+    an earlier request, first token in ~0.6 s). It keeps more than one prefix.
+  - The 40-100 s waits are requests that add one ~60K-character file read. OpenCode's `read` returns up to 2,000
+    lines or 50 KB per call, and its `tool_output` config limit does not apply to it: a tool that sets its own
+    `truncated` flag skips the configured truncation [DOCUMENTED opencode v1.18.30,
+    `packages/opencode/src/tool/tool.ts`, `read.ts`]. Two such reads fill a 60K-token window, OpenCode compacts,
+    the subagent starts over: up to 10 compactions in one task.
+  - Prefill on the B60 slows with depth: the same three requests take 9 s (36K chars), +40 s (next 57K), +76 s
+    (next 58K), cold or chained alike, and an unchanged prompt returns in 0.1 s, so the cache reuses everything
+    and the cost is depth [OBSERVED 2026-11-27, `replay-prefill.py`, twice]. It is not VRAM spill: dedicated memory
+    stayed flat at 21.3 GB, shared under 0.4 GB, paging at a median of 0 pages/s during the replay, and
+    Qwen3-14B with 9 GB of the card free shows the same shape (6 s, +33 s, +64 s)
+    [OBSERVED 2026-11-27, `results/trace/gpu-memory-phaseD.csv`]. Why depth costs this much is not known.
+  - **Small reads fix the loop** [OBSERVED 2026-11-27, `results/subagent-probe-night-D-coder-b60-smallreads.jsonl`]:
+    with `instructions-small-reads.md` in every agent's system prompt (grep first, `limit` at most 300 lines),
+    Qwen3-Coder-30B on the B60 does `routes` in 60 / 98 s (was 1392 s and a FAIL) and `flags` in 244 / 365 s (was
+    a timeout and 198 s), with 0-1 compactions. The largest tool result fell from 58K to 36K characters, the next
+    largest 13K. `flags` run 2 is scored FAIL by the judge (4 false positives) but its list is the correct 9; the
+    extra flags are in the prose around it. Two tasks, two runs.
+- **Inkling 2 Mini against qwen3.8:27b**: `RESULTS-inkling.md`. Subagent seat stays qwen on both machines; for
+  long main-agent sessions Inkling's 1M window wins, on the 5090 (jcbtc's vLLM build) and on the Mac Studio
+  (Ollama 0.40.18 or later) [OBSERVED 2026-11-21 to 2026-11-27].
+- **Claude Code against the 5090's Ollama** [OBSERVED 2026-10-29/30, `results/agent-probe-*.jsonl`]:
+  `claude-hybrid.ps1` routes Explore and general-purpose subagents to qwen; glm-5.3, glm-5.3-flash,
+  minimax-m3.1-flash and mistral-large-4 as main model all pass 5/5 code tasks, as does qwen alone.
 
 ## Built, not proven
 
-- Smoke test 5: `/model` unchanged after subagent use in an interactive session (T-002).
+- `probe-subagent.ps1 -ToolOutputBytes`: writes `tool_output` into OpenCode's config; it has no effect on `read`
+  (above), so the "capped" B60 configs measured the same thing as the uncapped one.
+- `probe-subagent.ps1`: a subagent call that errored no longer crashes the run (it lost run 2 of the uncapped B60
+  config); fixed, not rerun.
+- NoLlama request log now prints how much of a prompt an earlier request already had (`prev`, `best`, `new`);
+  seen working on the B60 2026-11-27. Uncommitted in the NoLlama repo.
+- The `flags` judge still counts flags mentioned in prose in some answers (run 2 above); not fixed.
+- Smoke test 5: `/model` unchanged after subagent use in an interactive Claude Code session (T-002).
 
 ## In flight
 
-Nothing.
+- B60 subagent: small reads work on two tasks; all five tasks with small reads, on the B60 and as a control on
+  the 5090, are not run yet.
+- Nothing from 2026-11-26/27 is committed: probes, traces, this file, the `RESULTS-inkling.md` rewrite. Result
+  files carry host addresses and user paths and need redacting first.
 
 ## Known and accepted
 
 - Keep-alive is the 5090 server default, 5 min. A subagent after idle pays a reload, about 20 s seen once (T-004).
-- 8.5 GB of VRAM headroom with qwen at 64K context (Task Manager 23.5 of 32 GB). Config D waits on this (T-003).
+- NoLlama reports no cached-token count (genai exposes none on the pipelines it uses), so cache behaviour on the
+  B60 is read from first-token time, not from `usage`.
 
 ## Blocked on whom
 
 - Owner: pick real backlog tasks (N-001).
-- Delivery: Mac Studio M5 Max, mid-November 2026 (N-005).
+- Owner: N-005 (Mac Studio delivery) is done in fact, the machine is in use; the item is still in
+  `brain/next/waiting-on-time/`.
 
 ---
 Replaced, never appended. History is `git log -- STATUS.md`.

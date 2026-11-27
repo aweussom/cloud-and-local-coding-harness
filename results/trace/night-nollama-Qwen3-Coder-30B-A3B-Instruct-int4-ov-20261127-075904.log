@@ -1,0 +1,60 @@
+
+  Devices:
+    CPU: AMD Ryzen 9 5950X 16-Core Processor            
+    GPU [GPU.0]: Intel(R) Arc(TM) Pro B60 Graphics (dGPU)  driver 32.0.101.8976
+  OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4, genai 2026.4.1.0-3408-ab01d1771e4, Windows-11-10.0.26300-SP0
+
+  NoLlama 2026-10-29-27bfd03 starting on port 8000...
+  Web UI (chat):  http://localhost:8000/
+  OpenAI API:     http://localhost:8000/v1
+  Ollama API:     disabled
+  Discrete GPU keepalive: ping after 60s idle (Windows evicts dGPU VRAM at ~80s)
+  OpenAI API on port 8000
+  [GPU] Detected: LLM (Qwen3-Coder-30B-A3B-Instruct)
+  [GPU] memory is tight: model (~15.2 GB) + KV pool (6 GB) estimates to ~23.3 GB against a 23.3 GB budget — loading anyway; if it fails, lower --cache-size-gb
+  [GPU] KV pool 6 GB ~ 65k tokens for this model (96 KB/token)
+  [GPU] Loading...
+  [GPU] last load took 112s
+  [GPU] still loading... 5s (~4% of last run's 112s)
+  [GPU] still loading... 15s (~13% of last run's 112s)
+  [GPU] still loading... 30s (~26% of last run's 112s)
+  [GPU] still loading... 60s (~53% of last run's 112s)
+  [GPU] still loading... 90s (~80% of last run's 112s)
+  [GPU] still loading... 120s (~99% of last run's 112s)
+  [GPU] still loading... 150s (~99% of last run's 112s)
+  [GPU] still loading... 180s (~99% of last run's 112s)
+  [GPU] still loading... 210s (~99% of last run's 112s)
+  [GPU] still loading... 240s (~99% of last run's 112s)
+  [GPU] still loading... 270s (~99% of last run's 112s)
+  [GPU] still loading... 300s (~99% of last run's 112s)
+  [GPU] prefix caching on (6 GB KV pool)
+  [GPU] loaded in 315s
+  [GPU] Warmup... done (0.4s)
+
+================================================
+  NoLlama ready
+    GPU  : Qwen3-Coder-30B-A3B-Instruct (LLM) -- Intel(R) Arc(TM) Pro B60 Graphics (dGPU)
+    API  : http://localhost:8000  (OpenAI)
+================================================
+
+
+08:04:25 <- [GPU] 36398 chars, max_tokens=1
+08:04:35 -> [GPU] 1 tokens in 9.7s (0.1 tok/s, TTFT 9379ms)
+
+08:04:35 <- [GPU] 93818 chars, prev 1 (0%), new 93817, max_tokens=1
+08:05:24 -> [GPU] 1 tokens in 49.4s (0.0 tok/s, TTFT 49365ms)
+
+08:05:24 <- [GPU] 152355 chars, prev 1 (0%), new 152354, max_tokens=1
+08:07:29 -> [GPU] 1 tokens in 124.8s (0.0 tok/s, TTFT 124755ms)
+
+08:07:29 <- [GPU] 36363 chars, prev 0 (0%), new 36363, max_tokens=1
+08:07:38 -> [GPU] 1 tokens in 9.0s (0.1 tok/s, TTFT 8983ms)
+
+08:07:38 <- [GPU] 93783 chars, prev 36363 (38%), new 57420, max_tokens=1
+08:08:19 -> [GPU] 1 tokens in 40.5s (0.0 tok/s, TTFT 40508ms)
+
+08:08:19 <- [GPU] 152320 chars, prev 93783 (61%), new 58537, max_tokens=1
+08:09:34 -> [GPU] 1 tokens in 75.6s (0.0 tok/s, TTFT 75563ms)
+
+08:09:34 <- [GPU] 152320 chars, prev 152320 (100%), new 0, max_tokens=1
+08:09:34 -> [GPU] 1 tokens in 0.1s (11.7 tok/s, TTFT 84ms)

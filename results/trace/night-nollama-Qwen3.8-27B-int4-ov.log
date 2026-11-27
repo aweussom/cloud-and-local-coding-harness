@@ -1,0 +1,353 @@
+
+  Devices:
+    CPU: AMD Ryzen 9 5950X 16-Core Processor            
+    GPU [GPU.0]: Intel(R) Arc(TM) Pro B60 Graphics (dGPU)  driver 32.0.101.8976
+  OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4, genai 2026.4.1.0-3408-ab01d1771e4, Windows-11-10.0.26300-SP0
+
+  NoLlama 2026-10-29-27bfd03 starting on port 8000...
+  Web UI (chat):  http://localhost:8000/
+  OpenAI API:     http://localhost:8000/v1
+  Ollama API:     disabled
+  Discrete GPU keepalive: ping after 60s idle (Windows evicts dGPU VRAM at ~80s)
+  OpenAI API on port 8000
+  [GPU] Detected: VLM (Qwen3.8-27B)
+  [GPU] KV pool 5 GB ~ 20k tokens for this model (256 KB/token) — agent prompts (20k+ tokens) will exhaust it; raise --cache-size-gb
+  [GPU] Loading...
+  [GPU] last load took 38s
+  [GPU] still loading... 5s (~13% of last run's 38s)
+  [GPU] still loading... 15s (~39% of last run's 38s)
+  [GPU] still loading... 30s (~79% of last run's 38s)
+  [GPU] still loading... 60s (~99% of last run's 38s)
+  [GPU] still loading... 90s (~99% of last run's 38s)
+  [GPU] prefix caching on (5 GB KV pool)
+  [GPU] loaded in 120s
+  [GPU] no-think switch: pre-rendered prompt (VLMPipeline takes no ChatHistory)
+  [GPU] Warmup... done (1.0s)
+
+================================================
+  NoLlama ready
+    GPU  : Qwen3.8-27B (VLM) -- Intel(R) Arc(TM) Pro B60 Graphics (dGPU)
+    API  : http://localhost:8000  (OpenAI)
+================================================
+
+
+04:08:38 <- [GPU] 35831 chars, max_tokens=16384 (stream)
+04:08:58 -> [GPU] VLM 251 tokens in 19.7s (12.8 tok/s, TTFT 8748ms)
+04:08:58 -> [GPU] 3 tool call(s): grep, grep, grep
+
+04:08:59 <- [GPU] 70390 chars, max_tokens=16384 (stream)
+04:09:36 -> [GPU] VLM 442 tokens in 36.9s (12.0 tok/s, TTFT 16352ms)
+04:09:36 -> [GPU] 2 tool call(s): grep, read
+
+04:09:37 <- [GPU] 77418 chars, max_tokens=16384 (stream)
+04:09:59 -> [GPU] VLM 324 tokens in 21.5s (15.1 tok/s, TTFT 6117ms)
+04:09:59 -> [GPU] 3 tool call(s): read, read, read
+
+04:10:00 <- [GPU] 83400 chars, max_tokens=16384 (stream)
+04:11:49 -> [GPU] VLM 2053 tokens in 109.1s (18.8 tok/s, TTFT 9448ms)
+
+04:12:00 <- [GPU] 36211 chars, max_tokens=16384 (stream)
+04:12:12 -> [GPU] VLM 207 tokens in 11.5s (18.1 tok/s, TTFT 2447ms)
+04:12:12 -> [GPU] 3 tool call(s): grep, glob, glob
+
+04:12:13 <- [GPU] 50263 chars, max_tokens=16384 (stream)
+04:13:04 -> [GPU] VLM 965 tokens in 51.6s (18.7 tok/s, TTFT 7534ms)
+04:13:04 -> [GPU] 3 tool call(s): read, read, read
+
+04:13:05 <- [GPU] 60747 chars, max_tokens=16384 (stream)
+04:13:55 -> [GPU] VLM 902 tokens in 50.1s (18.0 tok/s, TTFT 8295ms)
+04:13:55 -> [GPU] 5 tool call(s): read, read, read, read, grep
+
+04:13:56 <- [GPU] 75787 chars, max_tokens=16384 (stream)
+04:15:24 -> [GPU] VLM 1614 tokens in 87.4s (18.5 tok/s, TTFT 10533ms)
+04:15:24 -> [GPU] 6 tool call(s): read, read, read, grep, read, read
+
+04:15:25 <- [GPU] 91299 chars, max_tokens=16384 (stream)
+04:17:22 -> [GPU] VLM 2120 tokens in 116.9s (18.1 tok/s, TTFT 13583ms)
+04:17:22 -> [GPU] 5 tool call(s): grep, read, read, read, grep
+
+04:17:23 <- [GPU] 126891 chars, max_tokens=16384 (stream)
+04:20:09 -> [GPU] VLM 2697 tokens in 165.7s (16.3 tok/s, TTFT 25498ms)
+04:20:09 -> [GPU] 5 tool call(s): grep, read, grep, read, read
+
+04:20:10 <- [GPU] 61217 chars, max_tokens=16384 (stream)
+04:24:39 -> [GPU] VLM 5238 tokens in 269.5s (19.4 tok/s, TTFT 21384ms)
+
+04:24:40 <- [GPU] 49109 chars, max_tokens=16384 (stream)
+04:25:47 -> [GPU] VLM 1297 tokens in 66.4s (19.5 tok/s, TTFT 7300ms)
+04:25:47 -> [GPU] 7 tool call(s): grep, read, read, read, read, read, read
+
+04:25:48 <- [GPU] 67767 chars, max_tokens=16384 (stream)
+04:28:28 -> [GPU] VLM 3151 tokens in 160.3s (19.7 tok/s, TTFT 11421ms)
+04:28:28 -> [GPU] 7 tool call(s): read, read, read, read, read, read, read
+
+04:28:29 <- [GPU] 76440 chars, max_tokens=16384 (stream)
+04:30:46 -> [GPU] VLM 2753 tokens in 137.5s (20.0 tok/s, TTFT 5654ms)
+04:30:46 -> [GPU] 4 tool call(s): grep, read, read, read
+
+04:30:48 <- [GPU] 82695 chars, max_tokens=16384 (stream)
+04:31:26 -> [GPU] VLM 609 tokens in 37.8s (16.1 tok/s, TTFT 8747ms)
+04:31:26 -> [GPU] 1 tool call(s): read
+
+04:31:26 <- [GPU] 89166 chars, max_tokens=16384 (stream)
+04:34:46 -> [GPU] VLM 3949 tokens in 200.0s (19.7 tok/s, TTFT 6078ms)
+
+04:34:59 <- [GPU] 35639 chars, max_tokens=16384 (stream)
+04:35:07 -> [GPU] VLM 131 tokens in 7.8s (16.9 tok/s, TTFT 2093ms)
+04:35:07 -> [GPU] 2 tool call(s): glob, glob
+
+04:35:08 <- [GPU] 40350 chars, max_tokens=16384 (stream)
+04:35:22 -> [GPU] VLM 220 tokens in 13.6s (16.2 tok/s, TTFT 3838ms)
+04:35:22 -> [GPU] 2 tool call(s): grep, grep
+
+04:35:23 <- [GPU] 47909 chars, max_tokens=16384 (stream)
+04:36:46 -> [GPU] VLM 1677 tokens in 82.9s (20.2 tok/s, TTFT 6540ms)
+04:36:46 -> [GPU] 3 tool call(s): read, read, grep
+
+04:36:47 <- [GPU] 88420 chars, max_tokens=16384 (stream)
+04:40:43 -> [GPU] VLM 4327 tokens in 236.6s (18.3 tok/s, TTFT 23675ms)
+04:40:43 -> [GPU] 2 tool call(s): read, grep
+
+04:40:45 <- [GPU] 110427 chars, max_tokens=16384 (stream)
+04:42:35 -> [GPU] VLM 1767 tokens in 110.9s (15.9 tok/s, TTFT 21388ms)
+04:42:35 -> [GPU] 2 tool call(s): grep, read
+
+04:42:36 <- [GPU] 39232 chars, max_tokens=16384 (stream)
+04:47:12 -> [GPU] VLM 5767 tokens in 275.6s (20.9 tok/s, TTFT 12061ms)
+
+04:47:13 <- [GPU] 51640 chars, max_tokens=16384 (stream)
+04:47:54 -> [GPU] VLM 707 tokens in 40.7s (17.4 tok/s, TTFT 8355ms)
+04:47:54 -> [GPU] 2 tool call(s): read, read
+
+04:47:55 <- [GPU] 55319 chars, max_tokens=16384 (stream)
+04:48:09 -> [GPU] VLM 190 tokens in 14.4s (13.2 tok/s, TTFT 5886ms)
+04:48:09 -> [GPU] 1 tool call(s): grep
+
+04:48:10 <- [GPU] 59574 chars, max_tokens=16384 (stream)
+04:50:09 -> [GPU] VLM 2493 tokens in 118.7s (21.0 tok/s, TTFT 2856ms)
+04:50:09 -> [GPU] 21 tool call(s): read, read, read, read, read, read, read, read, read, read, read, read, read, read, read, read, read, read, read, read, read
+
+04:50:10 <- [GPU] 70392 chars, max_tokens=16384 (stream)
+04:52:45 -> [GPU] VLM 3082 tokens in 155.4s (19.8 tok/s, TTFT 8574ms)
+
+04:52:57 <- [GPU] 36321 chars, max_tokens=16384 (stream)
+04:53:11 -> [GPU] VLM 260 tokens in 13.7s (19.0 tok/s, TTFT 2348ms)
+04:53:11 -> [GPU] 3 tool call(s): glob, glob, grep
+
+04:53:12 <- [GPU] 39979 chars, max_tokens=16384 (stream)
+04:53:34 -> [GPU] VLM 410 tokens in 22.0s (18.7 tok/s, TTFT 3611ms)
+04:53:34 -> [GPU] 3 tool call(s): read, read, read
+
+04:53:35 <- [GPU] 105111 chars, max_tokens=16384 (stream)
+04:57:03 -> [GPU] VLM 3406 tokens in 208.5s (16.3 tok/s, TTFT 36907ms)
+04:57:03 -> [GPU] 9 tool call(s): grep, grep, grep, grep, grep, grep, grep, grep, grep
+
+04:57:04 <- [GPU] 14369 chars, max_tokens=16384 (stream)
+04:59:39 -> [GPU] VLM 3485 tokens in 154.7s (22.5 tok/s, TTFT 3534ms)
+
+04:59:40 <- [GPU] 51133 chars, max_tokens=16384 (stream)
+05:00:30 -> [GPU] VLM 919 tokens in 49.8s (18.4 tok/s, TTFT 7970ms)
+05:00:30 -> [GPU] 4 tool call(s): grep, read, read, read
+
+05:00:31 <- [GPU] 127307 chars, max_tokens=16384 (stream)
+05:05:53 -> [GPU] VLM 5222 tokens in 322.3s (16.2 tok/s, TTFT 48585ms)
+05:05:53 -> [GPU] 9 tool call(s): bash, bash, bash, bash, bash, bash, bash, bash, bash
+
+05:05:55 <- [GPU] 31507 chars, max_tokens=16384 (stream)
+05:10:59 -> [GPU] VLM 6549 tokens in 304.1s (21.5 tok/s, TTFT 8581ms)
+
+05:11:00 <- [GPU] 46306 chars, max_tokens=16384 (stream)
+05:13:57 -> [GPU] VLM 3744 tokens in 177.2s (21.1 tok/s, TTFT 6366ms)
+05:13:57 -> [GPU] 9 tool call(s): bash, bash, bash, bash, bash, bash, bash, bash, bash
+
+05:13:59 <- [GPU] 50426 chars, max_tokens=16384 (stream)
+05:16:23 -> [GPU] VLM 3065 tokens in 144.3s (21.2 tok/s, TTFT 3827ms)
+05:16:23 -> [GPU] 3 tool call(s): read, read, bash
+
+05:16:25 <- [GPU] 78486 chars, max_tokens=16384 (stream)
+05:19:46 -> [GPU] VLM 3865 tokens in 201.9s (19.1 tok/s, TTFT 16240ms)
+05:19:46 -> [GPU] 9 tool call(s): bash, bash, bash, bash, bash, bash, bash, bash, bash
+
+05:19:48 <- [GPU] 83740 chars, max_tokens=16384 (stream)
+05:22:51 -> [GPU] client gone after 183.1s, 3364 tokens sent (generation stops at its next token)
+
+05:22:57 <- [GPU] 35356 chars, max_tokens=16384 (stream)
+05:23:23 -> [GPU] VLM 544 tokens in 25.9s (21.0 tok/s, TTFT 2057ms)
+05:23:23 -> [GPU] 2 tool call(s): bash, bash
+
+05:23:24 <- [GPU] 36274 chars, max_tokens=16384 (stream)
+05:24:04 -> [GPU] VLM 866 tokens in 40.6s (21.3 tok/s, TTFT 2343ms)
+05:24:04 -> [GPU] 3 tool call(s): bash, bash, bash
+
+05:24:06 <- [GPU] 38214 chars, max_tokens=16384 (stream)
+05:24:58 -> [GPU] VLM 1091 tokens in 51.9s (21.0 tok/s, TTFT 3020ms)
+
+05:25:09 <- [GPU] 35929 chars, max_tokens=16384 (stream)
+05:25:24 -> [GPU] VLM 298 tokens in 15.2s (19.7 tok/s, TTFT 2144ms)
+05:25:24 -> [GPU] 3 tool call(s): grep, grep, read
+
+05:25:25 <- [GPU] 74586 chars, max_tokens=16384 (stream)
+05:26:14 -> [GPU] VLM 614 tokens in 48.3s (12.7 tok/s, TTFT 19115ms)
+05:26:14 -> [GPU] 3 tool call(s): read, grep, grep
+
+05:26:15 <- [GPU] 81568 chars, max_tokens=16384 (stream)
+05:26:54 -> [GPU] VLM 651 tokens in 39.8s (16.4 tok/s, TTFT 8707ms)
+05:26:54 -> [GPU] 4 tool call(s): read, read, read, grep
+
+05:26:56 <- [GPU] 94337 chars, max_tokens=16384 (stream)
+05:29:04 -> [GPU] VLM 2389 tokens in 128.2s (18.6 tok/s, TTFT 9878ms)
+
+05:29:17 <- [GPU] 36041 chars, max_tokens=16384 (stream)
+05:29:31 -> [GPU] VLM 270 tokens in 14.0s (19.3 tok/s, TTFT 2163ms)
+05:29:31 -> [GPU] 3 tool call(s): grep, glob, glob
+
+05:29:31 <- [GPU] 45405 chars, max_tokens=16384 (stream)
+05:30:24 -> [GPU] VLM 1052 tokens in 52.7s (20.0 tok/s, TTFT 5568ms)
+05:30:24 -> [GPU] 7 tool call(s): read, read, read, read, read, read, read
+
+05:30:25 <- [GPU] 64350 chars, max_tokens=16384 (stream)
+05:32:01 -> [GPU] VLM 1838 tokens in 95.7s (19.2 tok/s, TTFT 9729ms)
+05:32:01 -> [GPU] 5 tool call(s): grep, read, read, read, read
+
+05:32:02 <- [GPU] 92126 chars, max_tokens=16384 (stream)
+05:33:22 -> [GPU] VLM 1231 tokens in 80.1s (15.4 tok/s, TTFT 20022ms)
+05:33:22 -> [GPU] 2 tool call(s): grep, grep
+
+05:33:23 <- [GPU] 107910 chars, max_tokens=16384 (stream)
+05:33:52 -> [GPU] VLM 350 tokens in 29.2s (12.0 tok/s, TTFT 11726ms)
+05:33:52 -> [GPU] 1 tool call(s): bash
+
+05:33:54 <- [GPU] 38412 chars, max_tokens=16384 (stream)
+05:38:20 -> [GPU] VLM 5591 tokens in 266.4s (21.0 tok/s, TTFT 11565ms)
+
+05:38:21 <- [GPU] 59647 chars, max_tokens=16384 (stream)
+05:39:19 -> [GPU] VLM 988 tokens in 57.2s (17.3 tok/s, TTFT 11666ms)
+05:39:19 -> [GPU] 3 tool call(s): grep, grep, read
+
+05:39:20 <- [GPU] 70203 chars, max_tokens=16384 (stream)
+05:39:53 -> [GPU] VLM 547 tokens in 33.7s (16.2 tok/s, TTFT 8005ms)
+05:39:53 -> [GPU] 4 tool call(s): grep, read, read, read
+
+05:39:55 <- [GPU] 80118 chars, max_tokens=16384 (stream)
+05:40:45 -> [GPU] VLM 874 tokens in 49.8s (17.5 tok/s, TTFT 8096ms)
+05:40:45 -> [GPU] 4 tool call(s): grep, read, read, read
+
+05:40:45 <- [GPU] 88687 chars, max_tokens=16384 (stream)
+05:41:57 -> [GPU] VLM 1328 tokens in 71.5s (18.6 tok/s, TTFT 7177ms)
+05:41:57 -> [GPU] 4 tool call(s): read, read, read, read
+
+05:41:58 <- [GPU] 96270 chars, max_tokens=16384 (stream)
+05:44:33 -> [GPU] VLM 2887 tokens in 154.9s (18.6 tok/s, TTFT 11635ms)
+05:44:33 -> [GPU] 6 tool call(s): read, read, read, read, read, read
+
+05:44:34 <- [GPU] 54478 chars, max_tokens=16384 (stream)
+05:50:16 -> [GPU] VLM 6887 tokens in 342.4s (20.1 tok/s, TTFT 17969ms)
+
+05:50:17 <- [GPU] 61052 chars, max_tokens=16384 (stream)
+05:51:35 -> [GPU] VLM 1419 tokens in 78.3s (18.1 tok/s, TTFT 12259ms)
+05:51:35 -> [GPU] 7 tool call(s): read, read, read, read, read, read, read
+
+05:51:36 <- [GPU] 70459 chars, max_tokens=16384 (stream)
+05:52:12 -> [GPU] VLM 582 tokens in 35.2s (16.5 tok/s, TTFT 7930ms)
+05:52:12 -> [GPU] 3 tool call(s): read, read, grep
+
+05:52:13 <- [GPU] 73984 chars, max_tokens=16384 (stream)
+05:52:38 -> [GPU] VLM 448 tokens in 25.6s (17.5 tok/s, TTFT 4453ms)
+05:52:38 -> [GPU] 3 tool call(s): grep, read, read
+
+05:52:39 <- [GPU] 75643 chars, max_tokens=16384 (stream)
+05:53:17 -> [GPU] VLM 684 tokens in 37.9s (18.0 tok/s, TTFT 5327ms)
+05:53:17 -> [GPU] 2 tool call(s): grep, read
+
+05:53:18 <- [GPU] 77588 chars, max_tokens=16384 (stream)
+05:56:43 -> [GPU] VLM 4105 tokens in 204.6s (20.1 tok/s, TTFT 6452ms)
+
+05:56:59 <- [GPU] 35894 chars, max_tokens=16384 (stream)
+05:57:09 -> [GPU] VLM 171 tokens in 9.6s (17.9 tok/s, TTFT 2158ms)
+05:57:09 -> [GPU] 2 tool call(s): glob, grep
+
+05:57:09 <- [GPU] 39440 chars, max_tokens=16384 (stream)
+05:57:31 -> [GPU] VLM 402 tokens in 21.2s (18.9 tok/s, TTFT 3305ms)
+05:57:31 -> [GPU] 3 tool call(s): read, grep, grep
+
+05:57:32 <- [GPU] 54888 chars, max_tokens=16384 (stream)
+05:58:42 -> [GPU] VLM 1327 tokens in 70.7s (18.8 tok/s, TTFT 9877ms)
+05:58:42 -> [GPU] 3 tool call(s): grep, grep, read
+
+05:58:43 <- [GPU] 83531 chars, max_tokens=16384 (stream)
+06:00:25 -> [GPU] VLM 1773 tokens in 101.4s (17.5 tok/s, TTFT 15318ms)
+06:00:25 -> [GPU] 4 tool call(s): grep, grep, grep, read
+
+06:00:26 <- [GPU] 124878 chars, max_tokens=16384 (stream)
+06:05:25 -> [GPU] VLM 5091 tokens in 298.9s (17.0 tok/s, TTFT 32179ms)
+06:05:25 -> [GPU] 3 tool call(s): read, read, grep
+
+06:05:26 <- [GPU] 52625 chars, max_tokens=16384 (stream)
+06:09:29 -> [GPU] VLM 4856 tokens in 243.2s (20.0 tok/s, TTFT 17044ms)
+
+06:09:30 <- [GPU] 39337 chars, max_tokens=16384 (stream)
+06:09:42 -> [GPU] VLM 200 tokens in 12.2s (16.3 tok/s, TTFT 3399ms)
+06:09:42 -> [GPU] 2 tool call(s): grep, read
+
+06:09:43 <- [GPU] 98577 chars, max_tokens=16384 (stream)
+06:14:55 -> [GPU] VLM 5578 tokens in 311.9s (17.9 tok/s, TTFT 32281ms)
+06:14:55 -> [GPU] 3 tool call(s): read, read, read
+
+06:14:56 <- [GPU] 39654 chars, max_tokens=16384 (stream)
+06:19:40 -> [GPU] VLM 6017 tokens in 283.7s (21.2 tok/s, TTFT 10543ms)
+
+06:19:41 <- [GPU] 40833 chars, max_tokens=16384 (stream)
+06:21:29 -> [GPU] VLM 2336 tokens in 108.6s (21.5 tok/s, TTFT 3876ms)
+06:21:29 -> [GPU] 5 tool call(s): grep, grep, glob, read, read
+
+06:21:30 <- [GPU] 44554 chars, max_tokens=16384 (stream)
+06:25:02 -> [GPU] VLM 4545 tokens in 212.2s (21.4 tok/s, TTFT 5265ms)
+06:25:02 -> [GPU] 5 tool call(s): glob, glob, glob, grep, grep
+
+06:25:04 <- [GPU] 45906 chars, max_tokens=16384 (stream)
+06:26:53 -> [GPU] client gone after 109.1s, 2070 tokens sent (generation stops at its next token)
+
+06:26:59 <- [GPU] 36227 chars, max_tokens=16384 (stream)
+06:27:11 -> [GPU] VLM 230 tokens in 12.3s (18.7 tok/s, TTFT 2297ms)
+06:27:11 -> [GPU] 3 tool call(s): glob, glob, glob
+
+06:27:12 <- [GPU] 37123 chars, max_tokens=16384 (stream)
+06:27:25 -> [GPU] VLM 246 tokens in 13.3s (18.5 tok/s, TTFT 2580ms)
+06:27:25 -> [GPU] 3 tool call(s): grep, read, read
+
+06:27:27 <- [GPU] 96905 chars, max_tokens=16384 (stream)
+06:28:45 -> [GPU] VLM 936 tokens in 78.8s (11.9 tok/s, TTFT 32470ms)
+06:28:45 -> [GPU] 1 tool call(s): read
+
+06:28:46 <- [GPU] 113400 chars, max_tokens=16384 (stream)
+06:33:21 -> [GPU] VLM 5080 tokens in 274.8s (18.5 tok/s, TTFT 14954ms)
+06:33:21 -> [GPU] 1 tool call(s): bash
+
+06:33:22 <- [GPU] 16178 chars, max_tokens=16384 (stream)
+06:36:44 -> [GPU] VLM 4525 tokens in 201.8s (22.4 tok/s, TTFT 4151ms)
+
+06:36:45 <- [GPU] 40219 chars, max_tokens=16384 (stream)
+06:37:49 -> [GPU] VLM 1340 tokens in 63.5s (21.1 tok/s, TTFT 3578ms)
+06:37:49 -> [GPU] 3 tool call(s): bash, bash, bash
+
+06:37:50 <- [GPU] 41961 chars, max_tokens=16384 (stream)
+06:38:38 -> [GPU] VLM 982 tokens in 47.9s (20.5 tok/s, TTFT 4164ms)
+06:38:38 -> [GPU] 3 tool call(s): grep, grep, grep
+
+06:38:39 <- [GPU] 55016 chars, max_tokens=16384 (stream)
+06:41:50 -> [GPU] VLM 3930 tokens in 191.2s (20.6 tok/s, TTFT 9304ms)
+06:41:50 -> [GPU] 1 tool call(s): bash
+
+06:41:51 <- [GPU] 59073 chars, max_tokens=16384 (stream)
+06:43:44 -> [GPU] VLM 2278 tokens in 112.5s (20.3 tok/s, TTFT 6765ms)
+
+06:43:59 <- [GPU] 36593 chars, max_tokens=16384 (stream)
+06:44:12 -> [GPU] VLM 245 tokens in 13.1s (18.7 tok/s, TTFT 2402ms)
+06:44:12 -> [GPU] 2 tool call(s): grep, bash
+
+06:44:14 <- [GPU] 43076 chars, max_tokens=16384 (stream)
+06:44:48 -> [GPU] VLM 665 tokens in 34.5s (19.3 tok/s, TTFT 4940ms)
+06:44:48 -> [GPU] 2 tool call(s): bash, bash
+
+06:44:49 <- [GPU] 44140 chars, max_tokens=16384 (stream)
+06:45:07 -> [GPU] VLM 364 tokens in 17.4s (20.9 tok/s, TTFT 1247ms)

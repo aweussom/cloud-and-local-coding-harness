@@ -1,0 +1,1030 @@
+{
+  "info": {
+    "id": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+    "slug": "sunny-sailor",
+    "projectID": "04f30210bd814334c259957836f6ff91d3e8a943",
+    "directory": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+    "path": "",
+    "parentID": "ses_de5751ff6ffeu6BUJAGkh712nV",
+    "title": "Find NEEDS_OPTIMUM intro commit (@explore subagent)",
+    "agent": "explore",
+    "model": {
+      "id": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+      "providerID": "sub",
+      "variant": "default"
+    },
+    "version": "1.18.30",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 121605,
+      "output": 1290,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "todowrite",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "task",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1795741642792,
+      "updated": 1795741724446
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1795741642799
+        },
+        "agent": "explore",
+        "model": {
+          "providerID": "sub",
+          "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_21a8af02e001tmC0dI1ici6r0G",
+        "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "This is a READ-ONLY research task. Do NOT edit, create, or write any file. Do NOT commit anything.\n\nWorking directory: C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe (a git repo).\n\nGoal: Using git (e.g. `git log -S \"NEEDS_OPTIMUM\" -- nollama.py`, or `git log --diff-filter=A -S ...` variants, possibly with `--reverse` to find the FIRST commit that introduced the string `NEEDS_OPTIMUM` in the file `nollama.py`), identify the commit that FIRST introduced the `NEEDS_OPTIMUM` set in `nollama.py`.\n\nNote: `NEEDS_OPTIMUM` may appear more than once historically; you want the earliest commit where it first appeared (verify with `git show <hash>:nollama.py | Select-String NEEDS_OPTIMUM` or `git log -S` pickaxe semantics). Also confirm it is the set definition (not just an unrelated usage) by inspecting the diff of that commit.\n\nReport back:\n1. The short commit hash (7+ chars)\n2. The commit date (as shown by `git show --no-patch --format=...`), including the full date string\n3. The commit subject line\n4. The matching line(s) from the diff showing the NEEDS_OPTIMUM set being introduced\n\nThoroughness: quick.",
+          "id": "prt_21a8af031001HhMfYS9WxIWVEd",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8af02e001tmC0dI1ici6r0G"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a8af02e001tmC0dI1ici6r0G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 9349,
+          "input": 9265,
+          "output": 84,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795741642813,
+          "completed": 1795741676161
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a8af03d001D8u1s0oZqWCD7U",
+        "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0"
+      },
+      "parts": [
+        {
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-start",
+          "id": "prt_21a8af171001g2vb0mt0JqGGrB",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8af03d001D8u1s0oZqWCD7U"
+        },
+        {
+          "type": "text",
+          "text": "I'll find the first commit that introduced the `NEEDS_OPTIMUM` set in `nollama.py`.\n\nLet me start by searching for commits that introduced this set using git log with the -S flag:\n",
+          "time": {
+            "start": 1795741673970,
+            "end": 1795741675283
+          },
+          "id": "prt_21a8b69f2001bGAdX5jKDF3evI",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8af03d001D8u1s0oZqWCD7U"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_e819697c4de04116b1554221",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "git log -S \"NEEDS_OPTIMUM\" -- nollama.py --oneline"
+            },
+            "output": "commit ce2ac346a2cb75a6de8a9bce544b7c662d30873c\nAuthor: Tommy Leonhardsen <tommy.leonhardsen@gmail.com>\nDate:   Thu Aug 13 08:56:22 2026 +0200\n\n    Step 4: --backend flag, per-model slot class pick, NPU exclusion\n    \n    auto (default) chooses OptimumSlot only for NEEDS_OPTIMUM architectures;\n    genai/optimum force. Fast find_spec wrong-venv check at startup; AUTO\n    device resolution never lands an optimum model on the NPU, and an\n    explicit --device NPU for one is a clear error.\n    \n    Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\ncommit e1702f4449e63317533c48bf0265da0012eaf463\nAuthor: Tommy Leonhardsen <tommy.leonhardsen@gmail.com>\nDate:   Thu Aug 13 08:54:49 2026 +0200\n\n    Steps 0-3: stream_tokens seam, backend detection, OptimumSlot class\n    \n    - stream_tokens(raw_messages, gen, heartbeat, tag) is the new backend/\n      protocol seam: owns worker thread, lock, _cancel.clear-inside-lock,\n      _stream_error; consumers (stream_llm SSE, both Ollama ndjson emitters)\n      own framing, TTFT, heartbeat policy, and the disconnect safety net.\n      Fixes the ndjson paths reaching into slot.pipe directly.\n    - NEEDS_OPTIMUM detection (muse_glimmer, nemotron_h) + Backend line in\n      --scan + backend field in /health; supports_prefix_cache gates the\n      prewarm prefill and the KV-pool preflight arm off for optimum slots.\n    - OptimumSlot(DeviceSlot): optimum-intel python runtime, text-only\n      (model_type llm even for VLM-shaped exports), TextIteratorStreamer\n      over the same seam, GLOBAL_WORKERS=1 shard-load workaround, lazy\n      imports so plain installs never pay the torch tax.\n    - _idle_watchdog: skip slots without last_used (WhisperSlot crash).\n    \n    GenAI regression on SmolLM3/CPU: stream+non-stream OpenAI, both Ollama\n    ndjson paths, cancel mid-stream (finish_reason cancelled, clean next\n    request), /health ÔÇö all green, frames byte-identical.\n    \n    Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+            "metadata": {
+              "output": "commit ce2ac346a2cb75a6de8a9bce544b7c662d30873c\nAuthor: Tommy Leonhardsen <tommy.leonhardsen@gmail.com>\nDate:   Thu Aug 13 08:56:22 2026 +0200\n\n    Step 4: --backend flag, per-model slot class pick, NPU exclusion\n    \n    auto (default) chooses OptimumSlot only for NEEDS_OPTIMUM architectures;\n    genai/optimum force. Fast find_spec wrong-venv check at startup; AUTO\n    device resolution never lands an optimum model on the NPU, and an\n    explicit --device NPU for one is a clear error.\n    \n    Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\ncommit e1702f4449e63317533c48bf0265da0012eaf463\nAuthor: Tommy Leonhardsen <tommy.leonhardsen@gmail.com>\nDate:   Thu Aug 13 08:54:49 2026 +0200\n\n    Steps 0-3: stream_tokens seam, backend detection, OptimumSlot class\n    \n    - stream_tokens(raw_messages, gen, heartbeat, tag) is the new backend/\n      protocol seam: owns worker thread, lock, _cancel.clear-inside-lock,\n      _stream_error; consumers (stream_llm SSE, both Ollama ndjson emitters)\n      own framing, TTFT, heartbeat policy, and the disconnect safety net.\n      Fixes the ndjson paths reaching into slot.pipe directly.\n    - NEEDS_OPTIMUM detection (muse_glimmer, nemotron_h) + Backend line in\n      --scan + backend field in /health; supports_prefix_cache gates the\n      prewarm prefill and the KV-pool preflight arm off for optimum slots.\n    - OptimumSlot(DeviceSlot): optimum-intel python runtime, text-only\n      (model_type llm even for VLM-shaped exports), TextIteratorStreamer\n      over the same seam, GLOBAL_WORKERS=1 shard-load workaround, lazy\n      imports so plain installs never pay the torch tax.\n    - _idle_watchdog: skip slots without last_used (WhisperSlot crash).\n    \n    GenAI regression on SmolLM3/CPU: stream+non-stream OpenAI, both Ollama\n    ndjson paths, cancel mid-stream (finish_reason cancelled, clean next\n    request), /health ÔÇö all green, frames byte-identical.\n    \n    Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "git log -S \"NEEDS_OPTIMUM\" -- nollama.py --oneline",
+            "time": {
+              "start": 1795741675274,
+              "end": 1795741675623
+            }
+          },
+          "id": "prt_21a8b6f04001J7GSkYHjxIZj4u",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8af03d001D8u1s0oZqWCD7U"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-finish",
+          "tokens": {
+            "total": 9349,
+            "input": 9265,
+            "output": 84,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a8b7156001Ipg7ly1lM7Valm",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8af03d001D8u1s0oZqWCD7U"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a8af02e001tmC0dI1ici6r0G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 10035,
+          "input": 9954,
+          "output": 81,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795741676164,
+          "completed": 1795741679825
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a8b72840014JXbbROFr70HmD",
+        "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0"
+      },
+      "parts": [
+        {
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-start",
+          "id": "prt_21a8b73b0001W8sqkzo520aE5O",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b72840014JXbbROFr70HmD"
+        },
+        {
+          "type": "text",
+          "text": "I can see there are two commits that introduced `NEEDS_OPTIMUM`, but I need to identify the very first one. Let me check the reverse order to find the absolute first commit:\n\n",
+          "time": {
+            "start": 1795741677680,
+            "end": 1795741678953
+          },
+          "id": "prt_21a8b78700011oypxhSTPWlX4V",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b72840014JXbbROFr70HmD"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_50e9457e6e2948da9ff8ca3f",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "git log -S \"NEEDS_OPTIMUM\" -- nollama.py --oneline --reverse"
+            },
+            "output": "commit ce2ac346a2cb75a6de8a9bce544b7c662d30873c\nAuthor: Tommy Leonhardsen <tommy.leonhardsen@gmail.com>\nDate:   Thu Aug 13 08:56:22 2026 +0200\n\n    Step 4: --backend flag, per-model slot class pick, NPU exclusion\n    \n    auto (default) chooses OptimumSlot only for NEEDS_OPTIMUM architectures;\n    genai/optimum force. Fast find_spec wrong-venv check at startup; AUTO\n    device resolution never lands an optimum model on the NPU, and an\n    explicit --device NPU for one is a clear error.\n    \n    Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\ncommit e1702f4449e63317533c48bf0265da0012eaf463\nAuthor: Tommy Leonhardsen <tommy.leonhardsen@gmail.com>\nDate:   Thu Aug 13 08:54:49 2026 +0200\n\n    Steps 0-3: stream_tokens seam, backend detection, OptimumSlot class\n    \n    - stream_tokens(raw_messages, gen, heartbeat, tag) is the new backend/\n      protocol seam: owns worker thread, lock, _cancel.clear-inside-lock,\n      _stream_error; consumers (stream_llm SSE, both Ollama ndjson emitters)\n      own framing, TTFT, heartbeat policy, and the disconnect safety net.\n      Fixes the ndjson paths reaching into slot.pipe directly.\n    - NEEDS_OPTIMUM detection (muse_glimmer, nemotron_h) + Backend line in\n      --scan + backend field in /health; supports_prefix_cache gates the\n      prewarm prefill and the KV-pool preflight arm off for optimum slots.\n    - OptimumSlot(DeviceSlot): optimum-intel python runtime, text-only\n      (model_type llm even for VLM-shaped exports), TextIteratorStreamer\n      over the same seam, GLOBAL_WORKERS=1 shard-load workaround, lazy\n      imports so plain installs never pay the torch tax.\n    - _idle_watchdog: skip slots without last_used (WhisperSlot crash).\n    \n    GenAI regression on SmolLM3/CPU: stream+non-stream OpenAI, both Ollama\n    ndjson paths, cancel mid-stream (finish_reason cancelled, clean next\n    request), /health ÔÇö all green, frames byte-identical.\n    \n    Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+            "metadata": {
+              "output": "commit ce2ac346a2cb75a6de8a9bce544b7c662d30873c\nAuthor: Tommy Leonhardsen <tommy.leonhardsen@gmail.com>\nDate:   Thu Aug 13 08:56:22 2026 +0200\n\n    Step 4: --backend flag, per-model slot class pick, NPU exclusion\n    \n    auto (default) chooses OptimumSlot only for NEEDS_OPTIMUM architectures;\n    genai/optimum force. Fast find_spec wrong-venv check at startup; AUTO\n    device resolution never lands an optimum model on the NPU, and an\n    explicit --device NPU for one is a clear error.\n    \n    Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\ncommit e1702f4449e63317533c48bf0265da0012eaf463\nAuthor: Tommy Leonhardsen <tommy.leonhardsen@gmail.com>\nDate:   Thu Aug 13 08:54:49 2026 +0200\n\n    Steps 0-3: stream_tokens seam, backend detection, OptimumSlot class\n    \n    - stream_tokens(raw_messages, gen, heartbeat, tag) is the new backend/\n      protocol seam: owns worker thread, lock, _cancel.clear-inside-lock,\n      _stream_error; consumers (stream_llm SSE, both Ollama ndjson emitters)\n      own framing, TTFT, heartbeat policy, and the disconnect safety net.\n      Fixes the ndjson paths reaching into slot.pipe directly.\n    - NEEDS_OPTIMUM detection (muse_glimmer, nemotron_h) + Backend line in\n      --scan + backend field in /health; supports_prefix_cache gates the\n      prewarm prefill and the KV-pool preflight arm off for optimum slots.\n    - OptimumSlot(DeviceSlot): optimum-intel python runtime, text-only\n      (model_type llm even for VLM-shaped exports), TextIteratorStreamer\n      over the same seam, GLOBAL_WORKERS=1 shard-load workaround, lazy\n      imports so plain installs never pay the torch tax.\n    - _idle_watchdog: skip slots without last_used (WhisperSlot crash).\n    \n    GenAI regression on SmolLM3/CPU: stream+non-stream OpenAI, both Ollama\n    ndjson paths, cancel mid-stream (finish_reason cancelled, clean next\n    request), /health ÔÇö all green, frames byte-identical.\n    \n    Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "git log -S \"NEEDS_OPTIMUM\" -- nollama.py --oneline --reverse",
+            "time": {
+              "start": 1795741678949,
+              "end": 1795741679251
+            }
+          },
+          "id": "prt_21a8b7d60001vz2iEHvz8CcR9n",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b72840014JXbbROFr70HmD"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-finish",
+          "tokens": {
+            "total": 10035,
+            "input": 9954,
+            "output": 81,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a8b7fb6001NGJ1LPyE6wcJ8K",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b72840014JXbbROFr70HmD"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a8af02e001tmC0dI1ici6r0G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 10789,
+          "input": 10640,
+          "output": 149,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795741679827,
+          "completed": 1795741684952
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a8b80d3001sVA85oZ5kVqqI2",
+        "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0"
+      },
+      "parts": [
+        {
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-start",
+          "id": "prt_21a8b8213001nDEd31u4NJL4SE",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b80d3001sVA85oZ5kVqqI2"
+        },
+        {
+          "type": "text",
+          "text": "Now I need to check if the first commit (e1702f4449e63317533c48bf0265da0012eaf463) is indeed where the set was first defined, not just mentioned. Let me examine the content of that commit to see the actual definition:\n\n",
+          "time": {
+            "start": 1795741681405,
+            "end": 1795741683744
+          },
+          "id": "prt_21a8b86fd001MvZKzjQX9jKt5y",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b80d3001sVA85oZ5kVqqI2"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_0050a4f0efb8412aa6f2131b",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "git show e1702f4449e63317533c48bf0265da0012eaf463:nollama.py | Select-String \"NEEDS_OPTIMUM\""
+            },
+            "output": "\r\nNEEDS_OPTIMUM = {\"muse_glimmer\", \"nemotron_h\"}\r\ndef needs_optimum(model_dir):\r\n            return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\r\n    if needs_optimum(model_dir):\r\n        \"backend\": \"optimum-intel (python runtime)\" if needs_optimum(model_dir)\r\n    openvino_genai pipeline ÔÇö for the NEEDS_OPTIMUM architectures GenAI can't\r\n\r\n",
+            "metadata": {
+              "output": "\r\nNEEDS_OPTIMUM = {\"muse_glimmer\", \"nemotron_h\"}\r\ndef needs_optimum(model_dir):\r\n            return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\r\n    if needs_optimum(model_dir):\r\n        \"backend\": \"optimum-intel (python runtime)\" if needs_optimum(model_dir)\r\n    openvino_genai pipeline ÔÇö for the NEEDS_OPTIMUM architectures GenAI can't\r\n\r\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "git show e1702f4449e63317533c48bf0265da0012eaf463:nollama.py | Select-String \"NEEDS_OPTIMUM\"",
+            "time": {
+              "start": 1795741683741,
+              "end": 1795741684152
+            }
+          },
+          "id": "prt_21a8b90170010dZaBURNhw2Elv",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b80d3001sVA85oZ5kVqqI2"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-finish",
+          "tokens": {
+            "total": 10789,
+            "input": 10640,
+            "output": 149,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a8b9380001BQsGRpAsDldKED",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b80d3001sVA85oZ5kVqqI2"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a8af02e001tmC0dI1ici6r0G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 11046,
+          "input": 10898,
+          "output": 148,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795741684955,
+          "completed": 1795741688885
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a8b94db001b1t7wxG3rJx8EX",
+        "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0"
+      },
+      "parts": [
+        {
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-start",
+          "id": "prt_21a8b95df0018p0lp6iJppmWeO",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b94db001b1t7wxG3rJx8EX"
+        },
+        {
+          "type": "text",
+          "text": "Perfect! Now I can see that `NEEDS_OPTIMUM` was indeed first defined in the commit `e1702f4449e63317533c48bf0265da0012eaf463`. Let me get the complete details for this commit to provide a comprehensive answer:\n\n",
+          "time": {
+            "start": 1795741685762,
+            "end": 1795741688120
+          },
+          "id": "prt_21a8b9802001n2q2HJksVztcMS",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b94db001b1t7wxG3rJx8EX"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_7492de83473549a0a533189b",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "git show --no-patch --format=\"%H %ad %s\" e1702f4449e63317533c48bf0265da0012eaf463"
+            },
+            "output": "e1702f4449e63317533c48bf0265da0012eaf463 Thu Aug 13 08:54:49 2026 +0200 Steps 0-3: stream_tokens seam, backend detection, OptimumSlot class\n",
+            "metadata": {
+              "output": "e1702f4449e63317533c48bf0265da0012eaf463 Thu Aug 13 08:54:49 2026 +0200 Steps 0-3: stream_tokens seam, backend detection, OptimumSlot class\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "git show --no-patch --format=\"%H %ad %s\" e1702f4449e63317533c48bf0265da0012eaf463",
+            "time": {
+              "start": 1795741688116,
+              "end": 1795741688387
+            }
+          },
+          "id": "prt_21a8ba130001J51MlRTfQm502O",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b94db001b1t7wxG3rJx8EX"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-finish",
+          "tokens": {
+            "total": 11046,
+            "input": 10898,
+            "output": 148,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a8ba321001sOryas1rYefp0X",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8b94db001b1t7wxG3rJx8EX"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a8af02e001tmC0dI1ici6r0G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 11235,
+          "input": 11137,
+          "output": 98,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795741688887,
+          "completed": 1795741692196
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a8ba437001zckkQjFgDRlkyf",
+        "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0"
+      },
+      "parts": [
+        {
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-start",
+          "id": "prt_21a8ba52a001fRjyyKCikkNYv2",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8ba437001zckkQjFgDRlkyf"
+        },
+        {
+          "type": "text",
+          "text": "Let me also get the specific diff content to show exactly where the set was introduced:\n\n\n",
+          "time": {
+            "start": 1795741689675,
+            "end": 1795741691219
+          },
+          "id": "prt_21a8ba74b001bAtiRiYHGMQ9rC",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8ba437001zckkQjFgDRlkyf"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_347d0e8739bf47e781c033a5",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "git show e1702f4449e63317533c48bf0265da0012eaf463 -- nollama.py | grep -A 5 -B 5 \"NEEDS_OPTIMUM\""
+            },
+            "output": "grep: The term 'grep' is not recognized as a name of a cmdlet, function, script file, or executable program.\r\nCheck the spelling of the name, or if a path was included, verify that the path is correct and try again.\r\n",
+            "metadata": {
+              "output": "grep: The term 'grep' is not recognized as a name of a cmdlet, function, script file, or executable program.\r\nCheck the spelling of the name, or if a path was included, verify that the path is correct and try again.\r\n",
+              "exit": 1,
+              "truncated": false
+            },
+            "title": "git show e1702f4449e63317533c48bf0265da0012eaf463 -- nollama.py | grep -A 5 -B 5 \"NEEDS_OPTIMUM\"",
+            "time": {
+              "start": 1795741691216,
+              "end": 1795741691643
+            }
+          },
+          "id": "prt_21a8bad4b0010YrpanhD1Bgp7H",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8ba437001zckkQjFgDRlkyf"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-finish",
+          "tokens": {
+            "total": 11235,
+            "input": 11137,
+            "output": 98,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a8bb011001MqGX9jIWb0Yg4B",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8ba437001zckkQjFgDRlkyf"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a8af02e001tmC0dI1ici6r0G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 11386,
+          "input": 11299,
+          "output": 87,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795741692199,
+          "completed": 1795741695666
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a8bb127001s9hAPnta1H33k5",
+        "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0"
+      },
+      "parts": [
+        {
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-start",
+          "id": "prt_21a8bb26f001KnhWOjwGfDq8dc",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bb127001s9hAPnta1H33k5"
+        },
+        {
+          "type": "text",
+          "text": "Let me try a different approach to get the diff content:\n\n",
+          "time": {
+            "start": 1795741693015,
+            "end": 1795741694415
+          },
+          "id": "prt_21a8bb457001P8H3W9vKw5rAV4",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bb127001s9hAPnta1H33k5"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_c86b26eecc7e4f58af780bfe",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "git show e1702f4449e63317533c48bf0265da0012eaf463 -- nollama.py | Find-String \"NEEDS_OPTIMUM\""
+            },
+            "output": "Find-String: The term 'Find-String' is not recognized as a name of a cmdlet, function, script file, or executable program.\r\nCheck the spelling of the name, or if a path was included, verify that the path is correct and try again.\r\n",
+            "metadata": {
+              "output": "Find-String: The term 'Find-String' is not recognized as a name of a cmdlet, function, script file, or executable program.\r\nCheck the spelling of the name, or if a path was included, verify that the path is correct and try again.\r\n",
+              "exit": 1,
+              "truncated": false
+            },
+            "title": "git show e1702f4449e63317533c48bf0265da0012eaf463 -- nollama.py | Find-String \"NEEDS_OPTIMUM\"",
+            "time": {
+              "start": 1795741694412,
+              "end": 1795741694749
+            }
+          },
+          "id": "prt_21a8bb9c7001J84uBYA710t8fN",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bb127001s9hAPnta1H33k5"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-finish",
+          "tokens": {
+            "total": 11386,
+            "input": 11299,
+            "output": 87,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a8bbc6c001eS0fM4nMW8t3dv",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bb127001s9hAPnta1H33k5"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a8af02e001tmC0dI1ici6r0G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 11548,
+          "input": 11454,
+          "output": 94,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795741695669,
+          "completed": 1795741698838
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a8bbeb5001pp56nK2q38IqVE",
+        "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0"
+      },
+      "parts": [
+        {
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-start",
+          "id": "prt_21a8bbfd9001fJrinvJCwEdgAG",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bbeb5001pp56nK2q38IqVE"
+        },
+        {
+          "type": "text",
+          "text": "Let me use a different method to extract the relevant lines from the diff:\n\n\n",
+          "time": {
+            "start": 1795741696458,
+            "end": 1795741697957
+          },
+          "id": "prt_21a8bc1ca001G863evnhOwGkhb",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bbeb5001pp56nK2q38IqVE"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_4f74b781930143ed8aad51ea",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "git show e1702f4449e63317533c48bf0265da0012eaf463 -- nollama.py | Out-String | Select-String \"NEEDS_OPTIMUM\""
+            },
+            "output": "...output truncated...\n\nFull output saved to: C:\\Users\\<user>\\.local\\share\\opencode\\tool-output\\tool_21a8bc8f4001lDVwgXsY8x7CM4\n\n+    path, and VLMPipeline lacks the arch); nemotron_h is hybrid Mamba2+MoE.\r\n+\r\n+    TEXT-ONLY for now: model_type reports \"llm\" even for a VLM-shaped export\r\n+    like Muse Glimmer, so the routes reject images with a clean 400 and hand\r\n+    us role-structured messages (the VLM paths flatten roles away). No prefix\r\n+    cache (that's a GenAI CB-scheduler feature) ÔÇö prewarm and the KV-pool\r\n+    preflight are gated off via supports_prefix_cache.\r\n+    \"\"\"\r\n+\r\n+    backend = \"optimum\"\r\n+\r\n+    def __init__(self, device_name, device_id=None):\r\n+        super().__init__(device_name, device_id)\r\n+        self.supports_prefix_cache = False\r\n+        self.model = None\r\n+        self.tokenizer = None\r\n+\r\n+    def _lazy_import(self):\r\n+        \"\"\"Import the heavy stack at load time (soundfile pattern): plain\r\n+        installs don't carry optimum/transformers, and GenAI-only serving\r\n+        must not pay the torch import.\"\"\"\r\n+        try:\r\n+            import transformers  # noqa: F401\r\n+            import optimum.intel  # noqa: F401\r\n+        except ImportError as e:\r\n+            raise RuntimeError(\r\n+                f\"{self.model_name} needs the optimum-intel python backend, \"\r\n+                f\"but it is not installed in this python ({e}). Serve from the \"\r\n+                f\"model-lab venv instead (see README: scripts/glimmer-export \"\r\n+                f\"builds it; one-time 'pip install flask openvino-genai').\"\r\n+            )\r\n+        # transformers 5.16-dev materializes checkpoint shards in a 4-worker\r\n+        # thread pool with no env knob; parallel mmap copies die with a native\r\n+        # access violation (0xC0000005) on 32 GB machines. Serialize ÔÇö same\r\n+        # workaround as scripts/glimmer-export/run-export.py.\r\n+        import transformers.core_model_loading as _cml\r\n+        _cml.GLOBAL_WORKERS = 1\r\n+\r\n+    def load(self, model_dir):\r\n+        self.status = \"loading\"\r\n+        self.model_dir = model_dir\r\n+        self.model_name = model_display_name(model_dir)\r\n+        self.model_type = \"llm\"  # text-only phase, even when the export is VLM-shaped\r\n+        print(f\"  [{self.device_name}] Detected: LLM ({self.model_name}, \"\r\n+              f\"optimum backend)\")\r\n+        integrity_err = _verify_weights_integrity(model_dir)\r\n+        if integrity_err:\r\n+            raise RuntimeError(integrity_err)\r\n+        self._preflight_memory(vlm=False)\r\n+        self._lazy_import()\r\n+        print(f\"  [{self.device_name}] Loading (optimum-intel runtime)...\",\r\n+              flush=True)\r\n+        from optimum.intel import OVModelForCausalLM, OVModelForVisualCausalLM\r\n+        from transformers import AutoTokenizer\r\n+        # Structural pick: a VLM-shaped export (Glimmer) must go through the\r\n+        # visual class even for text-only generate; nemotron_h is a plain LM.\r\n+        cls = OVModelForVisualCausalLM if is_vlm(model_dir) else OVModelForCausalLM\r\n+        try:\r\n+            self.model = cls.from_pretrained(model_dir, device=self.device_id)\r\n+        except KeyError as e:\r\n+            raise RuntimeError(\r\n+                f\"transformers {__import__('transformers').__version__} does not \"\r\n+                f\"know this architecture ({e}) ÔÇö the model-lab venv carries \"\r\n+                f\"transformers from git main, which does.\")\r\n+        self.tokenizer = AutoTokenizer.from_pretrained(model_dir)\r\n+        self.pipe = self.model  # inherited ensure_loaded/unload key on .pipe\r\n+\r\n+    def _stopping_criteria(self):\r\n+        from transformers import StoppingCriteria, StoppingCriteriaList\r\n+\r\n+        slot = self\r\n+\r\n+        class _CancelStop(StoppingCriteria):\r\n+            def __call__(self, input_ids, scores, **kwargs):\r\n+                return slot._cancel.is_set()\r\n+\r\n+        return StoppingCriteriaList([_CancelStop()])\r\n+\r\n+    def _generate_unlocked(self, raw_messages, hf_kwargs, streamer=None):\r\n+        \"\"\"The bare generate call, no locking ÔÇö exists because ensure_loaded()\r\n+        calls warmup() while HOLDING self.lock (non-reentrant), mirroring how\r\n+        DeviceSlot.warmup talks to the pipeline directly.\"\"\"\r\n+        inputs = self.tokenizer.apply_chat_template(\r\n+            raw_messages, add_generation_prompt=True,\r\n+            return_tensors=\"pt\", return_dict=True)\r\n+        self.model.generate(\r\n+            **inputs, streamer=streamer,\r\n+            stopping_criteria=self._stopping_criteria(),\r\n+            pad_token_id=self.tokenizer.eos_token_id, **hf_kwargs)\r\n+\r\n+    def warmup(self):\r\n+        self.status = \"warming_up\"\r\n+        print(f\"  [{self.device_name}] Warmup...\", flush=True)\r\n+        t0 = time.perf_counter()\r\n+        self._generate_unlocked([{\"role\": \"user\", \"content\": \"Hi\"}],\r\n+                                dict(max_new_tokens=5, do_sample=False))\r\n+        print(f\"  [{self.device_name}] Warmup done \"\r\n+              f\"({time.perf_counter() - t0:.1f}s)\", flush=True)\r\n+        self.status = \"ready\"\r\n+        self.last_used = time.time()\r\n+\r\n+    def stream_tokens(self, raw_messages, gen, heartbeat, tag=\"\"):\r\n+        \"\"\"Same contract as DeviceSlot.stream_tokens, over TextIteratorStreamer.\"\"\"\r\n+        from transformers import TextIteratorStreamer\r\n+\r\n+        streamer = TextIteratorStreamer(\r\n+            self.tokenizer, skip_prompt=True, skip_special_tokens=True,\r\n+            timeout=heartbeat)  # None ÔåÆ block forever (non-stream join)\r\n+        self._stream_error = None\r\n+\r\n+        def _generate():\r\n+            try:\r\n+                with self.lock:\r\n+                    self._cancel.clear()\r\n+                    self._generate_unlocked(raw_messages, _hf_gen_kwargs(gen),\r\n+                                            streamer=streamer)\r\n+                    self.last_used = time.time()\r\n+            except Exception as e:\r\n+                self._stream_error = e\r\n+                print(f\"{datetime.now():%H:%M:%S} !! [{self.device_name}] \"\r\n+                      f\"{tag}generate error: {e}\", flush=True)\r\n+                streamer.end()  # unblock the consumer even on pre-generate failure\r\n+\r\n+        t = threading.Thread(target=_generate, daemon=True)\r\n+        t.start()\r\n+\r\n+        it = iter(streamer)\r\n+        while True:\r\n+            try:\r\n+                chunk = next(it)\r\n+            except Empty:  # TextIteratorStreamer raises queue.Empty on timeout\r\n+                if not t.is_alive():\r\n+                    return\r\n+                yield None  # heartbeat marker\r\n+                continue\r\n+            except StopIteration:\r\n+                return\r\n+            if chunk:\r\n+                yield chunk\r\n+\r\n+    def generate_llm(self, raw_messages, gen):\r\n+        \"\"\"Non-streaming = joined stream: one code path, wall-clock TTFT\r\n+        (extract_perf has nothing to read on this backend).\"\"\"\r\n+        t0 = time.perf_counter()\r\n+        chunks = []\r\n+        for chunk in self.stream_tokens(raw_messages, gen, heartbeat=None):\r\n+            if not chunks:\r\n+                self.last_ttft_ms = (time.perf_counter() - t0) * 1000\r\n+            chunks.append(chunk)\r\n+        if self._stream_error is not None:\r\n+            raise self._stream_error\r\n+        return \"\".join(chunks).strip()\r\n+\r\n+    def generate_vlm(self, text_prompt, images, gen):\r\n+        raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\r\n+\r\n+    def stream_vlm(self, text_prompt, images, gen, completion_id, created, t0):\r\n+        raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\r\n+\r\n+    def unload(self):\r\n+        if self.pipe is None:\r\n+            return\r\n+        self.model = None\r\n+        self.tokenizer = None\r\n+        super().unload()\r\n+\r\n+\r\n # ---------------------------------------------------------------------------\r\n # Whisper (speech-to-text) slot\r\n # ---------------------------------------------------------------------------\r\n@@ -1819,7 +2077,10 @@ def _prewarm_slot(slot):\r\n     cache hit. Only meaningful on a GPU/CPU LLM slot with prefix caching on.\r\n     \"\"\"\r\n     if not (PREWARM_FILE and PROMPT_CACHE and slot.model_type == \"llm\"\r\n-            and slot.device_name in (\"GPU\", \"CPU\")):\r\n+            and slot.device_name in (\"GPU\", \"CPU\")\r\n+            and getattr(slot, \"supports_prefix_cache\", False)):\r\n+        # OptimumSlot has no prefix cache ÔÇö a prewarm prefill would burn a\r\n+        # full 30B-scale prefill at startup for nothing.\r\n         return\r\n     if not os.path.isfile(PREWARM_FILE):\r\n         return\r\n@@ -2399,41 +2660,14 @@ def ollama_chat():\r\n \r\n \r\n def _ollama_stream_chat(slot, raw_messages, gen, t0):\r\n-    \"\"\"Ollama streaming: newline-delimited JSON (not SSE).\"\"\"\r\n-    history = ovg.ChatHistory()\r\n-    for msg in raw_messages:\r\n-        history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n-\r\n-    token_queue = Queue()\r\n+    \"\"\"Ollama streaming: newline-delimited JSON (not SSE). Protocol layer over\r\n+    slot.stream_tokens() ÔÇö a None marker after 120 s of silence aborts the\r\n+    stream, preserving this path's historical no-token timeout.\"\"\"\r\n     token_count = 0\r\n \r\n-    def streamer_callback(token):\r\n-        if slot._cancel.is_set():\r\n-            return True\r\n-        token_queue.put(token)\r\n-        return False\r\n-\r\n-    def _generate():\r\n-        try:\r\n-            with slot.lock:\r\n-                slot._cancel.clear()\r\n-                slot.pipe.generate(history, gen, streamer_callback)\r\n-                slot.last_used = time.time()\r\n-        except Exception as e:\r\n-            print(f\"{datetime.now():%H:%M:%S} !! [{slot.device_name}] [Ollama] \"\r\n-                  f\"generate error: {explain_genai_error(e)}\", flush=True)\r\n-        finally:\r\n-            token_queue.put(None)\r\n-\r\n-    t = threading.Thread(target=_generate, daemon=True)\r\n-    t.start()\r\n-\r\n     try:\r\n-        while True:\r\n-            try:\r\n-                token = token_queue.get(timeout=120)\r\n-            except Empty:\r\n-                break\r\n+        for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\r\n+                                        tag=\"[Ollama] \"):\r\n             if token is None:\r\n                 break\r\n             if token_count == 0:\r\n@@ -2559,41 +2793,13 @@ def ollama_generate():\r\n \r\n \r\n def _ollama_stream_generate(slot, raw_messages, gen, t0):\r\n-    \"\"\"Ollama /api/generate streaming.\"\"\"\r\n-    history = ovg.ChatHistory()\r\n-    for msg in raw_messages:\r\n-        history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n-\r\n-    token_queue = Queue()\r\n+    \"\"\"Ollama /api/generate streaming. Protocol layer over slot.stream_tokens();\r\n+    None after 120 s of silence aborts (historical behavior, no TTFT here).\"\"\"\r\n     token_count = 0\r\n \r\n-    def streamer_callback(token):\r\n-        if slot._cancel.is_set():\r\n-            return True\r\n-        token_queue.put(token)\r\n-        return False\r\n-\r\n-    def _generate():\r\n-        try:\r\n-            with slot.lock:\r\n-                slot._cancel.clear()\r\n-                slot.pipe.generate(history, gen, streamer_callback)\r\n-                slot.last_used = time.time()\r\n-        except Exception as e:\r\n-            print(f\"{datetime.now():%H:%M:%S} !! [{slot.device_name}] [Ollama] \"\r\n-                  f\"generate error: {explain_genai_error(e)}\", flush=True)\r\n-        finally:\r\n-            token_queue.put(None)\r\n-\r\n-    t = threading.Thread(target=_generate, daemon=True)\r\n-    t.start()\r\n-\r\n     try:\r\n-        while True:\r\n-            try:\r\n-                token = token_queue.get(timeout=120)\r\n-            except Empty:\r\n-                break\r\n+        for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\r\n+                                        tag=\"[Ollama] \"):\r\n             if token is None:\r\n                 break\r\n             token_count += 1\r\n@@ -2746,6 +2952,9 @@ def _idle_watchdog(slots, idle_timeout, check_interval=30):\r\n         for slot in slots:\r\n             if not slot or slot.status != \"ready\":\r\n                 continue\r\n+            # WhisperSlot has no last_used/unload ÔÇö never idle-unloaded\r\n+            if getattr(slot, \"last_used\", None) is None:\r\n+                continue\r\n             if now - slot.last_used < idle_timeout:\r\n                 continue\r\n             # Try non-blocking lock acquire ÔÇö skip if a request is in progress\r\n\r\n\r\n",
+            "metadata": {
+              "output": "\r\ncommit e1702f4449e63317533c48bf0265da0012eaf463\r\nAuthor: Tommy Leonhardsen <tommy.leonhardsen@gmail.com>\r\nDate:   Thu Aug 13 08:54:49 2026 +0200\r\n\r\n    Steps 0-3: stream_tokens seam, backend detection, OptimumSlot class\r\n    \r\n    - stream_tokens(raw_messages, gen, heartbeat, tag) is the new backend/\r\n      protocol seam: owns worker thread, lock, _cancel.clear-inside-lock,\r\n      _stream_error; consumers (stream_llm SSE, both Ollama ndjson emitters)\r\n      own framing, TTFT, heartbeat policy, and the disconnect safety net.\r\n      Fixes the ndjson paths reaching into slot.pipe directly.\r\n    - NEEDS_OPTIMUM detection (muse_glimmer, nemotron_h) + Backend line in\r\n      --scan + backend field in /health; supports_prefix_cache gates the\r\n      prewarm prefill and the KV-pool preflight arm off for optimum slots.\r\n    - OptimumSlot(DeviceSlot): optimum-intel python runtime, text-only\r\n      (model_type llm even for VLM-shaped exports), TextIteratorStreamer\r\n      over the same seam, GLOBAL_WORKERS=1 shard-load workaround, lazy\r\n      imports so plain installs never pay the torch tax.\r\n    - _idle_watchdog: skip slots without last_used (WhisperSlot crash).\r\n    \r\n    GenAI regression on SmolLM3/CPU: stream+non-stream OpenAI, both Ollama\r\n    ndjson paths, cancel mid-stream (finish_reason cancelled, clean next\r\n    request), /health ÔÇö all green, frames byte-identical.\r\n    \r\n    Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>\r\n\r\ndiff --git a/nollama.py b/nollama.py\r\nindex 3f10c7d..1ad9a2d 100644\r\n--- a/nollama.py\r\n+++ b/nollama.py\r\n@@ -95,6 +95,27 @@ def is_vlm(model_dir):\r\n         return False\r\n \r\n \r\n+# Architectures openvino_genai pipelines cannot run ÔÇö muse_glimmer's language\r\n+# model takes inputs_embeds (no LLMPipeline path) and VLMPipeline lacks the\r\n+# arch; nemotron_h is hybrid Mamba2+MoE. These are served through\r\n+# optimum-intel's python runtime (OptimumSlot) instead.\r\n+NEEDS_OPTIMUM = {\"muse_glimmer\", \"nemotron_h\"}\r\n+\r\n+\r\n+def needs_optimum(model_dir):\r\n+    \"\"\"True when this model must run on the optimum-intel python backend.\r\n+\r\n+    Reads the *top-level* model_type deliberately (not _text_config): for a\r\n+    VLM-shaped export like Muse Glimmer, the top-level type is the one that\r\n+    names the architecture GenAI would have to support.\r\n+    \"\"\"\r\n+    try:\r\n+        with open(os.path.join(model_dir, \"config.json\")) as f:\r\n+            return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\r\n+    except Exception:\r\n+        return False\r\n+\r\n+\r\n # Suffixes describing the *export* rather than the model, dropped from the\r\n # display name (and so from the model ID clients configure).\r\n _NAME_SUFFIXES = (\"-ov\", \"-openvino\", \"-int8\", \"-int4\")\r\n@@ -490,12 +511,16 @@ def describe_model(model_dir):\r\n         kind = \"VLM (vision + text)\"\r\n     else:\r\n         kind = \"LLM (text)\"\r\n+    if needs_optimum(model_dir):\r\n+        kind += \", served text-only via optimum backend\"\r\n \r\n     return {\r\n         \"path\": os.path.abspath(model_dir),\r\n         \"name\": name,\r\n         \"name_source\": why,\r\n         \"kind\": kind,\r\n+        \"backend\": \"optimum-intel (python runtime)\" if needs_optimum(model_dir)\r\n+                   else \"openvino_genai\",\r\n         \"architecture\": (cfg.get(\"architectures\") or [None])[0],\r\n         \"model_type\": cfg.get(\"model_type\"),\r\n         \"layers\": geo.get(\"num_hidden_layers\"),\r\n@@ -582,6 +607,13 @@ def scan_models(paths):\r\n         if info[\"model_type\"] and info[\"architecture\"]:\r\n             arch += f\" / {info['model_type']}\"\r\n         print(f\"    Architecture   : {arch}\")\r\n+        if info[\"backend\"] != \"openvino_genai\":\r\n+            note = \"\"\r\n+            import importlib.util\r\n+            if importlib.util.find_spec(\"optimum\") is None:\r\n+                note = (\"  ÔÇö NOT importable in this python; serve from the \"\r\n+                        \"model-lab venv (see README)\")\r\n+            print(f\"    Backend        : {info['backend']}{note}\")\r\n         print(f\"    Weights        : {info['precision']}\", end=\"\")\r\n         if info[\"size_bytes\"]:\r\n             print(f\"   {info['size_bytes'] / (1 << 30):,.1f} GB on disk\")\r\n@@ -1051,6 +1083,8 @@ def parse_tool_calls(text, tools):\r\n class DeviceSlot:\r\n     \"\"\"One loaded model on one device.\"\"\"\r\n \r\n+    backend = \"genai\"  # which runtime serves this slot (surfaced in /health)\r\n+\r\n     def __init__(self, device_name, device_id=None):\r\n         self.device_name = device_name   # canonical \"NPU\", \"GPU\", \"CPU\" (display + routing)\r\n         self.device_id = device_id or device_name  # OpenVINO id (may be \"GPU.1\" on multi-GPU)\r\n@@ -1061,10 +1095,12 @@ class DeviceSlot:\r\n         self.status = \"not_configured\"   # not_configured -> loading -> warming_up -> ready / error / idle_unloaded\r\n         self.lock = threading.Lock()\r\n         self._cancel = threading.Event()  # signal to stop generation\r\n+        self._stream_error = None        # last stream_tokens backend exception (single consumer per lock)\r\n         self.last_used = time.time()     # for idle-unload watchdog\r\n         self.model_dir = None            # remembered so we can reload after unload\r\n         self.last_ttft_ms = None         # last request's time-to-first-token (prefix-cache hit Ôëê low)\r\n         self.prewarmed = False           # did _prewarm_slot succeed for this load\r\n+        self.supports_prefix_cache = True  # GenAI CB backend can prefix-cache; OptimumSlot can't\r\n \r\n     def load(self, model_dir):\r\n         \"\"\"Load model, auto-detecting VLM vs LLM.\"\"\"\r\n@@ -1141,7 +1177,8 @@ class DeviceSlot:\r\n         if not mem or not weights:\r\n             return  # can't estimate ÔÇö stay quiet rather than guess\r\n         kv_pool = (PROMPT_CACHE_GB * gib\r\n-                   if PROMPT_CACHE and not vlm and self.device_name in (\"GPU\", \"CPU\")\r\n+                   if PROMPT_CACHE and not vlm and self.supports_prefix_cache\r\n+                   and self.device_name in (\"GPU\", \"CPU\")\r\n                    else 0)\r\n         need = (weights + kv_pool) * 1.1  # ~10% runtime/activation overhead\r\n         if need > mem:\r\n@@ -1255,6 +1292,67 @@ class DeviceSlot:\r\n         \"\"\"Signal the current generation to stop.\"\"\"\r\n         self._cancel.set()\r\n \r\n+    def stream_tokens(self, raw_messages, gen, heartbeat, tag=\"\"):\r\n+        \"\"\"Low-level token stream ÔÇö the seam between backend and protocol.\r\n+\r\n+        Yields str (a decoded text chunk) as soon as one exists, or None when\r\n+        `heartbeat` seconds passed with no chunk and the generation worker is\r\n+        still alive (the caller decides: SSE pings, ndjson aborts). Terminates\r\n+        when generation completes, was cancelled, or the worker died.\r\n+\r\n+        Owns: the worker thread, self.lock around generate, clearing _cancel\r\n+        INSIDE the lock (racing the previous request's finally otherwise),\r\n+        last_used, and recording any backend exception in self._stream_error\r\n+        (None on success) before terminating.\r\n+\r\n+        Does NOT touch last_ttft_ms, set _cancel on exit, or emit protocol\r\n+        frames ÔÇö those belong to the consumers. In particular the\r\n+        client-disconnect safety net (finally: _cancel.set()) MUST stay in the\r\n+        consumers: a generator's finally also runs on normal exhaustion, which\r\n+        would make the consumer's `was_cancelled = _cancel.is_set()` read True\r\n+        on every completed stream.\r\n+        \"\"\"\r\n+        history = ovg.ChatHistory()\r\n+        for msg in raw_messages:\r\n+            history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n+\r\n+        token_queue = Queue()\r\n+        self._stream_error = None\r\n+\r\n+        def streamer_callback(token):\r\n+            if self._cancel.is_set():\r\n+                return True  # stop generation\r\n+            token_queue.put(token)\r\n+            return False\r\n+\r\n+        def _generate():\r\n+            try:\r\n+                with self.lock:\r\n+                    self._cancel.clear()\r\n+                    self.pipe.generate(history, gen, streamer_callback)\r\n+                    self.last_used = time.time()\r\n+            except Exception as e:\r\n+                self._stream_error = e\r\n+                print(f\"{datetime.now():%H:%M:%S} !! [{self.device_name}] \"\r\n+                      f\"{tag}generate error: {explain_genai_error(e)}\", flush=True)\r\n+            finally:\r\n+                token_queue.put(None)\r\n+\r\n+        t = threading.Thread(target=_generate, daemon=True)\r\n+        t.start()\r\n+\r\n+        while True:\r\n+            try:\r\n+                token = token_queue.get(timeout=heartbeat)\r\n+            except Empty:\r\n+                if not t.is_alive():\r\n+                    return  # worker died without the sentinel ÔÇö defensive\r\n+                yield None  # heartbeat marker\r\n+                continue\r\n+            if token is None:\r\n+                return\r\n+            yield token\r\n+\r\n     def stream_vlm(self, text_prompt, images, gen, completion_id, created, t0):\r\n         \"\"\"VLM generate ÔÇö SSE streaming. openvino-genai 2026.1+.\"\"\"\r\n         token_queue = Queue()\r\n@@ -1346,40 +1444,8 @@ class DeviceSlot:\r\n               flush=True)\r\n \r\n     def stream_llm(self, raw_messages, gen, completion_id, created, t0):\r\n-        \"\"\"LLM generate ÔÇö SSE streaming.\"\"\"\r\n-        history = ovg.ChatHistory()\r\n-        for msg in raw_messages:\r\n-            history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n-\r\n-        token_queue = Queue()\r\n+        \"\"\"LLM generate ÔÇö SSE streaming. Protocol layer over stream_tokens().\"\"\"\r\n         token_count = 0\r\n-        cancelled = False\r\n-\r\n-        def streamer_callback(token):\r\n-            if self._cancel.is_set():\r\n-                return True  # stop generation\r\n-            token_queue.put(token)\r\n-            return False\r\n-\r\n-        gen_error = [None]  # captured from generate thread\r\n-\r\n-        def _generate():\r\n-            try:\r\n-                with self.lock:\r\n-                    # Clear inside the lock, just before generation, to avoid\r\n-                    # racing with the previous request's finally: _cancel.set()\r\n-                    self._cancel.clear()\r\n-                    self.pipe.generate(history, gen, streamer_callback)\r\n-                    self.last_used = time.time()\r\n-            except Exception as e:\r\n-                gen_error[0] = e\r\n-                print(f\"{datetime.now():%H:%M:%S} !! [{self.device_name}] \"\r\n-                      f\"generate error: {explain_genai_error(e)}\", flush=True)\r\n-            finally:\r\n-                token_queue.put(None)\r\n-\r\n-        t = threading.Thread(target=_generate, daemon=True)\r\n-        t.start()\r\n \r\n         try:\r\n             chunk = {\r\n@@ -1389,18 +1455,14 @@ class DeviceSlot:\r\n             }\r\n             yield f\"data: {json.dumps(chunk)}\\n\\n\"\r\n \r\n-            while True:\r\n-                try:\r\n-                    token = token_queue.get(timeout=HEARTBEAT_SECS)\r\n-                except Empty:\r\n+            for token in self.stream_tokens(raw_messages, gen, heartbeat=HEARTBEAT_SECS):\r\n+                if token is None:\r\n                     # No token yet ÔÇö likely a long prefill on a big prompt.\r\n                     # Emit an empty-content delta to keep the client's idle\r\n                     # watchdog from aborting (a real chunk resets content-based\r\n                     # watchdogs, not just byte-based ones; empty string is a\r\n                     # no-op for assembly). The background thread delivers tokens\r\n-                    # or the None sentinel when ready.\r\n-                    if not t.is_alive():\r\n-                        break\r\n+                    # or the sentinel when ready.\r\n                     ka = {\r\n                         \"id\": completion_id, \"object\": \"chat.completion.chunk\",\r\n                         \"created\": created, \"model\": self.model_name,\r\n@@ -1409,8 +1471,6 @@ class DeviceSlot:\r\n                     }\r\n                     yield f\"data: {json.dumps(ka)}\\n\\n\"\r\n                     continue\r\n-                if token is None:\r\n-                    break\r\n                 if token_count == 0:\r\n                     # Wall-clock TTFT: prefill is over when the first token lands.\r\n                     self.last_ttft_ms = (time.perf_counter() - t0) * 1000\r\n@@ -1424,6 +1484,7 @@ class DeviceSlot:\r\n \r\n             # Capture state BEFORE the finally-block safety-net sets _cancel\r\n             was_cancelled = self._cancel.is_set()\r\n+            gen_error = [self._stream_error]\r\n             if gen_error[0] is not None:\r\n                 finish_reason = \"error\"\r\n                 err_chunk = {\r\n@@ -1464,6 +1525,7 @@ class DeviceSlot:\r\n             \"type\": self.model_type,\r\n             \"device\": self.device_full,\r\n             \"device_name\": self.device_name,   # canonical NPU/GPU/CPU (routing/checks)\r\n+            \"backend\": self.backend,            # genai or optimum runtime\r\n             \"tools\": _tools_supported(self),    # can this slot drive an agent loop?\r\n             \"prewarmed\": self.prewarmed,        # did the --prewarm prefill succeed\r\n             \"last_ttft_ms\": (round(self.last_ttft_ms)\r\n@@ -1471,6 +1533,202 @@ class DeviceSlot:\r\n         }\r\n \r\n \r\n+# ---------------------------------------------------------------------------\r\n+# Optimum-intel slot ÔÇö python-runtime backend for architectures GenAI can't run\r\n+# ---------------------------------------------------------------------------\r\n+\r\n+_HF_PENALTY_NOTED = [False]\r\n+\r\n+\r\n+def _hf_gen_kwargs(gen):\r\n+    \"\"\"Translate the routes' ovg.GenerationConfig into transformers generate\r\n+    kwargs. The routes keep building GenAI configs (no churn there); the\r\n+    optimum backend translates at the edge.\"\"\"\r\n+    kw = dict(max_new_tokens=gen.max_new_tokens, do_sample=bool(gen.do_sample),\r\n+              repetition_penalty=gen.repetition_penalty)\r\n+    if gen.do_sample:\r\n+        # Greedy is do_sample=False alone ÔÇö the routes' top_k=1 is a GenAI-ism.\r\n+        kw.update(temperature=gen.temperature, top_p=gen.top_p, top_k=int(gen.top_k))\r\n+    if any(getattr(gen, a, 0) for a in (\"frequency_penalty\", \"presence_penalty\")):\r\n+        if not _HF_PENALTY_NOTED[0]:\r\n+            print(\"  [optimum] frequency/presence penalties are not supported by \"\r\n+                  \"transformers generate ÔÇö ignored (repetition_penalty still applies)\",\r\n+                  flush=True)\r\n+            _HF_PENALTY_NOTED[0] = True\r\n+    return kw\r\n+\r\n+\r\n+class OptimumSlot(DeviceSlot):\r\n+    \"\"\"One model served through optimum-intel's python runtime instead of an\r\n+    openvino_genai pipeline ÔÇö for the NEEDS_OPTIMUM architectures GenAI can't\r\n+    run: muse_glimmer's language model takes inputs_embeds (no LLMPipeline\r\n+    path, and VLMPipeline lacks the arch); nemotron_h is hybrid Mamba2+MoE.\r\n+\r\n+    TEXT-ONLY for now: model_type reports \"llm\" even for a VLM-shaped export\r\n+    like Muse Glimmer, so the routes reject images with a clean 400 and hand\r\n+    us role-structured messages (the VLM paths flatten roles away). No prefix\r\n+    cache (that's a GenAI CB-scheduler feature) ÔÇö prewarm and the KV-pool\r\n+    preflight are gated off via supports_prefix_cache.\r\n+    \"\"\"\r\n+\r\n+    backend = \"optimum\"\r\n+\r\n+    def __init__(self, device_name, device_id=None):\r\n+        super().__init__(device_name, device_id)\r\n+        self.supports_prefix_cache = False\r\n+        self.model = None\r\n+        self.tokenizer = None\r\n+\r\n+    def _lazy_import(self):\r\n+        \"\"\"Import the heavy stack at load time (soundfile pattern): plain\r\n+        installs don't carry optimum/transformers, and GenAI-only serving\r\n+        must not pay the torch import.\"\"\"\r\n+        try:\r\n+            import transformers  # noqa: F401\r\n+            import optimum.intel  # noqa: F401\r\n+        except ImportError as e:\r\n+            raise RuntimeError(\r\n+                f\"{self.model_name} needs the optimum-intel python backend, \"\r\n+                f\"but it is not installed in this python ({e}). Serve from the \"\r\n+                f\"model-lab venv instead (see README: scripts/glimmer-export \"\r\n+                f\"builds it; one-time 'pip install flask openvino-genai').\"\r\n+            )\r\n+        # transformers 5.16-dev materializes checkpoint shards in a 4-worker\r\n+        # thread pool with no env knob; parallel mmap copies die with a native\r\n+        # access violation (0xC0000005) on 32 GB machines. Serialize ÔÇö same\r\n+        # workaround as scripts/glimmer-export/run-export.py.\r\n+        import transformers.core_model_loading as _cml\r\n+        _cml.GLOBAL_WORKERS = 1\r\n+\r\n+    def load(self, model_dir):\r\n+        self.status = \"loading\"\r\n+        self.model_dir = model_dir\r\n+        self.model_name = model_display_name(model_dir)\r\n+        self.model_type = \"llm\"  # text-only phase, even when the export is VLM-shaped\r\n+        print(f\"  [{self.device_name}] Detected: LLM ({self.model_name}, \"\r\n+              f\"optimum backend)\")\r\n+        integrity_err = _verify_weights_integrity(model_dir)\r\n+        if integrity_err:\r\n+            raise RuntimeError(integrity_err)\r\n+        self._preflight_memory(vlm=False)\r\n+        self._lazy_import()\r\n+        print(f\"  [{self.device_name}] Loading (optimum-intel runtime)...\",\r\n+              flush=True)\r\n+        from optimum.intel import OVModelForCausalLM, OVModelForVisualCausalLM\r\n+        from transformers import AutoTokenizer\r\n+        # Structural pick: a VLM-shaped export (Glimmer) must go through the\r\n+        # visual class even for text-only generate; nemotron_h is a plain LM.\r\n+        cls = OVModelForVisualCausalLM if is_vlm(model_dir) else OVModelForCausalLM\r\n+        try:\r\n+            self.model = cls.from_pretrained(model_dir, device=self.device_id)\r\n+        except KeyError as e:\r\n+            raise RuntimeError(\r\n+                f\"transformers {__import__('transformers').__version__} does not \"\r\n+                f\"know this architecture ({e}) ÔÇö the model-lab venv carries \"\r\n+                f\"transformers from git main, which does.\")\r\n+        self.tokenizer = AutoTokenizer.from_pretrained(model_dir)\r\n+        self.pipe = self.model  # inherited ensure_loaded/unload key on .pipe\r\n+\r\n+    def _stopping_criteria(self):\r\n+        from transformers import StoppingCriteria, StoppingCriteriaList\r\n+\r\n+        slot = self\r\n+\r\n+        class _CancelStop(StoppingCriteria):\r\n+            def __call__(self, input_ids, scores, **kwargs):\r\n+                return slot._cancel.is_set()\r\n+\r\n+        return StoppingCriteriaList([_CancelStop()])\r\n+\r\n+    def _generate_unlocked(self, raw_messages, hf_kwargs, streamer=None):\r\n+        \"\"\"The bare generate call, no locking ÔÇö exists because ensure_loaded()\r\n+        calls warmup() while HOLDING self.lock (non-reentrant), mirroring how\r\n+        DeviceSlot.warmup talks to the pipeline directly.\"\"\"\r\n+        inputs = self.tokenizer.apply_chat_template(\r\n+            raw_messages, add_generation_prompt=True,\r\n+            return_tensors=\"pt\", return_dict=True)\r\n+        self.model.generate(\r\n+            **inputs, streamer=streamer,\r\n+            stopping_criteria=self._stopping_criteria(),\r\n+            pad_token_id=self.tokenizer.eos_token_id, **hf_kwargs)\r\n+\r\n+    def warmup(self):\r\n+        self.status = \"warming_up\"\r\n+        print(f\"  [{self.device_name}] Warmup...\", flush=True)\r\n+        t0 = time.perf_counter()\r\n+        self._generate_unlocked([{\"role\": \"user\", \"content\": \"Hi\"}],\r\n+                                dict(max_new_tokens=5, do_sample=False))\r\n+        print(f\"  [{self.device_name}] Warmup done \"\r\n+              f\"({time.perf_counter() - t0:.1f}s)\", flush=True)\r\n+        self.status = \"ready\"\r\n+        self.last_used = time.time()\r\n+\r\n+    def stream_tokens(self, raw_messages, gen, heartbeat, tag=\"\"):\r\n+        \"\"\"Same contract as DeviceSlot.stream_tokens, over TextIteratorStreamer.\"\"\"\r\n+        from transformers import TextIteratorStreamer\r\n+\r\n+        streamer = TextIteratorStreamer(\r\n+            self.tokenizer, skip_prompt=True, skip_special_tokens=True,\r\n+            timeout=heartbeat)  # None ÔåÆ block forever (non-stream join)\r\n+        self._stream_error = None\r\n+\r\n+        def _generate():\r\n+            try:\r\n+                with self.lock:\r\n+                    self._cancel.clear()\r\n+                    self._generate_unlocked(raw_messages, _hf_gen_kwargs(gen),\r\n+                                            streamer=streamer)\r\n+                    self.last_used = time.time()\r\n+            except Exception as e:\r\n+                self._stream_error = e\r\n+                print(f\"{datetime.now():%H:%M:%S} !! [{self.device_name}] \"\r\n+                      f\"{tag}generate error: {e}\", flush=True)\r\n+                streamer.end()  # unblock the consumer even on pre-generate failure\r\n+\r\n+        t = threading.Thread(target=_generate, daemon=True)\r\n+        t.start()\r\n+\r\n+        it = iter(streamer)\r\n+        while True:\r\n+            try:\r\n+                chunk = next(it)\r\n+            except Empty:  # TextIteratorStreamer raises queue.Empty on timeout\r\n+                if not t.is_alive():\r\n+                    return\r\n+                yield None  # heartbeat marker\r\n+                continue\r\n+            except StopIteration:\r\n+                return\r\n+            if chunk:\r\n+                yield chunk\r\n+\r\n+    def generate_llm(self, raw_messages, gen):\r\n+        \"\"\"Non-streaming = joined stream: one code path, wall-clock TTFT\r\n+        (extract_perf has nothing to read on this backend).\"\"\"\r\n+        t0 = time.perf_counter()\r\n+        chunks = []\r\n+        for chunk in self.stream_tokens(raw_messages, gen, heartbeat=None):\r\n+            if not chunks:\r\n+                self.last_ttft_ms = (time.perf_counter() - t0) * 1000\r\n+            chunks.append(chunk)\r\n+        if self._stream_error is not None:\r\n+            raise self._stream_error\r\n+        return \"\".join(chunks).strip()\r\n+\r\n+    def generate_vlm(self, text_prompt, images, gen):\r\n+        raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\r\n+\r\n+    def stream_vlm(self, text_prompt, images, gen, completion_id, created, t0):\r\n+        raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\r\n+\r\n+    def unload(self):\r\n+        if self.pipe is None:\r\n+            return\r\n+        self.model = None\r\n+        self.tokenizer = None\r\n+        super().unload()\r\n+\r\n+\r\n # ---------------------------------------------------------------------------\r\n # Whisper (speech-to-text) slot\r\n # ---------------------------------------------------------------------------\r\n@@ -1819,7 +2077,10 @@ def _prewarm_slot(slot):\r\n     cache hit. Only meaningful on a GPU/CPU LLM slot with prefix caching on.\r\n     \"\"\"\r\n     if not (PREWARM_FILE and PROMPT_CACHE and slot.model_type == \"llm\"\r\n-            and slot.device_name in (\"GPU\", \"CPU\")):\r\n+            and slot.device_name in (\"GPU\", \"CPU\")\r\n+            and getattr(slot, \"supports_prefix_cache\", False)):\r\n+        # OptimumSlot has no prefix cache ÔÇö a prewarm prefill would burn a\r\n+        # full 30B-scale prefill at startup for nothing.\r\n         return\r\n     if not os.path.isfile(PREWARM_FILE):\r\n         return\r\n@@ -2399,41 +2660,14 @@ def ollama_chat():\r\n \r\n \r\n def _ollama_stream_chat(slot, raw_messages, gen, t0):\r\n-    \"\"\"Ollama streaming: newline-delimited JSON (not SSE).\"\"\"\r\n-    history = ovg.ChatHistory()\r\n-    for msg in raw_messages:\r\n-        history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n-\r\n-    token_queue = Queue()\r\n+    \"\"\"Ollama streaming: newline-delimited JSON (not SSE). Protocol layer over\r\n+    slot.stream_tokens() ÔÇö a None marker after 120 s of silence aborts the\r\n+    stream, preserving this path's historical no-token timeout.\"\"\"\r\n     token_count = 0\r\n \r\n-    def streamer_callback(token):\r\n-        if slot._cancel.is_set():\r\n-            return True\r\n-        token_queue.put(token)\r\n-        return False\r\n-\r\n-    def _generate():\r\n-        try:\r\n-            with slot.lock:\r\n-                slot._cancel.clear()\r\n-                slot.pipe.generate(history, gen, streamer_callback)\r\n-                slot.last_used = time.time()\r\n-        except Exception as e:\r\n-            print(f\"{datetime.now():%H:%M:%S} !! [{slot.device_name}] [Ollama] \"\r\n-                  f\"generate error: {explain_genai_error(e)}\", flush=True)\r\n-        finally:\r\n-            token_queue.put(None)\r\n-\r\n-    t = threading.Thread(target=_generate, daemon=True)\r\n-    t.start()\r\n-\r\n     try:\r\n-        while True:\r\n-            try:\r\n-                token = token_queue.get(timeout=120)\r\n-            except Empty:\r\n-                break\r\n+        for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\r\n+                                        tag=\"[Ollama] \"):\r\n             if token is None:\r\n                 break\r\n             if token_count == 0:\r\n@@ -2559,41 +2793,13 @@ def ollama_generate():\r\n \r\n \r\n def _ollama_stream_generate(slot, raw_messages, gen, t0):\r\n-    \"\"\"Ollama /api/generate streaming.\"\"\"\r\n-    history = ovg.ChatHistory()\r\n-    for msg in raw_messages:\r\n-        history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n-\r\n-    token_queue = Queue()\r\n+    \"\"\"Ollama /api/generate streaming. Protocol layer over slot.stream_tokens();\r\n+    None after 120 s of silence aborts (historical behavior, no TTFT here).\"\"\"\r\n     token_count = 0\r\n \r\n-    def streamer_callback(token):\r\n-        if slot._cancel.is_set():\r\n-            return True\r\n-        token_queue.put(token)\r\n-        return False\r\n-\r\n-    def _generate():\r\n-        try:\r\n-            with slot.lock:\r\n-                slot._cancel.clear()\r\n-                slot.pipe.generate(history, gen, streamer_callback)\r\n-                slot.last_used = time.time()\r\n-        except Exception as e:\r\n-            print(f\"{datetime.now():%H:%M:%S} !! [{slot.device_name}] [Ollama] \"\r\n-                  f\"generate error: {explain_genai_error(e)}\", flush=True)\r\n-        finally:\r\n-            token_queue.put(None)\r\n-\r\n-    t = threading.Thread(target=_generate, daemon=True)\r\n-    t.start()\r\n-\r\n     try:\r\n-        while True:\r\n-            try:\r\n-                token = token_queue.get(timeout=120)\r\n-            except Empty:\r\n-                break\r\n+        for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\r\n+                                        tag=\"[Ollama] \"):\r\n             if token is None:\r\n                 break\r\n             token_count += 1\r\n@@ -2746,6 +2952,9 @@ def _idle_watchdog(slots, idle_timeout, check_interval=30):\r\n         for slot in slots:\r\n             if not slot or slot.status != \"ready\":\r\n                 continue\r\n+            # WhisperSlot has no last_used/unload ÔÇö never idle-unloaded\r\n+            if getattr(slot, \"last_used\", None) is None:\r\n+                continue\r\n             if now - slot.last_used < idle_timeout:\r\n                 continue\r\n             # Try non-blocking lock acquire ÔÇö skip if a request is in progress\r\n\r\n\r\n",
+              "exit": 0,
+              "truncated": true,
+              "outputPath": "C:\\Users\\<user>\\.local\\share\\opencode\\tool-output\\tool_21a8bc8f4001lDVwgXsY8x7CM4"
+            },
+            "title": "git show e1702f4449e63317533c48bf0265da0012eaf463 -- nollama.py | Out-String | Select-String \"NEEDS_OPTIMUM\"",
+            "time": {
+              "start": 1795741697953,
+              "end": 1795741698321
+            }
+          },
+          "id": "prt_21a8bc79d0014PefecBaioI4XP",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bbeb5001pp56nK2q38IqVE"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-finish",
+          "tokens": {
+            "total": 11548,
+            "input": 11454,
+            "output": 94,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a8bc9fd001RbV5IwNKJp9zHV",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bbeb5001pp56nK2q38IqVE"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a8af02e001tmC0dI1ici6r0G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 14619,
+          "input": 14521,
+          "output": 98,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795741698841,
+          "completed": 1795741707139
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a8bcb19001hc24z3Mq6H0W5K",
+        "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0"
+      },
+      "parts": [
+        {
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-start",
+          "id": "prt_21a8bcc32001Z1O2KGBG0YQrPm",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bcb19001hc24z3Mq6H0W5K"
+        },
+        {
+          "type": "text",
+          "text": "Let me get a cleaner view of the specific lines that show the set definition:\n\n\n",
+          "time": {
+            "start": 1795741704754,
+            "end": 1795741706258
+          },
+          "id": "prt_21a8be232001s2DcREfGqu28FD",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bcb19001hc24z3Mq6H0W5K"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_20383df170cb4dedae4cbec5",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "git show e1702f4449e63317533c48bf0265da0012eaf463 -- nollama.py | grep -A 2 -B 2 \"NEEDS_OPTIMUM.*=\""
+            },
+            "output": "grep: The term 'grep' is not recognized as a name of a cmdlet, function, script file, or executable program.\r\nCheck the spelling of the name, or if a path was included, verify that the path is correct and try again.\r\n",
+            "metadata": {
+              "output": "grep: The term 'grep' is not recognized as a name of a cmdlet, function, script file, or executable program.\r\nCheck the spelling of the name, or if a path was included, verify that the path is correct and try again.\r\n",
+              "exit": 1,
+              "truncated": false
+            },
+            "title": "git show e1702f4449e63317533c48bf0265da0012eaf463 -- nollama.py | grep -A 2 -B 2 \"NEEDS_OPTIMUM.*=\"",
+            "time": {
+              "start": 1795741706255,
+              "end": 1795741706637
+            }
+          },
+          "id": "prt_21a8be80a001MM2yU9cPlC9e1j",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bcb19001hc24z3Mq6H0W5K"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-finish",
+          "tokens": {
+            "total": 14619,
+            "input": 14521,
+            "output": 98,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a8bea69001NZFqzfPE2vQvMA",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bcb19001hc24z3Mq6H0W5K"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a8af02e001tmC0dI1ici6r0G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 14781,
+          "input": 14683,
+          "output": 98,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795741707142,
+          "completed": 1795741710812
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a8beb86001Nsmr0BGcZjOykT",
+        "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0"
+      },
+      "parts": [
+        {
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-start",
+          "id": "prt_21a8becd60016WudQLbmCQrRFz",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8beb86001Nsmr0BGcZjOykT"
+        },
+        {
+          "type": "text",
+          "text": "Let me use a different approach to get the exact content around the set definition:\n\n\n",
+          "time": {
+            "start": 1795741708009,
+            "end": 1795741709571
+          },
+          "id": "prt_21a8beee9001f04S7Z20k1nlxc",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8beb86001Nsmr0BGcZjOykT"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_da7389743cb74028b415b576",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "git show e1702f4449e63317533c48bf0265da0012eaf463 -- nollama.py | Out-String | Select-String -Pattern \"NEEDS_OPTIMUM.*=\""
+            },
+            "output": "...output truncated...\n\nFull output saved to: C:\\Users\\<user>\\.local\\share\\opencode\\tool-output\\tool_21a8bf692001grFcH24ZX9UdSb\n\n+    path, and VLMPipeline lacks the arch); nemotron_h is hybrid Mamba2+MoE.\r\n+\r\n+    TEXT-ONLY for now: model_type reports \"llm\" even for a VLM-shaped export\r\n+    like Muse Glimmer, so the routes reject images with a clean 400 and hand\r\n+    us role-structured messages (the VLM paths flatten roles away). No prefix\r\n+    cache (that's a GenAI CB-scheduler feature) ÔÇö prewarm and the KV-pool\r\n+    preflight are gated off via supports_prefix_cache.\r\n+    \"\"\"\r\n+\r\n+    backend = \"optimum\"\r\n+\r\n+    def __init__(self, device_name, device_id=None):\r\n+        super().__init__(device_name, device_id)\r\n+        self.supports_prefix_cache = False\r\n+        self.model = None\r\n+        self.tokenizer = None\r\n+\r\n+    def _lazy_import(self):\r\n+        \"\"\"Import the heavy stack at load time (soundfile pattern): plain\r\n+        installs don't carry optimum/transformers, and GenAI-only serving\r\n+        must not pay the torch import.\"\"\"\r\n+        try:\r\n+            import transformers  # noqa: F401\r\n+            import optimum.intel  # noqa: F401\r\n+        except ImportError as e:\r\n+            raise RuntimeError(\r\n+                f\"{self.model_name} needs the optimum-intel python backend, \"\r\n+                f\"but it is not installed in this python ({e}). Serve from the \"\r\n+                f\"model-lab venv instead (see README: scripts/glimmer-export \"\r\n+                f\"builds it; one-time 'pip install flask openvino-genai').\"\r\n+            )\r\n+        # transformers 5.16-dev materializes checkpoint shards in a 4-worker\r\n+        # thread pool with no env knob; parallel mmap copies die with a native\r\n+        # access violation (0xC0000005) on 32 GB machines. Serialize ÔÇö same\r\n+        # workaround as scripts/glimmer-export/run-export.py.\r\n+        import transformers.core_model_loading as _cml\r\n+        _cml.GLOBAL_WORKERS = 1\r\n+\r\n+    def load(self, model_dir):\r\n+        self.status = \"loading\"\r\n+        self.model_dir = model_dir\r\n+        self.model_name = model_display_name(model_dir)\r\n+        self.model_type = \"llm\"  # text-only phase, even when the export is VLM-shaped\r\n+        print(f\"  [{self.device_name}] Detected: LLM ({self.model_name}, \"\r\n+              f\"optimum backend)\")\r\n+        integrity_err = _verify_weights_integrity(model_dir)\r\n+        if integrity_err:\r\n+            raise RuntimeError(integrity_err)\r\n+        self._preflight_memory(vlm=False)\r\n+        self._lazy_import()\r\n+        print(f\"  [{self.device_name}] Loading (optimum-intel runtime)...\",\r\n+              flush=True)\r\n+        from optimum.intel import OVModelForCausalLM, OVModelForVisualCausalLM\r\n+        from transformers import AutoTokenizer\r\n+        # Structural pick: a VLM-shaped export (Glimmer) must go through the\r\n+        # visual class even for text-only generate; nemotron_h is a plain LM.\r\n+        cls = OVModelForVisualCausalLM if is_vlm(model_dir) else OVModelForCausalLM\r\n+        try:\r\n+            self.model = cls.from_pretrained(model_dir, device=self.device_id)\r\n+        except KeyError as e:\r\n+            raise RuntimeError(\r\n+                f\"transformers {__import__('transformers').__version__} does not \"\r\n+                f\"know this architecture ({e}) ÔÇö the model-lab venv carries \"\r\n+                f\"transformers from git main, which does.\")\r\n+        self.tokenizer = AutoTokenizer.from_pretrained(model_dir)\r\n+        self.pipe = self.model  # inherited ensure_loaded/unload key on .pipe\r\n+\r\n+    def _stopping_criteria(self):\r\n+        from transformers import StoppingCriteria, StoppingCriteriaList\r\n+\r\n+        slot = self\r\n+\r\n+        class _CancelStop(StoppingCriteria):\r\n+            def __call__(self, input_ids, scores, **kwargs):\r\n+                return slot._cancel.is_set()\r\n+\r\n+        return StoppingCriteriaList([_CancelStop()])\r\n+\r\n+    def _generate_unlocked(self, raw_messages, hf_kwargs, streamer=None):\r\n+        \"\"\"The bare generate call, no locking ÔÇö exists because ensure_loaded()\r\n+        calls warmup() while HOLDING self.lock (non-reentrant), mirroring how\r\n+        DeviceSlot.warmup talks to the pipeline directly.\"\"\"\r\n+        inputs = self.tokenizer.apply_chat_template(\r\n+            raw_messages, add_generation_prompt=True,\r\n+            return_tensors=\"pt\", return_dict=True)\r\n+        self.model.generate(\r\n+            **inputs, streamer=streamer,\r\n+            stopping_criteria=self._stopping_criteria(),\r\n+            pad_token_id=self.tokenizer.eos_token_id, **hf_kwargs)\r\n+\r\n+    def warmup(self):\r\n+        self.status = \"warming_up\"\r\n+        print(f\"  [{self.device_name}] Warmup...\", flush=True)\r\n+        t0 = time.perf_counter()\r\n+        self._generate_unlocked([{\"role\": \"user\", \"content\": \"Hi\"}],\r\n+                                dict(max_new_tokens=5, do_sample=False))\r\n+        print(f\"  [{self.device_name}] Warmup done \"\r\n+              f\"({time.perf_counter() - t0:.1f}s)\", flush=True)\r\n+        self.status = \"ready\"\r\n+        self.last_used = time.time()\r\n+\r\n+    def stream_tokens(self, raw_messages, gen, heartbeat, tag=\"\"):\r\n+        \"\"\"Same contract as DeviceSlot.stream_tokens, over TextIteratorStreamer.\"\"\"\r\n+        from transformers import TextIteratorStreamer\r\n+\r\n+        streamer = TextIteratorStreamer(\r\n+            self.tokenizer, skip_prompt=True, skip_special_tokens=True,\r\n+            timeout=heartbeat)  # None ÔåÆ block forever (non-stream join)\r\n+        self._stream_error = None\r\n+\r\n+        def _generate():\r\n+            try:\r\n+                with self.lock:\r\n+                    self._cancel.clear()\r\n+                    self._generate_unlocked(raw_messages, _hf_gen_kwargs(gen),\r\n+                                            streamer=streamer)\r\n+                    self.last_used = time.time()\r\n+            except Exception as e:\r\n+                self._stream_error = e\r\n+                print(f\"{datetime.now():%H:%M:%S} !! [{self.device_name}] \"\r\n+                      f\"{tag}generate error: {e}\", flush=True)\r\n+                streamer.end()  # unblock the consumer even on pre-generate failure\r\n+\r\n+        t = threading.Thread(target=_generate, daemon=True)\r\n+        t.start()\r\n+\r\n+        it = iter(streamer)\r\n+        while True:\r\n+            try:\r\n+                chunk = next(it)\r\n+            except Empty:  # TextIteratorStreamer raises queue.Empty on timeout\r\n+                if not t.is_alive():\r\n+                    return\r\n+                yield None  # heartbeat marker\r\n+                continue\r\n+            except StopIteration:\r\n+                return\r\n+            if chunk:\r\n+                yield chunk\r\n+\r\n+    def generate_llm(self, raw_messages, gen):\r\n+        \"\"\"Non-streaming = joined stream: one code path, wall-clock TTFT\r\n+        (extract_perf has nothing to read on this backend).\"\"\"\r\n+        t0 = time.perf_counter()\r\n+        chunks = []\r\n+        for chunk in self.stream_tokens(raw_messages, gen, heartbeat=None):\r\n+            if not chunks:\r\n+                self.last_ttft_ms = (time.perf_counter() - t0) * 1000\r\n+            chunks.append(chunk)\r\n+        if self._stream_error is not None:\r\n+            raise self._stream_error\r\n+        return \"\".join(chunks).strip()\r\n+\r\n+    def generate_vlm(self, text_prompt, images, gen):\r\n+        raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\r\n+\r\n+    def stream_vlm(self, text_prompt, images, gen, completion_id, created, t0):\r\n+        raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\r\n+\r\n+    def unload(self):\r\n+        if self.pipe is None:\r\n+            return\r\n+        self.model = None\r\n+        self.tokenizer = None\r\n+        super().unload()\r\n+\r\n+\r\n # ---------------------------------------------------------------------------\r\n # Whisper (speech-to-text) slot\r\n # ---------------------------------------------------------------------------\r\n@@ -1819,7 +2077,10 @@ def _prewarm_slot(slot):\r\n     cache hit. Only meaningful on a GPU/CPU LLM slot with prefix caching on.\r\n     \"\"\"\r\n     if not (PREWARM_FILE and PROMPT_CACHE and slot.model_type == \"llm\"\r\n-            and slot.device_name in (\"GPU\", \"CPU\")):\r\n+            and slot.device_name in (\"GPU\", \"CPU\")\r\n+            and getattr(slot, \"supports_prefix_cache\", False)):\r\n+        # OptimumSlot has no prefix cache ÔÇö a prewarm prefill would burn a\r\n+        # full 30B-scale prefill at startup for nothing.\r\n         return\r\n     if not os.path.isfile(PREWARM_FILE):\r\n         return\r\n@@ -2399,41 +2660,14 @@ def ollama_chat():\r\n \r\n \r\n def _ollama_stream_chat(slot, raw_messages, gen, t0):\r\n-    \"\"\"Ollama streaming: newline-delimited JSON (not SSE).\"\"\"\r\n-    history = ovg.ChatHistory()\r\n-    for msg in raw_messages:\r\n-        history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n-\r\n-    token_queue = Queue()\r\n+    \"\"\"Ollama streaming: newline-delimited JSON (not SSE). Protocol layer over\r\n+    slot.stream_tokens() ÔÇö a None marker after 120 s of silence aborts the\r\n+    stream, preserving this path's historical no-token timeout.\"\"\"\r\n     token_count = 0\r\n \r\n-    def streamer_callback(token):\r\n-        if slot._cancel.is_set():\r\n-            return True\r\n-        token_queue.put(token)\r\n-        return False\r\n-\r\n-    def _generate():\r\n-        try:\r\n-            with slot.lock:\r\n-                slot._cancel.clear()\r\n-                slot.pipe.generate(history, gen, streamer_callback)\r\n-                slot.last_used = time.time()\r\n-        except Exception as e:\r\n-            print(f\"{datetime.now():%H:%M:%S} !! [{slot.device_name}] [Ollama] \"\r\n-                  f\"generate error: {explain_genai_error(e)}\", flush=True)\r\n-        finally:\r\n-            token_queue.put(None)\r\n-\r\n-    t = threading.Thread(target=_generate, daemon=True)\r\n-    t.start()\r\n-\r\n     try:\r\n-        while True:\r\n-            try:\r\n-                token = token_queue.get(timeout=120)\r\n-            except Empty:\r\n-                break\r\n+        for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\r\n+                                        tag=\"[Ollama] \"):\r\n             if token is None:\r\n                 break\r\n             if token_count == 0:\r\n@@ -2559,41 +2793,13 @@ def ollama_generate():\r\n \r\n \r\n def _ollama_stream_generate(slot, raw_messages, gen, t0):\r\n-    \"\"\"Ollama /api/generate streaming.\"\"\"\r\n-    history = ovg.ChatHistory()\r\n-    for msg in raw_messages:\r\n-        history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n-\r\n-    token_queue = Queue()\r\n+    \"\"\"Ollama /api/generate streaming. Protocol layer over slot.stream_tokens();\r\n+    None after 120 s of silence aborts (historical behavior, no TTFT here).\"\"\"\r\n     token_count = 0\r\n \r\n-    def streamer_callback(token):\r\n-        if slot._cancel.is_set():\r\n-            return True\r\n-        token_queue.put(token)\r\n-        return False\r\n-\r\n-    def _generate():\r\n-        try:\r\n-            with slot.lock:\r\n-                slot._cancel.clear()\r\n-                slot.pipe.generate(history, gen, streamer_callback)\r\n-                slot.last_used = time.time()\r\n-        except Exception as e:\r\n-            print(f\"{datetime.now():%H:%M:%S} !! [{slot.device_name}] [Ollama] \"\r\n-                  f\"generate error: {explain_genai_error(e)}\", flush=True)\r\n-        finally:\r\n-            token_queue.put(None)\r\n-\r\n-    t = threading.Thread(target=_generate, daemon=True)\r\n-    t.start()\r\n-\r\n     try:\r\n-        while True:\r\n-            try:\r\n-                token = token_queue.get(timeout=120)\r\n-            except Empty:\r\n-                break\r\n+        for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\r\n+                                        tag=\"[Ollama] \"):\r\n             if token is None:\r\n                 break\r\n             token_count += 1\r\n@@ -2746,6 +2952,9 @@ def _idle_watchdog(slots, idle_timeout, check_interval=30):\r\n         for slot in slots:\r\n             if not slot or slot.status != \"ready\":\r\n                 continue\r\n+            # WhisperSlot has no last_used/unload ÔÇö never idle-unloaded\r\n+            if getattr(slot, \"last_used\", None) is None:\r\n+                continue\r\n             if now - slot.last_used < idle_timeout:\r\n                 continue\r\n             # Try non-blocking lock acquire ÔÇö skip if a request is in progress\r\n\r\n\r\n",
+            "metadata": {
+              "output": "\r\ncommit e1702f4449e63317533c48bf0265da0012eaf463\r\nAuthor: Tommy Leonhardsen <tommy.leonhardsen@gmail.com>\r\nDate:   Thu Aug 13 08:54:49 2026 +0200\r\n\r\n    Steps 0-3: stream_tokens seam, backend detection, OptimumSlot class\r\n    \r\n    - stream_tokens(raw_messages, gen, heartbeat, tag) is the new backend/\r\n      protocol seam: owns worker thread, lock, _cancel.clear-inside-lock,\r\n      _stream_error; consumers (stream_llm SSE, both Ollama ndjson emitters)\r\n      own framing, TTFT, heartbeat policy, and the disconnect safety net.\r\n      Fixes the ndjson paths reaching into slot.pipe directly.\r\n    - NEEDS_OPTIMUM detection (muse_glimmer, nemotron_h) + Backend line in\r\n      --scan + backend field in /health; supports_prefix_cache gates the\r\n      prewarm prefill and the KV-pool preflight arm off for optimum slots.\r\n    - OptimumSlot(DeviceSlot): optimum-intel python runtime, text-only\r\n      (model_type llm even for VLM-shaped exports), TextIteratorStreamer\r\n      over the same seam, GLOBAL_WORKERS=1 shard-load workaround, lazy\r\n      imports so plain installs never pay the torch tax.\r\n    - _idle_watchdog: skip slots without last_used (WhisperSlot crash).\r\n    \r\n    GenAI regression on SmolLM3/CPU: stream+non-stream OpenAI, both Ollama\r\n    ndjson paths, cancel mid-stream (finish_reason cancelled, clean next\r\n    request), /health ÔÇö all green, frames byte-identical.\r\n    \r\n    Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>\r\n\r\ndiff --git a/nollama.py b/nollama.py\r\nindex 3f10c7d..1ad9a2d 100644\r\n--- a/nollama.py\r\n+++ b/nollama.py\r\n@@ -95,6 +95,27 @@ def is_vlm(model_dir):\r\n         return False\r\n \r\n \r\n+# Architectures openvino_genai pipelines cannot run ÔÇö muse_glimmer's language\r\n+# model takes inputs_embeds (no LLMPipeline path) and VLMPipeline lacks the\r\n+# arch; nemotron_h is hybrid Mamba2+MoE. These are served through\r\n+# optimum-intel's python runtime (OptimumSlot) instead.\r\n+NEEDS_OPTIMUM = {\"muse_glimmer\", \"nemotron_h\"}\r\n+\r\n+\r\n+def needs_optimum(model_dir):\r\n+    \"\"\"True when this model must run on the optimum-intel python backend.\r\n+\r\n+    Reads the *top-level* model_type deliberately (not _text_config): for a\r\n+    VLM-shaped export like Muse Glimmer, the top-level type is the one that\r\n+    names the architecture GenAI would have to support.\r\n+    \"\"\"\r\n+    try:\r\n+        with open(os.path.join(model_dir, \"config.json\")) as f:\r\n+            return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\r\n+    except Exception:\r\n+        return False\r\n+\r\n+\r\n # Suffixes describing the *export* rather than the model, dropped from the\r\n # display name (and so from the model ID clients configure).\r\n _NAME_SUFFIXES = (\"-ov\", \"-openvino\", \"-int8\", \"-int4\")\r\n@@ -490,12 +511,16 @@ def describe_model(model_dir):\r\n         kind = \"VLM (vision + text)\"\r\n     else:\r\n         kind = \"LLM (text)\"\r\n+    if needs_optimum(model_dir):\r\n+        kind += \", served text-only via optimum backend\"\r\n \r\n     return {\r\n         \"path\": os.path.abspath(model_dir),\r\n         \"name\": name,\r\n         \"name_source\": why,\r\n         \"kind\": kind,\r\n+        \"backend\": \"optimum-intel (python runtime)\" if needs_optimum(model_dir)\r\n+                   else \"openvino_genai\",\r\n         \"architecture\": (cfg.get(\"architectures\") or [None])[0],\r\n         \"model_type\": cfg.get(\"model_type\"),\r\n         \"layers\": geo.get(\"num_hidden_layers\"),\r\n@@ -582,6 +607,13 @@ def scan_models(paths):\r\n         if info[\"model_type\"] and info[\"architecture\"]:\r\n             arch += f\" / {info['model_type']}\"\r\n         print(f\"    Architecture   : {arch}\")\r\n+        if info[\"backend\"] != \"openvino_genai\":\r\n+            note = \"\"\r\n+            import importlib.util\r\n+            if importlib.util.find_spec(\"optimum\") is None:\r\n+                note = (\"  ÔÇö NOT importable in this python; serve from the \"\r\n+                        \"model-lab venv (see README)\")\r\n+            print(f\"    Backend        : {info['backend']}{note}\")\r\n         print(f\"    Weights        : {info['precision']}\", end=\"\")\r\n         if info[\"size_bytes\"]:\r\n             print(f\"   {info['size_bytes'] / (1 << 30):,.1f} GB on disk\")\r\n@@ -1051,6 +1083,8 @@ def parse_tool_calls(text, tools):\r\n class DeviceSlot:\r\n     \"\"\"One loaded model on one device.\"\"\"\r\n \r\n+    backend = \"genai\"  # which runtime serves this slot (surfaced in /health)\r\n+\r\n     def __init__(self, device_name, device_id=None):\r\n         self.device_name = device_name   # canonical \"NPU\", \"GPU\", \"CPU\" (display + routing)\r\n         self.device_id = device_id or device_name  # OpenVINO id (may be \"GPU.1\" on multi-GPU)\r\n@@ -1061,10 +1095,12 @@ class DeviceSlot:\r\n         self.status = \"not_configured\"   # not_configured -> loading -> warming_up -> ready / error / idle_unloaded\r\n         self.lock = threading.Lock()\r\n         self._cancel = threading.Event()  # signal to stop generation\r\n+        self._stream_error = None        # last stream_tokens backend exception (single consumer per lock)\r\n         self.last_used = time.time()     # for idle-unload watchdog\r\n         self.model_dir = None            # remembered so we can reload after unload\r\n         self.last_ttft_ms = None         # last request's time-to-first-token (prefix-cache hit Ôëê low)\r\n         self.prewarmed = False           # did _prewarm_slot succeed for this load\r\n+        self.supports_prefix_cache = True  # GenAI CB backend can prefix-cache; OptimumSlot can't\r\n \r\n     def load(self, model_dir):\r\n         \"\"\"Load model, auto-detecting VLM vs LLM.\"\"\"\r\n@@ -1141,7 +1177,8 @@ class DeviceSlot:\r\n         if not mem or not weights:\r\n             return  # can't estimate ÔÇö stay quiet rather than guess\r\n         kv_pool = (PROMPT_CACHE_GB * gib\r\n-                   if PROMPT_CACHE and not vlm and self.device_name in (\"GPU\", \"CPU\")\r\n+                   if PROMPT_CACHE and not vlm and self.supports_prefix_cache\r\n+                   and self.device_name in (\"GPU\", \"CPU\")\r\n                    else 0)\r\n         need = (weights + kv_pool) * 1.1  # ~10% runtime/activation overhead\r\n         if need > mem:\r\n@@ -1255,6 +1292,67 @@ class DeviceSlot:\r\n         \"\"\"Signal the current generation to stop.\"\"\"\r\n         self._cancel.set()\r\n \r\n+    def stream_tokens(self, raw_messages, gen, heartbeat, tag=\"\"):\r\n+        \"\"\"Low-level token stream ÔÇö the seam between backend and protocol.\r\n+\r\n+        Yields str (a decoded text chunk) as soon as one exists, or None when\r\n+        `heartbeat` seconds passed with no chunk and the generation worker is\r\n+        still alive (the caller decides: SSE pings, ndjson aborts). Terminates\r\n+        when generation completes, was cancelled, or the worker died.\r\n+\r\n+        Owns: the worker thread, self.lock around generate, clearing _cancel\r\n+        INSIDE the lock (racing the previous request's finally otherwise),\r\n+        last_used, and recording any backend exception in self._stream_error\r\n+        (None on success) before terminating.\r\n+\r\n+        Does NOT touch last_ttft_ms, set _cancel on exit, or emit protocol\r\n+        frames ÔÇö those belong to the consumers. In particular the\r\n+        client-disconnect safety net (finally: _cancel.set()) MUST stay in the\r\n+        consumers: a generator's finally also runs on normal exhaustion, which\r\n+        would make the consumer's `was_cancelled = _cancel.is_set()` read True\r\n+        on every completed stream.\r\n+        \"\"\"\r\n+        history = ovg.ChatHistory()\r\n+        for msg in raw_messages:\r\n+            history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n+\r\n+        token_queue = Queue()\r\n+        self._stream_error = None\r\n+\r\n+        def streamer_callback(token):\r\n+            if self._cancel.is_set():\r\n+                return True  # stop generation\r\n+            token_queue.put(token)\r\n+            return False\r\n+\r\n+        def _generate():\r\n+            try:\r\n+                with self.lock:\r\n+                    self._cancel.clear()\r\n+                    self.pipe.generate(history, gen, streamer_callback)\r\n+                    self.last_used = time.time()\r\n+            except Exception as e:\r\n+                self._stream_error = e\r\n+                print(f\"{datetime.now():%H:%M:%S} !! [{self.device_name}] \"\r\n+                      f\"{tag}generate error: {explain_genai_error(e)}\", flush=True)\r\n+            finally:\r\n+                token_queue.put(None)\r\n+\r\n+        t = threading.Thread(target=_generate, daemon=True)\r\n+        t.start()\r\n+\r\n+        while True:\r\n+            try:\r\n+                token = token_queue.get(timeout=heartbeat)\r\n+            except Empty:\r\n+                if not t.is_alive():\r\n+                    return  # worker died without the sentinel ÔÇö defensive\r\n+                yield None  # heartbeat marker\r\n+                continue\r\n+            if token is None:\r\n+                return\r\n+            yield token\r\n+\r\n     def stream_vlm(self, text_prompt, images, gen, completion_id, created, t0):\r\n         \"\"\"VLM generate ÔÇö SSE streaming. openvino-genai 2026.1+.\"\"\"\r\n         token_queue = Queue()\r\n@@ -1346,40 +1444,8 @@ class DeviceSlot:\r\n               flush=True)\r\n \r\n     def stream_llm(self, raw_messages, gen, completion_id, created, t0):\r\n-        \"\"\"LLM generate ÔÇö SSE streaming.\"\"\"\r\n-        history = ovg.ChatHistory()\r\n-        for msg in raw_messages:\r\n-            history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n-\r\n-        token_queue = Queue()\r\n+        \"\"\"LLM generate ÔÇö SSE streaming. Protocol layer over stream_tokens().\"\"\"\r\n         token_count = 0\r\n-        cancelled = False\r\n-\r\n-        def streamer_callback(token):\r\n-            if self._cancel.is_set():\r\n-                return True  # stop generation\r\n-            token_queue.put(token)\r\n-            return False\r\n-\r\n-        gen_error = [None]  # captured from generate thread\r\n-\r\n-        def _generate():\r\n-            try:\r\n-                with self.lock:\r\n-                    # Clear inside the lock, just before generation, to avoid\r\n-                    # racing with the previous request's finally: _cancel.set()\r\n-                    self._cancel.clear()\r\n-                    self.pipe.generate(history, gen, streamer_callback)\r\n-                    self.last_used = time.time()\r\n-            except Exception as e:\r\n-                gen_error[0] = e\r\n-                print(f\"{datetime.now():%H:%M:%S} !! [{self.device_name}] \"\r\n-                      f\"generate error: {explain_genai_error(e)}\", flush=True)\r\n-            finally:\r\n-                token_queue.put(None)\r\n-\r\n-        t = threading.Thread(target=_generate, daemon=True)\r\n-        t.start()\r\n \r\n         try:\r\n             chunk = {\r\n@@ -1389,18 +1455,14 @@ class DeviceSlot:\r\n             }\r\n             yield f\"data: {json.dumps(chunk)}\\n\\n\"\r\n \r\n-            while True:\r\n-                try:\r\n-                    token = token_queue.get(timeout=HEARTBEAT_SECS)\r\n-                except Empty:\r\n+            for token in self.stream_tokens(raw_messages, gen, heartbeat=HEARTBEAT_SECS):\r\n+                if token is None:\r\n                     # No token yet ÔÇö likely a long prefill on a big prompt.\r\n                     # Emit an empty-content delta to keep the client's idle\r\n                     # watchdog from aborting (a real chunk resets content-based\r\n                     # watchdogs, not just byte-based ones; empty string is a\r\n                     # no-op for assembly). The background thread delivers tokens\r\n-                    # or the None sentinel when ready.\r\n-                    if not t.is_alive():\r\n-                        break\r\n+                    # or the sentinel when ready.\r\n                     ka = {\r\n                         \"id\": completion_id, \"object\": \"chat.completion.chunk\",\r\n                         \"created\": created, \"model\": self.model_name,\r\n@@ -1409,8 +1471,6 @@ class DeviceSlot:\r\n                     }\r\n                     yield f\"data: {json.dumps(ka)}\\n\\n\"\r\n                     continue\r\n-                if token is None:\r\n-                    break\r\n                 if token_count == 0:\r\n                     # Wall-clock TTFT: prefill is over when the first token lands.\r\n                     self.last_ttft_ms = (time.perf_counter() - t0) * 1000\r\n@@ -1424,6 +1484,7 @@ class DeviceSlot:\r\n \r\n             # Capture state BEFORE the finally-block safety-net sets _cancel\r\n             was_cancelled = self._cancel.is_set()\r\n+            gen_error = [self._stream_error]\r\n             if gen_error[0] is not None:\r\n                 finish_reason = \"error\"\r\n                 err_chunk = {\r\n@@ -1464,6 +1525,7 @@ class DeviceSlot:\r\n             \"type\": self.model_type,\r\n             \"device\": self.device_full,\r\n             \"device_name\": self.device_name,   # canonical NPU/GPU/CPU (routing/checks)\r\n+            \"backend\": self.backend,            # genai or optimum runtime\r\n             \"tools\": _tools_supported(self),    # can this slot drive an agent loop?\r\n             \"prewarmed\": self.prewarmed,        # did the --prewarm prefill succeed\r\n             \"last_ttft_ms\": (round(self.last_ttft_ms)\r\n@@ -1471,6 +1533,202 @@ class DeviceSlot:\r\n         }\r\n \r\n \r\n+# ---------------------------------------------------------------------------\r\n+# Optimum-intel slot ÔÇö python-runtime backend for architectures GenAI can't run\r\n+# ---------------------------------------------------------------------------\r\n+\r\n+_HF_PENALTY_NOTED = [False]\r\n+\r\n+\r\n+def _hf_gen_kwargs(gen):\r\n+    \"\"\"Translate the routes' ovg.GenerationConfig into transformers generate\r\n+    kwargs. The routes keep building GenAI configs (no churn there); the\r\n+    optimum backend translates at the edge.\"\"\"\r\n+    kw = dict(max_new_tokens=gen.max_new_tokens, do_sample=bool(gen.do_sample),\r\n+              repetition_penalty=gen.repetition_penalty)\r\n+    if gen.do_sample:\r\n+        # Greedy is do_sample=False alone ÔÇö the routes' top_k=1 is a GenAI-ism.\r\n+        kw.update(temperature=gen.temperature, top_p=gen.top_p, top_k=int(gen.top_k))\r\n+    if any(getattr(gen, a, 0) for a in (\"frequency_penalty\", \"presence_penalty\")):\r\n+        if not _HF_PENALTY_NOTED[0]:\r\n+            print(\"  [optimum] frequency/presence penalties are not supported by \"\r\n+                  \"transformers generate ÔÇö ignored (repetition_penalty still applies)\",\r\n+                  flush=True)\r\n+            _HF_PENALTY_NOTED[0] = True\r\n+    return kw\r\n+\r\n+\r\n+class OptimumSlot(DeviceSlot):\r\n+    \"\"\"One model served through optimum-intel's python runtime instead of an\r\n+    openvino_genai pipeline ÔÇö for the NEEDS_OPTIMUM architectures GenAI can't\r\n+    run: muse_glimmer's language model takes inputs_embeds (no LLMPipeline\r\n+    path, and VLMPipeline lacks the arch); nemotron_h is hybrid Mamba2+MoE.\r\n+\r\n+    TEXT-ONLY for now: model_type reports \"llm\" even for a VLM-shaped export\r\n+    like Muse Glimmer, so the routes reject images with a clean 400 and hand\r\n+    us role-structured messages (the VLM paths flatten roles away). No prefix\r\n+    cache (that's a GenAI CB-scheduler feature) ÔÇö prewarm and the KV-pool\r\n+    preflight are gated off via supports_prefix_cache.\r\n+    \"\"\"\r\n+\r\n+    backend = \"optimum\"\r\n+\r\n+    def __init__(self, device_name, device_id=None):\r\n+        super().__init__(device_name, device_id)\r\n+        self.supports_prefix_cache = False\r\n+        self.model = None\r\n+        self.tokenizer = None\r\n+\r\n+    def _lazy_import(self):\r\n+        \"\"\"Import the heavy stack at load time (soundfile pattern): plain\r\n+        installs don't carry optimum/transformers, and GenAI-only serving\r\n+        must not pay the torch import.\"\"\"\r\n+        try:\r\n+            import transformers  # noqa: F401\r\n+            import optimum.intel  # noqa: F401\r\n+        except ImportError as e:\r\n+            raise RuntimeError(\r\n+                f\"{self.model_name} needs the optimum-intel python backend, \"\r\n+                f\"but it is not installed in this python ({e}). Serve from the \"\r\n+                f\"model-lab venv instead (see README: scripts/glimmer-export \"\r\n+                f\"builds it; one-time 'pip install flask openvino-genai').\"\r\n+            )\r\n+        # transformers 5.16-dev materializes checkpoint shards in a 4-worker\r\n+        # thread pool with no env knob; parallel mmap copies die with a native\r\n+        # access violation (0xC0000005) on 32 GB machines. Serialize ÔÇö same\r\n+        # workaround as scripts/glimmer-export/run-export.py.\r\n+        import transformers.core_model_loading as _cml\r\n+        _cml.GLOBAL_WORKERS = 1\r\n+\r\n+    def load(self, model_dir):\r\n+        self.status = \"loading\"\r\n+        self.model_dir = model_dir\r\n+        self.model_name = model_display_name(model_dir)\r\n+        self.model_type = \"llm\"  # text-only phase, even when the export is VLM-shaped\r\n+        print(f\"  [{self.device_name}] Detected: LLM ({self.model_name}, \"\r\n+              f\"optimum backend)\")\r\n+        integrity_err = _verify_weights_integrity(model_dir)\r\n+        if integrity_err:\r\n+            raise RuntimeError(integrity_err)\r\n+        self._preflight_memory(vlm=False)\r\n+        self._lazy_import()\r\n+        print(f\"  [{self.device_name}] Loading (optimum-intel runtime)...\",\r\n+              flush=True)\r\n+        from optimum.intel import OVModelForCausalLM, OVModelForVisualCausalLM\r\n+        from transformers import AutoTokenizer\r\n+        # Structural pick: a VLM-shaped export (Glimmer) must go through the\r\n+        # visual class even for text-only generate; nemotron_h is a plain LM.\r\n+        cls = OVModelForVisualCausalLM if is_vlm(model_dir) else OVModelForCausalLM\r\n+        try:\r\n+            self.model = cls.from_pretrained(model_dir, device=self.device_id)\r\n+        except KeyError as e:\r\n+            raise RuntimeError(\r\n+                f\"transformers {__import__('transformers').__version__} does not \"\r\n+                f\"know this architecture ({e}) ÔÇö the model-lab venv carries \"\r\n+                f\"transformers from git main, which does.\")\r\n+        self.tokenizer = AutoTokenizer.from_pretrained(model_dir)\r\n+        self.pipe = self.model  # inherited ensure_loaded/unload key on .pipe\r\n+\r\n+    def _stopping_criteria(self):\r\n+        from transformers import StoppingCriteria, StoppingCriteriaList\r\n+\r\n+        slot = self\r\n+\r\n+        class _CancelStop(StoppingCriteria):\r\n+            def __call__(self, input_ids, scores, **kwargs):\r\n+                return slot._cancel.is_set()\r\n+\r\n+        return StoppingCriteriaList([_CancelStop()])\r\n+\r\n+    def _generate_unlocked(self, raw_messages, hf_kwargs, streamer=None):\r\n+        \"\"\"The bare generate call, no locking ÔÇö exists because ensure_loaded()\r\n+        calls warmup() while HOLDING self.lock (non-reentrant), mirroring how\r\n+        DeviceSlot.warmup talks to the pipeline directly.\"\"\"\r\n+        inputs = self.tokenizer.apply_chat_template(\r\n+            raw_messages, add_generation_prompt=True,\r\n+            return_tensors=\"pt\", return_dict=True)\r\n+        self.model.generate(\r\n+            **inputs, streamer=streamer,\r\n+            stopping_criteria=self._stopping_criteria(),\r\n+            pad_token_id=self.tokenizer.eos_token_id, **hf_kwargs)\r\n+\r\n+    def warmup(self):\r\n+        self.status = \"warming_up\"\r\n+        print(f\"  [{self.device_name}] Warmup...\", flush=True)\r\n+        t0 = time.perf_counter()\r\n+        self._generate_unlocked([{\"role\": \"user\", \"content\": \"Hi\"}],\r\n+                                dict(max_new_tokens=5, do_sample=False))\r\n+        print(f\"  [{self.device_name}] Warmup done \"\r\n+              f\"({time.perf_counter() - t0:.1f}s)\", flush=True)\r\n+        self.status = \"ready\"\r\n+        self.last_used = time.time()\r\n+\r\n+    def stream_tokens(self, raw_messages, gen, heartbeat, tag=\"\"):\r\n+        \"\"\"Same contract as DeviceSlot.stream_tokens, over TextIteratorStreamer.\"\"\"\r\n+        from transformers import TextIteratorStreamer\r\n+\r\n+        streamer = TextIteratorStreamer(\r\n+            self.tokenizer, skip_prompt=True, skip_special_tokens=True,\r\n+            timeout=heartbeat)  # None ÔåÆ block forever (non-stream join)\r\n+        self._stream_error = None\r\n+\r\n+        def _generate():\r\n+            try:\r\n+                with self.lock:\r\n+                    self._cancel.clear()\r\n+                    self._generate_unlocked(raw_messages, _hf_gen_kwargs(gen),\r\n+                                            streamer=streamer)\r\n+                    self.last_used = time.time()\r\n+            except Exception as e:\r\n+                self._stream_error = e\r\n+                print(f\"{datetime.now():%H:%M:%S} !! [{self.device_name}] \"\r\n+                      f\"{tag}generate error: {e}\", flush=True)\r\n+                streamer.end()  # unblock the consumer even on pre-generate failure\r\n+\r\n+        t = threading.Thread(target=_generate, daemon=True)\r\n+        t.start()\r\n+\r\n+        it = iter(streamer)\r\n+        while True:\r\n+            try:\r\n+                chunk = next(it)\r\n+            except Empty:  # TextIteratorStreamer raises queue.Empty on timeout\r\n+                if not t.is_alive():\r\n+                    return\r\n+                yield None  # heartbeat marker\r\n+                continue\r\n+            except StopIteration:\r\n+                return\r\n+            if chunk:\r\n+                yield chunk\r\n+\r\n+    def generate_llm(self, raw_messages, gen):\r\n+        \"\"\"Non-streaming = joined stream: one code path, wall-clock TTFT\r\n+        (extract_perf has nothing to read on this backend).\"\"\"\r\n+        t0 = time.perf_counter()\r\n+        chunks = []\r\n+        for chunk in self.stream_tokens(raw_messages, gen, heartbeat=None):\r\n+            if not chunks:\r\n+                self.last_ttft_ms = (time.perf_counter() - t0) * 1000\r\n+            chunks.append(chunk)\r\n+        if self._stream_error is not None:\r\n+            raise self._stream_error\r\n+        return \"\".join(chunks).strip()\r\n+\r\n+    def generate_vlm(self, text_prompt, images, gen):\r\n+        raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\r\n+\r\n+    def stream_vlm(self, text_prompt, images, gen, completion_id, created, t0):\r\n+        raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\r\n+\r\n+    def unload(self):\r\n+        if self.pipe is None:\r\n+            return\r\n+        self.model = None\r\n+        self.tokenizer = None\r\n+        super().unload()\r\n+\r\n+\r\n # ---------------------------------------------------------------------------\r\n # Whisper (speech-to-text) slot\r\n # ---------------------------------------------------------------------------\r\n@@ -1819,7 +2077,10 @@ def _prewarm_slot(slot):\r\n     cache hit. Only meaningful on a GPU/CPU LLM slot with prefix caching on.\r\n     \"\"\"\r\n     if not (PREWARM_FILE and PROMPT_CACHE and slot.model_type == \"llm\"\r\n-            and slot.device_name in (\"GPU\", \"CPU\")):\r\n+            and slot.device_name in (\"GPU\", \"CPU\")\r\n+            and getattr(slot, \"supports_prefix_cache\", False)):\r\n+        # OptimumSlot has no prefix cache ÔÇö a prewarm prefill would burn a\r\n+        # full 30B-scale prefill at startup for nothing.\r\n         return\r\n     if not os.path.isfile(PREWARM_FILE):\r\n         return\r\n@@ -2399,41 +2660,14 @@ def ollama_chat():\r\n \r\n \r\n def _ollama_stream_chat(slot, raw_messages, gen, t0):\r\n-    \"\"\"Ollama streaming: newline-delimited JSON (not SSE).\"\"\"\r\n-    history = ovg.ChatHistory()\r\n-    for msg in raw_messages:\r\n-        history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n-\r\n-    token_queue = Queue()\r\n+    \"\"\"Ollama streaming: newline-delimited JSON (not SSE). Protocol layer over\r\n+    slot.stream_tokens() ÔÇö a None marker after 120 s of silence aborts the\r\n+    stream, preserving this path's historical no-token timeout.\"\"\"\r\n     token_count = 0\r\n \r\n-    def streamer_callback(token):\r\n-        if slot._cancel.is_set():\r\n-            return True\r\n-        token_queue.put(token)\r\n-        return False\r\n-\r\n-    def _generate():\r\n-        try:\r\n-            with slot.lock:\r\n-                slot._cancel.clear()\r\n-                slot.pipe.generate(history, gen, streamer_callback)\r\n-                slot.last_used = time.time()\r\n-        except Exception as e:\r\n-            print(f\"{datetime.now():%H:%M:%S} !! [{slot.device_name}] [Ollama] \"\r\n-                  f\"generate error: {explain_genai_error(e)}\", flush=True)\r\n-        finally:\r\n-            token_queue.put(None)\r\n-\r\n-    t = threading.Thread(target=_generate, daemon=True)\r\n-    t.start()\r\n-\r\n     try:\r\n-        while True:\r\n-            try:\r\n-                token = token_queue.get(timeout=120)\r\n-            except Empty:\r\n-                break\r\n+        for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\r\n+                                        tag=\"[Ollama] \"):\r\n             if token is None:\r\n                 break\r\n             if token_count == 0:\r\n@@ -2559,41 +2793,13 @@ def ollama_generate():\r\n \r\n \r\n def _ollama_stream_generate(slot, raw_messages, gen, t0):\r\n-    \"\"\"Ollama /api/generate streaming.\"\"\"\r\n-    history = ovg.ChatHistory()\r\n-    for msg in raw_messages:\r\n-        history.append({\"role\": msg[\"role\"], \"content\": msg[\"content\"]})\r\n-\r\n-    token_queue = Queue()\r\n+    \"\"\"Ollama /api/generate streaming. Protocol layer over slot.stream_tokens();\r\n+    None after 120 s of silence aborts (historical behavior, no TTFT here).\"\"\"\r\n     token_count = 0\r\n \r\n-    def streamer_callback(token):\r\n-        if slot._cancel.is_set():\r\n-            return True\r\n-        token_queue.put(token)\r\n-        return False\r\n-\r\n-    def _generate():\r\n-        try:\r\n-            with slot.lock:\r\n-                slot._cancel.clear()\r\n-                slot.pipe.generate(history, gen, streamer_callback)\r\n-                slot.last_used = time.time()\r\n-        except Exception as e:\r\n-            print(f\"{datetime.now():%H:%M:%S} !! [{slot.device_name}] [Ollama] \"\r\n-                  f\"generate error: {explain_genai_error(e)}\", flush=True)\r\n-        finally:\r\n-            token_queue.put(None)\r\n-\r\n-    t = threading.Thread(target=_generate, daemon=True)\r\n-    t.start()\r\n-\r\n     try:\r\n-        while True:\r\n-            try:\r\n-                token = token_queue.get(timeout=120)\r\n-            except Empty:\r\n-                break\r\n+        for token in slot.stream_tokens(raw_messages, gen, heartbeat=120,\r\n+                                        tag=\"[Ollama] \"):\r\n             if token is None:\r\n                 break\r\n             token_count += 1\r\n@@ -2746,6 +2952,9 @@ def _idle_watchdog(slots, idle_timeout, check_interval=30):\r\n         for slot in slots:\r\n             if not slot or slot.status != \"ready\":\r\n                 continue\r\n+            # WhisperSlot has no last_used/unload ÔÇö never idle-unloaded\r\n+            if getattr(slot, \"last_used\", None) is None:\r\n+                continue\r\n             if now - slot.last_used < idle_timeout:\r\n                 continue\r\n             # Try non-blocking lock acquire ÔÇö skip if a request is in progress\r\n\r\n\r\n",
+              "exit": 0,
+              "truncated": true,
+              "outputPath": "C:\\Users\\<user>\\.local\\share\\opencode\\tool-output\\tool_21a8bf692001grFcH24ZX9UdSb"
+            },
+            "title": "git show e1702f4449e63317533c48bf0265da0012eaf463 -- nollama.py | Out-String | Select-String -Pattern \"NEEDS_OPTIMUM.*=\"",
+            "time": {
+              "start": 1795741709567,
+              "end": 1795741710000
+            }
+          },
+          "id": "prt_21a8bf4fb0014FzuGSzHTQcAld",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8beb86001Nsmr0BGcZjOykT"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-finish",
+          "tokens": {
+            "total": 14781,
+            "input": 14683,
+            "output": 98,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a8bf87f001DX9lX02ZGHBIaM",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8beb86001Nsmr0BGcZjOykT"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a8af02e001tmC0dI1ici6r0G",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 18107,
+          "input": 17754,
+          "output": 353,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "Qwen3-Coder-30B-A3B-Instruct@GPU",
+        "providerID": "sub",
+        "time": {
+          "created": 1795741710815,
+          "completed": 1795741724427
+        },
+        "finish": "stop",
+        "id": "msg_21a8bf9df0011dAOxePOuyfpSg",
+        "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0"
+      },
+      "parts": [
+        {
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-start",
+          "id": "prt_21a8bfad3001BAlKBnh04nDinj",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bf9df0011dAOxePOuyfpSg"
+        },
+        {
+          "type": "text",
+          "text": "Based on my investigation, I've identified the commit that first introduced the `NEEDS_OPTIMUM` set in `nollama.py`. Here are the requested details:\n\n1. **Short commit hash:** e1702f4449e63317533c48bf0265da0012eaf463\n2. **Commit date:** Thu Aug 13 08:54:49 2026 +0200\n3. **Commit subject line:** Steps 0-3: stream_tokens seam, backend detection, OptimumSlot class\n4. **Matching line(s) from the diff showing the NEEDS_OPTIMUM set being introduced:**\n\nLooking at the git history and content, I can see that the `NEEDS_OPTIMUM` set was first defined in the commit `e1702f4449e63317533c48bf0265da0012eaf463` as:\n```\nNEEDS_OPTIMUM = {\"muse_glimmer\", \"nemotron_h\"}\n```\n\nThis was part of the introduction of the OptimumSlot class and backend detection functionality in the nollama.py file. The commit message indicates this was part of \"Steps 0-3: stream_tokens seam, backend detection, OptimumSlot class\" and mentions \"NEEDS_OPTIMUM detection (muse_glimmer, nemotron_h) + Backend line in --scan + backend field in /health\".\n\nThe set definition appears to be the first occurrence of this specific data structure in the repository's history.",
+          "time": {
+            "start": 1795741717735,
+            "end": 1795741723930
+          },
+          "id": "prt_21a8c14e7001SV2pcpDgyts3IK",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bf9df0011dAOxePOuyfpSg"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "6175d4b19c26a01f1b67be1defe80541d3de640d",
+          "type": "step-finish",
+          "tokens": {
+            "total": 18107,
+            "input": 17754,
+            "output": 353,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a8c2e22001MXaSVPsHa7d5t0",
+          "sessionID": "ses_de5750fd7ffe1qihBHUY6xjEl0",
+          "messageID": "msg_21a8bf9df0011dAOxePOuyfpSg"
+        }
+      ]
+    }
+  ]
+}

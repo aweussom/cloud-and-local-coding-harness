@@ -1,0 +1,512 @@
+{
+  "info": {
+    "id": "ses_de6034513ffekQUyXSH122oaz5",
+    "slug": "hidden-meadow",
+    "projectID": "04f30210bd814334c259957836f6ff91d3e8a943",
+    "directory": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+    "path": "",
+    "parentID": "ses_de604580dffejwY3ryzVlD2rrC",
+    "title": "Find optimum backend routing (@explore subagent)",
+    "agent": "explore",
+    "model": {
+      "id": "qwen3.8:27b",
+      "providerID": "sub",
+      "variant": "default"
+    },
+    "version": "1.18.30",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 25821,
+      "output": 1744,
+      "reasoning": 0,
+      "cache": {
+        "read": 25764,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "todowrite",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "task",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1795732323052,
+      "updated": 1795732344599
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1795732323059
+        },
+        "agent": "explore",
+        "model": {
+          "providerID": "sub",
+          "modelID": "qwen3.8:27b"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_219fcbaf2001vKr2DB2TMTTyek",
+        "sessionID": "ses_de6034513ffekQUyXSH122oaz5"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "In the repo at C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe, the file nollama.py (a Flask LLM/VLM server) has a `--backend` flag that routes some models to the optimum-intel Python runtime instead of openvino_genai. Research (read-only, do NOT edit anything) and report:\n\n1. Which model architectures (e.g. LFM2, phi-3, mistral, etc.) are forced onto the optimum backend — look for architecture-name string matches, `--backend` handling, `optimum` imports, and any comment/docstring about which models need the optimum runtime.\n2. The exact code location(s) of that decision: file and line numbers (nollama.py:LINE and any other files, e.g. docs/dev/runtime-stacks.md if it corroborates).\n\nThoroughness: medium. Return the architecture names, the file:line references, and a one-line description of how the decision is made (e.g. flag set by caller vs. auto-detected from config.json).",
+          "id": "prt_219fcbaf60010u7fbrl9wtN9r0",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fcbaf2001vKr2DB2TMTTyek"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_219fcbaf2001vKr2DB2TMTTyek",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 9677,
+          "input": 9533,
+          "output": 144,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795732323074,
+          "completed": 1795732327751
+        },
+        "finish": "tool-calls",
+        "id": "msg_219fcbb02001KwQoD6eVaBvjqD",
+        "sessionID": "ses_de6034513ffekQUyXSH122oaz5"
+      },
+      "parts": [
+        {
+          "snapshot": "453a6d6bcce19d2e8a0695c341137bba6385e5b4",
+          "type": "step-start",
+          "id": "prt_219fcc7d80015R7BbJe7TE0ccx",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fcbb02001KwQoD6eVaBvjqD"
+        },
+        {
+          "type": "reasoning",
+          "text": "I'll investigate this. Let me take a look at the repository.",
+          "time": {
+            "start": 1795732326362,
+            "end": 1795732326825
+          },
+          "id": "prt_219fcc7da001C7nrfcF9hL55lT",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fcbb02001KwQoD6eVaBvjqD"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_zbo6ct75",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "optimum",
+              "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+              "include": "*.py"
+            },
+            "output": "Found 77 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 142: # Mamba2+MoE with no GenAI path. Served through optimum-intel's python\n\n  Line 148: # GenAI nightly, B60 2026-08-18, ~14 tok/s vs 8-11 on optimum). If an\n\n  Line 150: # --backend optimum still forces the python runtime for any model.\n\n  Line 154: def needs_optimum(model_dir):\n\n  Line 155:     \"\"\"True when this model must run on the optimum-intel python backend.\n\n  Line 634: # load (optimum-intel defaults CACHE_DIR to <model>/model_cache). The .blob\n\n  Line 1143:     plus the OpenVINO / optimum-intel / transformers versions that built it.\n\n  Line 1242:     optimum-intel pins the attention implementation only for models in\n\n  Line 1357:     if needs_optimum(model_dir):\n\n  Line 1358:         kind += \", served text-only via optimum backend\"\n\n  Line 1365:         \"backend\": \"optimum-intel (python runtime)\" if needs_optimum(model_dir)\n\n  Line 1378:         \"optimum_intel_version\": rt.get(\"optimum/optimum_intel_version\"),\n\n  Line 1379:         \"transformers_version\": rt.get(\"optimum/transformers_version\"),\n\n  Line 1463:             if importlib.util.find_spec(\"optimum\") is None:\n\n  Line 1487:             f\"optimum-intel {info['optimum_intel_version']}\" if info[\"optimum_intel_version\"] else None,\n\n  Line 1662:         # GPU plugin limitation, not a loading conflict: some optimum-exported\n\n  Line 3421:             \"backend\": self.backend,            # genai or optimum runtime\n\n  Line 3898:     optimum backend translates at the edge.\"\"\"\n\n  Line 3906:             print(\"  [optimum] frequency/presence penalties are not supported by \"\n\n  Line 3914:     \"\"\"One model served through optimum-intel's python runtime instead of an\n\n  Line 3917:     --backend optimum. Muse Glimmer lived here until Intel's VLM-shaped\n\n  Line 3928:     backend = \"optimum\"\n\n  Line 3937:         DeviceSlot (the optimum backend has no NPU path, so it is unused).\n\n  Line 3946:         installs don't carry optimum/transformers, and GenAI-only serving\n\n  Line 3950:             import optimum.intel  # noqa: F401\n\n  Line 3953:                 f\"{self.model_name} needs the optimum-intel python backend, \"\n\n  Line 3966:         \"\"\"Load through optimum-intel: integrity check, GPU-corruption warning\n\n  Line 3977:               f\"optimum backend)\")\n\n  Line 4007:                 print(f\"  [GPU] NOTE: the optimum backend on GPU corrupted \"\n\n  Line 4013:                 print(f\"  [GPU] WARNING: the optimum backend on GPU produces \"\n\n  Line 4020:         print(f\"  [{self.device_name}] Loading (optimum-intel runtime)...\",\n\n  Line 4022:         from optimum.intel import OVModelForCausalLM, OVModelForVisualCausalLM\n\n  Line 4195:         raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\n\n  Line 4200:         raise RuntimeError(\"vision path not enabled on the optimum backend yet\")\n\n  Line 6826:     p.add_argument(\"--backend\", choices=(\"auto\", \"genai\", \"optimum\"),\n\n  Line 6829:                         \"(genai), optimum-intel python runtime (optimum), or \"\n\n  Line 6830:                         \"pick per model (auto — optimum only for architectures \"\n\n  Line 6994:     # NEEDS_OPTIMUM architectures (or --backend optimum) go through the\n\n  Line 6995:     # optimum-intel python runtime instead.\n\n  Line 6999:         if args.backend == \"optimum\":\n\n  Line 7001:         return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n\n  Line 7011:         missing = [m for m in (\"optimum\", \"transformers\")\n\n  Line 7014:             print(f\"ERROR: this model needs the optimum-intel backend, but \"\n\n  Line 7023:             print(\"ERROR: this model runs on the optimum-intel backend, which \"\n\n  Line 7028:         print(f\"  [auto] optimum-backend model — using {device} (NPU has no \"\n\n  Line 7029:               f\"optimum path)\", flush=True)\n\n  Line 7165:             print(f\"  Prewarm: inert on the optimum backend (no prefix cache); \"\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\device-divergence-genai.py:\n  Line 3: Companion to device-divergence.py, which drives the optimum backend. That\n\n  Line 5: incompatible with optimum-intel in two separate places, and BOTH bite before\n\n  Line 22: here, that is evidence about the plugin, not proof about the optimum path.\n\n  Line 27: Use venv-nightly (OpenVINO 2026.4 nightly + genai), not venv-optimum*.\n\n  Line 170:     print(\"   If Glimmer still diverges at ~40 under the optimum path, that\")\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\device-divergence.py:\n  Line 15:   .\\venv-optimum-nightly\\Scripts\\python.exe scripts\\device-divergence.py\n\n  Line 16:   .\\venv-optimum-nightly\\Scripts\\python.exe scripts\\device-divergence.py ~\\models\\Muse-Glimmer-30B-int4-ov\n\n  Line 54:     optimum_ver = _v(\"optimum-intel\")\n\n  Line 56:     optimum_ver = \"unknown\"\n\n  Line 63:     from optimum.intel import OVModelForVisualCausalLM as OVModel\n\n  Line 65:     from optimum.intel import OVModelForCausalLM as OVModel\n\n  Line 70: print(f\"optimum-intel  {optimum_ver}\")\n\n  Line 94:     # OVModelForCausalLM does not implement it — so the TEXT-ONLY optimum path\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\export-embed-onnx.py:\n  Line 4: optimum-intel refuses. nomic-embed-text-v1.5 is `nomic_bert`, which is not a\n\n  Line 5: registered export target, so `optimum-cli export openvino` fails outright --\n\n  Line 8: the route around optimum is a download and two conversions.\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\glimmer-37419-repro.py:\n  Line 6:   - prints the OpenVINO / transformers / optimum-intel versions, because\n\n  Line 12:   .\\venv-optimum-nightly\\Scripts\\python.exe glimmer-37419-repro.py\n\n  Line 13:   .\\venv-optimum\\Scripts\\python.exe glimmer-37419-repro.py        # 2026.3 control\n\n  Line 23: from optimum.intel import OVModelForVisualCausalLM\n\n  Line 28:     optimum_ver = _v(\"optimum-intel\")\n\n  Line 30:     optimum_ver = \"unknown\"\n\n  Line 35: print(f\"optimum-intel  {optimum_ver}\")\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\glimmer-export\\run-export.py:\n  Line 1: \"\"\"Invoke optimum-cli's parser directly (AV blocks pip's .exe launcher stubs).\n\n  Line 4: Recipe: optimum-intel PR #1924 (Muse Glimmer int4).\n\n  Line 10:     \"optimum-cli\", \"export\", \"openvino\",\n\n  Line 26: from optimum.commands.optimum_cli import main\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\model_watch.py:\n  Line 9:                   on optimum-intel nemotron_h support, PR #1789).\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\moe-fold-probe.py:\n  Line 6: Why: Nemotron 3.5 Lightning's int4 IR from optimum-intel#2085 (15.9 GB) took\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\scripts\\nemotron-bench.py:\n  Line 7: Why: optimum-intel#2085 brings NemotronH (Nemotron 3 Nano, 3.5 Lightning) to\n",
+            "metadata": {
+              "matches": 77,
+              "truncated": false
+            },
+            "title": "optimum",
+            "time": {
+              "start": 1795732326832,
+              "end": 1795732326875
+            }
+          },
+          "id": "prt_219fcc9ac0010TjVmChnWvQP1S",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fcbb02001KwQoD6eVaBvjqD"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_xlyw4v9t",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "--backend|backend",
+              "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py"
+            },
+            "output": "Found 100 matches (more matches available)\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\benchmark.py:\n  Line 2: \"\"\"NoLlama benchmark — compare workloads across devices and backends.\n\n  Line 13:     # Ollama backend (e.g. RTX 5090):\n\n  Line 14:     python benchmark.py --backend ollama --model qwen3:8b --label rtx5090\n\n  Line 17:     #   1. ollama:    benchmark.py --backend ollama --model qwen3:8b --label rtx5090\n\n  Line 65:     summing both gives apples-to-apples decode throughput across backends.\n\n  Line 181:     In: the /health payload, or None on the Ollama backend. Out: a dict;\n\n  Line 199:         name: {k: info.get(k) for k in (\"model\", \"type\", \"device\", \"backend\", \"kv_pool_gb\")}\n\n  Line 253:             # both times. Comparing a sampled backend against a greedy one and\n\n  Line 547:     parser.add_argument(\"--backend\", choices=[\"nollama\", \"ollama\"], default=\"nollama\",\n\n  Line 555:                         help=\"Model name to test (required for --backend ollama, \"\n\n  Line 559:                              \"Defaults to backend name.\")\n\n  Line 584:     # Default URL per backend\n\n  Line 586:         args.url = \"http://127.0.0.1:11434\" if args.backend == \"ollama\" \\\n\n  Line 589:         args.label = \"long\" if args.long else args.backend\n\n  Line 595:     if args.backend == \"ollama\":\n\n  Line 597:             print(\"ERROR: --model required for --backend ollama (e.g. --model qwen3:8b)\")\n\n  Line 600:             print(\"ERROR: --vlm-only not supported for ollama backend\")\n\n  Line 633:     print(f\"Connecting to {args.url} ({args.backend})...\")\n\n  Line 639:     if args.backend == \"ollama\":\n\n  Line 795:             \"backend\": args.backend,\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-lfm25-24b-285k-cpu.json:\n  Line 180:       \"text\": \"A reverse proxy routes client requests to backend servers and returns the responses. ###END\",\n\n  Line 252:       \"text\": \"A reverse proxy forwards client requests to backend servers and returns the responses to the client. ###END\",\n\n  Line 288:       \"text\": \"A reverse proxy forwards incoming client requests to backend servers, distributing load and enhancing security ###END\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\CLAUDE.md:\n  Line 41:   runtime (`--backend`). → `docs/dev/runtime-stacks.md`\n\n  Line 76: | `docs/dev/runtime-stacks.md` | installs, dependency pins, which venv runs what, genai vs optimum backend |\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-lfm25-24b-b60-gpu-cal8k.json:\n  Line 33:         \"backend\": \"genai\",\n\n  Line 81:         \"A reverse proxy forwards client requests to backend servers, providing caching, security, and load balancing. ###END\",\n\n  Line 82:         \"A reverse proxy forwards client requests to backend servers, providing caching, security, and load balancing. ###END\"\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-lfm25-24b-b60-gpu-v2.json:\n  Line 210:       \"text\": \"A reverse proxy forwards client requests to backend servers, often handling load balancing, caching, and security services ###END\",\n\n  Line 252:       \"text\": \"A reverse proxy forwards client requests to backend servers for load balancing, caching, and security, and the project access code is GRAVLAKS-4417. ###END\",\n\n  Line 294:       \"text\": \"A reverse proxy forwards client requests to backend servers, and the project access code is GRAVLAKS-4417, with the lead engineer based in Verdal ###END\",\n\n  Line 336:       \"text\": \"A reverse proxy intercepts client requests and routes them to appropriate backend services, providing load balancing, caching, and security.\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-lfm25-24b-b60-gpu-v4.json:\n  Line 33:         \"backend\": \"genai\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\DOCKER-INSTALL.md:\n  Line 555: So it is not the container, not NoLlama, not the CB backend, not the\n\n  Line 659:   costs the `--backend optimum` path inside the image; documented\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\brain\\next\\1-now\\033-2h-does-the-optimum-backend-still-serve-anything.md:\n  Line 1: # N-033 — The optimum backend serves no model we ship. Keep it or cut it?\n\n  Line 6: `OptimumSlot` is ~300 lines — the second serving backend, with its own venv, its\n\n  Line 15: - `--backend optimum` as a manual escape hatch, which nothing in the docs asks a\n\n  Line 24: this backend stops being dead and becomes the thing that gets us\n\n  Line 28: - [ ] try an export in `venv-optimum` and serve it with `--backend optimum`\n\n  Line 38: whole point of the backend is that it runs what GenAI cannot, and the question\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-lfm25-24b-b60-gpu-v5.json:\n  Line 33:         \"backend\": \"genai\",\n\n  Line 81:         \"A reverse proxy forwards client requests to backend servers, providing caching, security, and load balancing. ###END\",\n\n  Line 82:         \"A reverse proxy forwards client requests to backend servers, providing caching, security, and load balancing. ###END\"\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-lfm25-24b-b60-gpu-v6-s1.json:\n  Line 33:         \"backend\": \"genai\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\brain\\proposed\\2026-05-26-claude-code-cli-as-an-ollama-backend.md:\n  Line 1: # Spinoff: the Claude Code CLI as an Ollama backend\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-lfm25-24b-b60-gpu-v6-s2.json:\n  Line 33:         \"backend\": \"genai\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-lfm25-24b-b60-gpu-v6-s3.json:\n  Line 33:         \"backend\": \"genai\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-lfm25-24b-b60-gpu.json:\n  Line 180:       \"text\": \"A reverse proxy forwards client requests to backend servers, often handling load balancing, caching, and security services ###END\",\n\n  Line 288:       \"text\": \"A reverse proxy intercepts and routes client requests to backend services while providing load balancing and caching, and the project access code is GRAVLAKS-4417 with the lead engineer based in Verdal. ###END\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\brain\\todo\\2-soon\\013-2h-whisper-pre-exported-models.md:\n  Line 26: Measure (extend `benchmark.py --backend whisper`?):\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\brain\\todo\\3-someday\\024-2h-load-gguf-directly.md:\n  Line 14: - [ ] does prefix caching survive? If the CB backend refuses a GGUF-backed\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\brain\\todo\\2-soon\\018-1h-ollama-head-to-head-with-the-temperature-pin.md:\n  Line 20: Related and already correct: the llama.cpp OpenVINO-backend comparison added to\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-phi35-mini-b60-gpu.json:\n  Line 33:         \"backend\": \"genai\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\brain\\todo\\2-soon\\017-1h-pin-transformers-for-the-optimum-backend.md:\n  Line 1: # T-017 — `transformers` main breaks the optimum backend's text-only path\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-qwen3-8b-b60-gpu-v3.json:\n  Line 33:         \"backend\": \"genai\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-qwen3-8b-b60-gpu.json:\n  Line 90:       \"text\": \"A reverse proxy is a server that intermediates between clients and backend servers, forwarding requests and responses to improve performance, security, and scalability.  \\n###END\",\n\n  Line 135:       \"text\": \"A reverse proxy acts as an intermediary server that receives client requests, forwards them to the appropriate backend server, and returns the response to the client, often providing benefits like load balancing, security, or caching.  \\n###END\",\n\n  Line 180:       \"text\": \"A reverse proxy is a server that receives client requests, forwards them to the appropriate backend server, and can enhance security, load balance traffic, or cache responses.  \\n###END\",\n\n  Line 225:       \"text\": \"A reverse proxy acts as an intermediary server that receives client requests, forwards them to the appropriate backend server, and returns the response to the client, often used for load balancing, security, or caching. ###END\",\n\n  Line 270:       \"text\": \"A reverse proxy is a server that receives client requests and forwards them to the appropriate backend server, often used to improve performance, security, and manage traffic distribution. ###END\",\n\n  Line 315:       \"text\": \"A reverse proxy is a server that receives client requests, forwards them to the appropriate backend server, and returns the response, often providing additional features like load balancing, security, or caching. ###END\",\n\n  Line 360:       \"text\": \"A reverse proxy is a server that receives client requests and forwards them to the appropriate backend server, often used to improve performance, security, and scalability. ###END\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-qwen3-coder-30b-285k-cpu.json:\n  Line 38:         \"backend\": \"genai\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-qwen3-coder-30b-b60-gpu-v2.json:\n  Line 33:         \"backend\": \"genai\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-qwen3-coder-30b-b60-gpu.json:\n  Line 33:         \"backend\": \"genai\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\Dockerfile:\n  Line 41: # choice: the `--backend optimum` path is unavailable here, so the\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\bench\\decay-qwen35-4b-b60-gpu.json:\n  Line 33:         \"backend\": \"genai\",\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\API.md:\n  Line 87:                      caching backend cannot be built and this IR runs on\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\BENCHMARKS.md:\n  Line 4: running NoLlama (or Ollama with `--backend ollama`); it does 1 warmup + N runs\n\n  Line 8: **Cross-backend rows need care.** `benchmark.py` pins `temperature: 0` so both\n\n  Line 163: `benchmark.py --backend vlm` for fresh numbers.\n\n  Line 326: Ollama runs on Intel GPUs through llama.cpp's Vulkan backend. Same Qwen3-8B,\n\n  Line 341: backend. Our side did not regress; the B60 rows match the September llama.cpp\n\n  Line 350: llama.cpp's stateless OpenVINO backend; Vulkan has the normal cache.\n\n  Line 451:   backend, not our Ollama setup. The fix task is the first prompt of every\n\n  Line 499: ### NoLlama vs llama.cpp's OpenVINO backend (Arc Pro B60)\n\n  Line 501: llama.cpp took an **OpenVINO backend upstream** (`-DGGML_OPENVINO=ON`, preview\n\n  Line 540: on the OpenVINO backend is **stateless-only with no context shifting** (their\n\n  Line 543: not raw tokens per second, but being usable as an agent backend on hardware\n\n  Line 552: | llama.cpp, its own CPU backend | **91.5** | **9.74** |\n\n  Line 554: | llama.cpp OpenVINO backend | 60.1 | 4.35 |\n\n  Line 588: | llama.cpp own CPU backend | 87.6 | 91.5 | -4% |\n\n  Line 610:   section is llama.cpp built from source with the OpenVINO backend.\n\n  Line 625: # Ollama (any backend it's running on — CUDA, ROCm, CPU)\n\n  Line 626: python benchmark.py --backend ollama --model qwen3:8b --label rtx5090 --runs 3 --llm-only\n\n  Line 716: `bin\\<backend>` the launcher printed before anything else.\n\n  Line 964:   three times, greedy, so it is the weights, not a backend or sampler.\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\DEVICES.md:\n  Line 16: That path drags CUDA/cuDNN into the stack — it's a developer-backend\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\DIAGRAMS.md:\n  Line 12: | [slot-lifecycle.mmd](slot-lifecycle.mmd) | What happens between startup and \"ready\"? When does a slot get the CB backend vs the plain pipeline, how big is the KV pool, when does prewarm fire, and why doesn't a reload re-warm? |\n\n  Line 13: | [stream-plumbing.mmd](stream-plumbing.mmd) | How do tokens travel from `pipe.generate` to the wire? Who owns cancel, why must the `finally: _cancel.set()` stay in the consumers, and what happens on a client disconnect or a silent backend? |\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\DOCKER.md:\n  Line 137: `--backend optimum`. The image installs serving dependencies only — no\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\machines.md:\n  Line 235: | Bonsai-demo | `C:\\devel\\Bonsai-demo` — PrismML's llama.cpp fork demo, release `prism-b10685`. **Three backends installed side by side**: `bin\\vulkan` (what `setup.ps1` picked on its own), `bin\\cuda` (13.3 build + cudart, added 2026-09-18) and `bin\\cpu`. `start_llama_server.ps1` prefers `bin\\cuda` when present. Its `setup.ps1` is patched on a local branch `fix/nvidia-smi-cuda-umd-version`; `main` there is untouched upstream. **The curated copy is the private fork `aweussom/Bonsai-demo`** (clone on the B60 box at `C:\\devel\\aweussom\\Bonsai-demo`): upstream `main` + the fix + `bench/` with the harness, every result JSON and a README on reproducing the arms, including on a laptop iGPU. Point the 285K checkout's remote at the fork if the two should stop diverging |\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\models.md:\n  Line 113:    The CB backend is built by rewriting `ScaledDotProductAttention` nodes, so\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\moe-offload.md:\n  Line 36: unaffected: the CB backend it uses was verified with sequential requests\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\models.json:\n  Line 160:             \"notes\": \"Best quality. Fits a 24 GB GPU or a 32 GB laptop (~30 tok/s decode on an Arc 140V, 2026-09-23); passed the agent fix task by hand once, not probe-verified as an agent. Verified 2026-08-09 on 285K CPU via CB backend (smoke test). 262k context — holds a whole novel with --cache-size-gb 12.\"\n\n\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\MODELS.md:\n  Line 399: Muse Glimmer graduated off the optimum backend on 2026-08-18. Intel\n\n  Line 422: so the split is the *backend*, not the GPU generation. Budget roughly a\n\n  Line 445: - `--backend optimum` still forces the old path (needs `venv-optimum/`).\n\n  Line 447: ## Brand-new architectures: the optimum backend\n\n\n(Results truncated. Consider using a more specific path or pattern.)",
+            "metadata": {
+              "matches": 100,
+              "truncated": true
+            },
+            "title": "--backend|backend",
+            "time": {
+              "start": 1795732327115,
+              "end": 1795732327404
+            }
+          },
+          "id": "prt_219fccac7001FyisDvtuVnPN88",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fcbb02001KwQoD6eVaBvjqD"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "453a6d6bcce19d2e8a0695c341137bba6385e5b4",
+          "type": "step-finish",
+          "tokens": {
+            "total": 9677,
+            "input": 9533,
+            "output": 144,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_219fccc7b0014iF8Kgb7IQtkFY",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fcbb02001KwQoD6eVaBvjqD"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_219fcbaf2001vKr2DB2TMTTyek",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 16586,
+          "input": 6710,
+          "output": 347,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 9529
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795732327754,
+          "completed": 1795732332823
+        },
+        "finish": "tool-calls",
+        "id": "msg_219fccd4a001b8N29wqhXN7IIT",
+        "sessionID": "ses_de6034513ffekQUyXSH122oaz5"
+      },
+      "parts": [
+        {
+          "snapshot": "453a6d6bcce19d2e8a0695c341137bba6385e5b4",
+          "type": "step-start",
+          "id": "prt_219fcd786001QK5o9YOc3rQu6U",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fccd4a001b8N29wqhXN7IIT"
+        },
+        {
+          "type": "reasoning",
+          "text": "Let me read the important parts: lines 140-200 of nollama.py (the needs_optimum function and the NEEDS_OPTIMUM list), lines 6990-7035 (the routing logic), and docs/MODELS.md around line 399 onwards, as well as docs/dev/runtime-stacks.md.",
+          "time": {
+            "start": 1795732330377,
+            "end": 1795732331267
+          },
+          "id": "prt_219fcd789001NoGFij5f0KPk88",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fccd4a001b8N29wqhXN7IIT"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_gfbiisll",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "offset": 130,
+              "limit": 80
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n130:         arch = cfg.get(\"architectures\", [\"\"])[0].lower()\n131:         model_type = cfg.get(\"model_type\", \"\").lower()\n132:         return any(\n133:             k in arch or k in model_type\n134:             for k in (\"vl\", \"vision\", \"llava\", \"qwen2vl\", \"internvl\", \"minicpm\",\n135:                       \"multimodal\", \"image_text\", \"got_ocr\")\n136:         )\n137:     except Exception:\n138:         return False\n139: \n140: \n141: # Architectures openvino_genai pipelines cannot run — nemotron_h is hybrid\n142: # Mamba2+MoE with no GenAI path. Served through optimum-intel's python\n143: # runtime (OptimumSlot) instead. muse_glimmer left this set on 2026-08-18:\n144: # every Glimmer export in existence (Intel's official one and ours) is\n145: # VLM-shaped, and VLMPipeline feeds its language model from embeddings by\n146: # design — the \"takes inputs_embeds\" problem only ever ruled out\n147: # LLMPipeline. So Glimmer is served as a plain VLM (verified on the 2026.4\n148: # GenAI nightly, B60 2026-08-18, ~14 tok/s vs 8-11 on optimum). If an\n149: # LLM-shaped Glimmer export ever appears, put it back; meanwhile\n150: # --backend optimum still forces the python runtime for any model.\n151: NEEDS_OPTIMUM = {\"nemotron_h\"}\n152: \n153: \n154: def needs_optimum(model_dir):\n155:     \"\"\"True when this model must run on the optimum-intel python backend.\n156: \n157:     Reads the *top-level* model_type deliberately (not _text_config): for a\n158:     VLM-shaped export, the top-level type is the one that names the\n159:     architecture GenAI would have to support.\n160:     \"\"\"\n161:     try:\n162:         with open(os.path.join(model_dir, \"config.json\")) as f:\n163:             return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\n164:     except Exception:\n165:         return False\n166: \n167: \n168: # Model families that compile cleanly, decode at full speed, and return wrong\n169: # tokens anyway — on one NPU generation only. Keyed by config.json model_type,\n170: # valued by the DEVICE_ARCHITECTURE strings where that was measured.\n171: #\n172: # [OBSERVED 2026-09-01] LFM2 350M and 1.2B int4-cw emit byte-identical word\n173: # salad on NPU 4 (arch 4000, Lunar Lake 258V) with NPU drivers 32.0.100.4778\n174: # and .5540, OpenVINO 2026.3.0 / 2026.3.1 / 2026.5-nightly, the plugin and the\n175: # driver compiler alike, and Intel's own LFM2.5-350M export — while the same\n176: # files on NPU 3 (arch 3720, Arrow Lake 285K) are correct, and CPU/GPU in the\n177: # same venv are correct. Filed as openvinotoolkit/openvino#38100. A 2.6B on a\n178: # 256V was reported working upstream, so this is not the whole family: warn,\n179: # never refuse.\n180: #\n181: # [OBSERVED 2026-10-23] Fixed in the runtime, not the driver. Same 258V,\n182: # driver 5540, same two files, same afternoon, bare genai `Say hello.`:\n183: # 'cohclclcl...' on 2026.3.1 and 2026.4.0, 'Hello! How can I assist you\n184: # today?' on 2026.4.1 and 2026.5.0.dev20261020 (the build Intel asked for in\n185: # #38100). Through the server on 2026.4.1: 'Oslo', finish_reason 'stop'. The\n186: # pairing is bad only below the fixed-in version, so the warning is gated on\n187: # it. A nightly older than the fix but numbered 2026.5 slips through; that\n188: # is accepted, nightlies are not the installer's runtime.\n189: #\n190: # Keyed by config.json model_type; valued by {DEVICE_ARCHITECTURE: fixed-in\n191: # (major, minor, patch)}, None meaning no fix is known yet.\n192: NPU_ARCH_SUSPECT = {\"lfm2\": {\"4000\": (2026, 4, 1)}}\n193: \n194: \n195: def npu_arch_warning(model_dir, npu_platform, installed=None):\n196:     \"\"\"Warning text when this model is known to be wrong on this NPU generation\n197:     with this runtime.\n198: \n199:     Why: the failure is silent. The model compiles, the tok/s look right, and\n200:     the output is fluent nonsense — nothing in the log or the timings says\n201:     otherwise, so a user reads it as the model being dim rather than the device\n202:     being wrong for it. install.ps1 installs a runtime past the fix, but a venv\n203:     that was never re-pipped, or a model already on disk, never passes the\n204:     installer — and the fix shipped in a patch release (2026.4.0 → 2026.4.1),\n205:     so a major.minor check is not enough to know.\n206: \n207:     In: a model directory, the resolved DEVICE_ARCHITECTURE (\"\" when it could\n208:     not be read), and optionally the installed OpenVINO version string (read\n209:     from openvino.__version__ when omitted; tests pass it). Out: a one-line\n\n(Showing lines 130-209 of 7199. Use offset=210 to continue.)\n</content>",
+            "metadata": {
+              "preview": "        arch = cfg.get(\"architectures\", [\"\"])[0].lower()\n        model_type = cfg.get(\"model_type\", \"\").lower()\n        return any(\n            k in arch or k in model_type\n            for k in (\"vl\", \"vision\", \"llava\", \"qwen2vl\", \"internvl\", \"minicpm\",\n                      \"multimodal\", \"image_text\", \"got_ocr\")\n        )\n    except Exception:\n        return False\n\n\n# Architectures openvino_genai pipelines cannot run — nemotron_h is hybrid\n# Mamba2+MoE with no GenAI path. Served through optimum-intel's python\n# runtime (OptimumSlot) instead. muse_glimmer left this set on 2026-08-18:\n# every Glimmer export in existence (Intel's official one and ours) is\n# VLM-shaped, and VLMPipeline feeds its language model from embeddings by\n# design — the \"takes inputs_embeds\" problem only ever ruled out\n# LLMPipeline. So Glimmer is served as a plain VLM (verified on the 2026.4\n# GenAI nightly, B60 2026-08-18, ~14 tok/s vs 8-11 on optimum). If an\n# LLM-shaped Glimmer export ever appears, put it back; meanwhile",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "        arch = cfg.get(\"architectures\", [\"\"])[0].lower()\n        model_type = cfg.get(\"model_type\", \"\").lower()\n        return any(\n            k in arch or k in model_type\n            for k in (\"vl\", \"vision\", \"llava\", \"qwen2vl\", \"internvl\", \"minicpm\",\n                      \"multimodal\", \"image_text\", \"got_ocr\")\n        )\n    except Exception:\n        return False\n\n\n# Architectures openvino_genai pipelines cannot run — nemotron_h is hybrid\n# Mamba2+MoE with no GenAI path. Served through optimum-intel's python\n# runtime (OptimumSlot) instead. muse_glimmer left this set on 2026-08-18:\n# every Glimmer export in existence (Intel's official one and ours) is\n# VLM-shaped, and VLMPipeline feeds its language model from embeddings by\n# design — the \"takes inputs_embeds\" problem only ever ruled out\n# LLMPipeline. So Glimmer is served as a plain VLM (verified on the 2026.4\n# GenAI nightly, B60 2026-08-18, ~14 tok/s vs 8-11 on optimum). If an\n# LLM-shaped Glimmer export ever appears, put it back; meanwhile\n# --backend optimum still forces the python runtime for any model.\nNEEDS_OPTIMUM = {\"nemotron_h\"}\n\n\ndef needs_optimum(model_dir):\n    \"\"\"True when this model must run on the optimum-intel python backend.\n\n    Reads the *top-level* model_type deliberately (not _text_config): for a\n    VLM-shaped export, the top-level type is the one that names the\n    architecture GenAI would have to support.\n    \"\"\"\n    try:\n        with open(os.path.join(model_dir, \"config.json\")) as f:\n            return json.load(f).get(\"model_type\", \"\").lower() in NEEDS_OPTIMUM\n    except Exception:\n        return False\n\n\n# Model families that compile cleanly, decode at full speed, and return wrong\n# tokens anyway — on one NPU generation only. Keyed by config.json model_type,\n# valued by the DEVICE_ARCHITECTURE strings where that was measured.\n#\n# [OBSERVED 2026-09-01] LFM2 350M and 1.2B int4-cw emit byte-identical word\n# salad on NPU 4 (arch 4000, Lunar Lake 258V) with NPU drivers 32.0.100.4778\n# and .5540, OpenVINO 2026.3.0 / 2026.3.1 / 2026.5-nightly, the plugin and the\n# driver compiler alike, and Intel's own LFM2.5-350M export — while the same\n# files on NPU 3 (arch 3720, Arrow Lake 285K) are correct, and CPU/GPU in the\n# same venv are correct. Filed as openvinotoolkit/openvino#38100. A 2.6B on a\n# 256V was reported working upstream, so this is not the whole family: warn,\n# never refuse.\n#\n# [OBSERVED 2026-10-23] Fixed in the runtime, not the driver. Same 258V,\n# driver 5540, same two files, same afternoon, bare genai `Say hello.`:\n# 'cohclclcl...' on 2026.3.1 and 2026.4.0, 'Hello! How can I assist you\n# today?' on 2026.4.1 and 2026.5.0.dev20261020 (the build Intel asked for in\n# #38100). Through the server on 2026.4.1: 'Oslo', finish_reason 'stop'. The\n# pairing is bad only below the fixed-in version, so the warning is gated on\n# it. A nightly older than the fix but numbered 2026.5 slips through; that\n# is accepted, nightlies are not the installer's runtime.\n#\n# Keyed by config.json model_type; valued by {DEVICE_ARCHITECTURE: fixed-in\n# (major, minor, patch)}, None meaning no fix is known yet.\nNPU_ARCH_SUSPECT = {\"lfm2\": {\"4000\": (2026, 4, 1)}}\n\n\ndef npu_arch_warning(model_dir, npu_platform, installed=None):\n    \"\"\"Warning text when this model is known to be wrong on this NPU generation\n    with this runtime.\n\n    Why: the failure is silent. The model compiles, the tok/s look right, and\n    the output is fluent nonsense — nothing in the log or the timings says\n    otherwise, so a user reads it as the model being dim rather than the device\n    being wrong for it. install.ps1 installs a runtime past the fix, but a venv\n    that was never re-pipped, or a model already on disk, never passes the\n    installer — and the fix shipped in a patch release (2026.4.0 → 2026.4.1),\n    so a major.minor check is not enough to know.\n\n    In: a model directory, the resolved DEVICE_ARCHITECTURE (\"\" when it could\n    not be read), and optionally the installed OpenVINO version string (read\n    from openvino.__version__ when omitted; tests pass it). Out: a one-line",
+                "lineStart": 130,
+                "lineEnd": 209,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795732331277,
+              "end": 1795732331312
+            }
+          },
+          "id": "prt_219fcdb06001kIh8osXUQcRq6a",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fccd4a001b8N29wqhXN7IIT"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_lb2dlmjl",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "offset": 6985,
+              "limit": 55
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n6985:         sys.exit(1)\n6986:     if args.whisper_dir and not os.path.isdir(args.whisper_dir):\n6987:         print(f\"ERROR: Whisper model directory not found: {args.whisper_dir}\")\n6988:         sys.exit(1)\n6989:     if args.embed_model_dir and not os.path.isdir(os.path.expanduser(args.embed_model_dir)):\n6990:         print(f\"ERROR: Embedding model directory not found: {args.embed_model_dir}\")\n6991:         sys.exit(1)\n6992: \n6993:     # 4b. Pick the serving backend per model. GenAI pipelines are the default;\n6994:     # NEEDS_OPTIMUM architectures (or --backend optimum) go through the\n6995:     # optimum-intel python runtime instead.\n6996:     def _slot_class(mdir):\n6997:         if args.backend == \"genai\":\n6998:             return DeviceSlot\n6999:         if args.backend == \"optimum\":\n7000:             return OptimumSlot\n7001:         return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n7002: \n7003:     primary_cls = _slot_class(model_dir)\n7004:     secondary_cls = _slot_class(args.gpu_model_dir) if args.gpu_model_dir else None\n7005: \n7006:     if OptimumSlot in (primary_cls, secondary_cls):\n7007:         # Fast wrong-venv check (find_spec only — no heavy imports): the\n7008:         # common failure is running from a plain install, and the load-time\n7009:         # error would otherwise arrive minutes later, mid-startup.\n7010:         import importlib.util\n7011:         missing = [m for m in (\"optimum\", \"transformers\")\n7012:                    if importlib.util.find_spec(m) is None]\n7013:         if missing:\n7014:             print(f\"ERROR: this model needs the optimum-intel backend, but \"\n7015:                   f\"{'/'.join(missing)} is not installed in this python.\")\n7016:             print(\"Serve from the model-lab venv instead — see README \"\n7017:                   \"(scripts\\\\glimmer-export builds it; one-time: \"\n7018:                   \"pip install flask openvino-genai).\")\n7019:             sys.exit(1)\n7020: \n7021:     if primary_cls is OptimumSlot and device == \"NPU\":\n7022:         if args.device.upper() == \"NPU\":\n7023:             print(\"ERROR: this model runs on the optimum-intel backend, which \"\n7024:                   \"has no NPU path. Use --device GPU or CPU.\")\n7025:             sys.exit(1)\n7026:         # AUTO resolved to NPU — re-route to a device the backend can drive.\n7027:         device = \"GPU\" if \"GPU\" in devices else \"CPU\"\n7028:         print(f\"  [auto] optimum-backend model — using {device} (NPU has no \"\n7029:               f\"optimum path)\", flush=True)\n7030: \n7031:     # 5. Create device slots\n7032:     npu_plat = devices.get(\"NPU\", {}).get(\"platform\", \"\")\n7033:     if embed_only:\n7034:         primary = None\n7035:         all_slots = []\n7036:     else:\n7037:         primary = primary_cls(device, _id_of(device), npu_platform=npu_plat)\n7038:         all_slots = [primary]\n7039: \n\n(Showing lines 6985-7039 of 7199. Use offset=7040 to continue.)\n</content>",
+            "metadata": {
+              "preview": "        sys.exit(1)\n    if args.whisper_dir and not os.path.isdir(args.whisper_dir):\n        print(f\"ERROR: Whisper model directory not found: {args.whisper_dir}\")\n        sys.exit(1)\n    if args.embed_model_dir and not os.path.isdir(os.path.expanduser(args.embed_model_dir)):\n        print(f\"ERROR: Embedding model directory not found: {args.embed_model_dir}\")\n        sys.exit(1)\n\n    # 4b. Pick the serving backend per model. GenAI pipelines are the default;\n    # NEEDS_OPTIMUM architectures (or --backend optimum) go through the\n    # optimum-intel python runtime instead.\n    def _slot_class(mdir):\n        if args.backend == \"genai\":\n            return DeviceSlot\n        if args.backend == \"optimum\":\n            return OptimumSlot\n        return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n\n    primary_cls = _slot_class(model_dir)\n    secondary_cls = _slot_class(args.gpu_model_dir) if args.gpu_model_dir else None",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "        sys.exit(1)\n    if args.whisper_dir and not os.path.isdir(args.whisper_dir):\n        print(f\"ERROR: Whisper model directory not found: {args.whisper_dir}\")\n        sys.exit(1)\n    if args.embed_model_dir and not os.path.isdir(os.path.expanduser(args.embed_model_dir)):\n        print(f\"ERROR: Embedding model directory not found: {args.embed_model_dir}\")\n        sys.exit(1)\n\n    # 4b. Pick the serving backend per model. GenAI pipelines are the default;\n    # NEEDS_OPTIMUM architectures (or --backend optimum) go through the\n    # optimum-intel python runtime instead.\n    def _slot_class(mdir):\n        if args.backend == \"genai\":\n            return DeviceSlot\n        if args.backend == \"optimum\":\n            return OptimumSlot\n        return OptimumSlot if needs_optimum(mdir) else DeviceSlot\n\n    primary_cls = _slot_class(model_dir)\n    secondary_cls = _slot_class(args.gpu_model_dir) if args.gpu_model_dir else None\n\n    if OptimumSlot in (primary_cls, secondary_cls):\n        # Fast wrong-venv check (find_spec only — no heavy imports): the\n        # common failure is running from a plain install, and the load-time\n        # error would otherwise arrive minutes later, mid-startup.\n        import importlib.util\n        missing = [m for m in (\"optimum\", \"transformers\")\n                   if importlib.util.find_spec(m) is None]\n        if missing:\n            print(f\"ERROR: this model needs the optimum-intel backend, but \"\n                  f\"{'/'.join(missing)} is not installed in this python.\")\n            print(\"Serve from the model-lab venv instead — see README \"\n                  \"(scripts\\\\glimmer-export builds it; one-time: \"\n                  \"pip install flask openvino-genai).\")\n            sys.exit(1)\n\n    if primary_cls is OptimumSlot and device == \"NPU\":\n        if args.device.upper() == \"NPU\":\n            print(\"ERROR: this model runs on the optimum-intel backend, which \"\n                  \"has no NPU path. Use --device GPU or CPU.\")\n            sys.exit(1)\n        # AUTO resolved to NPU — re-route to a device the backend can drive.\n        device = \"GPU\" if \"GPU\" in devices else \"CPU\"\n        print(f\"  [auto] optimum-backend model — using {device} (NPU has no \"\n              f\"optimum path)\", flush=True)\n\n    # 5. Create device slots\n    npu_plat = devices.get(\"NPU\", {}).get(\"platform\", \"\")\n    if embed_only:\n        primary = None\n        all_slots = []\n    else:\n        primary = primary_cls(device, _id_of(device), npu_platform=npu_plat)\n        all_slots = [primary]\n",
+                "lineStart": 6985,
+                "lineEnd": 7039,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795732331614,
+              "end": 1795732331635
+            }
+          },
+          "id": "prt_219fcdc5a001WPipLRMf0sqahr",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fccd4a001b8N29wqhXN7IIT"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_9l4jmmub",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\MODELS.md",
+              "offset": 390,
+              "limit": 90
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\MODELS.md</path>\n<type>file</type>\n<content>\n390: Or *is* it? To paraphrase the greatest detective of all time, Ford\n391: Fairlane: \"...an island in an ocean of diarrhea.\"\n392: \n393: The point: 1.5B parameter models are for testing the plumbing, not\n394: for geography. Use Qwen3-8B or larger for actual chat. The small\n395: models will catch up — they're getting smarter every month.\n396: \n397: ## Muse Glimmer: now on the GenAI path\n398: \n399: Muse Glimmer graduated off the optimum backend on 2026-08-18. Intel\n400: published an official **VLM-shaped** export —\n401: [`OpenVINO/Muse-Glimmer-30B-int4-ov`](https://huggingface.co/OpenVINO/Muse-Glimmer-30B-int4-ov)\n402: (2026-08-12, 17 GB, INT4_ASYM g64) — and a VLM-shaped export runs on\n403: GenAI's `VLMPipeline`, which feeds the language model from embeddings by\n404: design. NoLlama routes any VLM-shaped `muse_glimmer` export there\n405: automatically (our own\n406: [`aweussom/Muse-Glimmer-30B-int4-ov`](https://huggingface.co/aweussom/Muse-Glimmer-30B-int4-ov)\n407: is VLM-shaped too and reroutes the same way — it is **superseded** by\n408: Intel's, staying published as the repro for openvino#37419). Verified raw\n409: on the Arc Pro B60 (2026-08-18): loads, quotes the instruction back\n410: verbatim, ~14 tok/s against 8–11 on the optimum path — and the GPU\n411: corruption story below **never applied to the GenAI path**. Glimmer's ATEM\n412: reasoning channels are translated to `<think>` blocks on this path too\n413: (plain-text translation — the pipeline strips the channel markers).\n414: \n415: Confirmed on an **integrated** GPU as well — the datapoint that was\n416: missing, since every corrupted Glimmer result had come from the optimum\n417: path. Arc B390 iGPU (Core Ultra X7 358H, Fedora, nightly runtime\n418: `2026.4.0-22828`, Intel's export, community report in issue #29,\n419: 2026-08-21): loads as a VLM slot, answers correctly, reasoning framed in a\n420: `<think>` block with no channel-marker leak, **4.5 tok/s** decode (66\n421: tokens in 14.6 s). Same box, same model, optimum path on 2026.3 garbled —\n422: so the split is the *backend*, not the GPU generation. Budget roughly a\n423: quarter of discrete-Battlemage decode on an iGPU: chat-grade, not\n424: agent-loop-grade.\n425: \n426: What to know before switching:\n427: \n428: - Needs **OpenVINO 2026.3.1 or newer** — the 2026.3.1 release (2026-08-26)\n429:   is where Intel lists it as functionally enabled, and `requirements.txt`\n430:   now floors there. Verified on the Arc 140V with the release wheels\n431:   (2026-08-30): quotes the instruction back verbatim, ~2.5 tok/s with 17 GB\n432:   of weights in shared memory — chat-grade on an iGPU, agent-grade on a\n433:   B60: **23.8 tok/s decode, ~1,160 tok/s cold prefill** (4,707 tokens in\n434:   4.1 s) [OBSERVED 2026-10-24, Arc Pro B60, driver 32.0.101.8976, bare\n435:   genai 2026.4.1, `bench-results/t016-*` on the B60 box]. It is in the\n436:   `install.ps1` menu as of 2026-08-30.\n437: - It lands on a **VLM slot** — which since 2026-08-18 means **tool calling\n438:   works** (structured `tool_calls` on both API surfaces, verified with\n439:   Glimmer on the B60) and **prefix caching works** (VLMPipeline honors\n440:   `scheduler_config` on 2026.3+; measured on the B60: a 33k-token prefix\n441:   went 54.5s → 1.3s TTFT on the repeat turn — what an agent's fixed system\n442:   prompt does every turn). Prewarm covers VLM slots too, so a restart\n443:   prefills the captured agent prompt before the first request (Glimmer/B60:\n444:   first turn 12.4s → 0.65s TTFT). Images are untested on Glimmer.\n445: - `--backend optimum` still forces the old path (needs `venv-optimum/`).\n446: \n447: ## Brand-new architectures: the optimum backend\n448: \n449: Some architectures land in optimum-intel (export) before openvino_genai\n450: (serving) learns to run them — as of 2026-08 that's **NVIDIA Nemotron 3.5\n451: Lightning** (`nemotron_h`); Muse Glimmer lived here until Intel's official\n452: export (above), and its history fills the rest of this section. NoLlama\n453: serves these through optimum-intel's python runtime instead: detection is\n454: automatic (`--scan` shows a `Backend` line; `--backend` overrides), tool\n455: calling works, and both API surfaces behave identically. Differences from\n456: GenAI slots: **text-only for now** (images get a clean 400), no prefix\n457: cache / prewarm (a GenAI feature), no `--offload-ratio`, and no NPU. GPU\n458: support also depends on the OpenVINO GPU plugin executing the model's\n459: dynamic-shape graph. On OpenVINO **2026.3 and earlier, no Intel GPU runs\n460: Glimmer correctly on this backend — integrated or discrete** — so on a\n461: release runtime, use `--device CPU`. **Fixed in 2026.4** (verified on the\n462: nightly, see below):\n463: \n464: - **2026.4.0.dev20260814** (Arc Pro B60, 2026-08-15): the issue's own repro\n465:   script now quotes the prompt **verbatim** on GPU and reasons coherently to\n466:   the right answer, where 2026.3 misquoted it and answered a question that\n467:   was never asked. Decode also went from ~2 to **8–9 tok/s** — nine times the\n468:   CPU control on the same box, which turns Glimmer-on-GPU from\n469:   verification-only into something usable. NoLlama checks the runtime version\n470:   at load and downgrades its GPU warning to a note on 2026.4+.\n471: \n472:   **So Glimmer on an Intel GPU is coming, and we know it works** — but the\n473:   fix is only in a nightly today, and NoLlama stays leading edge rather\n474:   than bleeding edge. It moves into `install.ps1`/`models.json` when 2026.4\n475:   ships as a *release* (and the stack gate closes too — see `TODONT.md`,\n476:   \"nightly stack in the default install\"); until then the manual path\n477:   below is the honest\n478:   offering. Sanity-check your first reply regardless: the failure mode was\n479:   always silent.\n\n(Showing lines 390-479 of 637. Use offset=480 to continue.)\n</content>\n\n<system-reminder>\nInstructions from: C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\AGENTS.md\n# Coding agents (OpenCode, Goose, VS Code Copilot)\n\nNoLlama drives tool-calling coding agents: the model emits function calls,\nNoLlama parses them into OpenAI/Ollama `tool_calls`, and the agent acts on the\nresults. Any client that speaks the OpenAI chat-completions API works; the\nones people actually run against it are **OpenCode**, **Goose**, **VS Code\nCopilot Chat** and **Continue**.\n\n> **Tool calling runs on GPU/iGPU and CPU — not the NPU.** The NPU has a hard\n> prompt cap and small NPU-class models can't reliably drive agent loops, so\n> NoLlama ignores `tools` there and answers as plain chat; `/api/show` advertises\n> the `tools` capability only for GPU/CPU slots. Load a coder LLM on the GPU, or\n> on a strong desktop CPU (many-core Core Ultra) where prefill can beat a weak\n> iGPU. The NPU still has a job in an agent session — see the two-server recipe\n> below.\n>\n> Tool turns **stream** on `/v1/chat/completions`: reasoning arrives as\n> `reasoning_content`, prose as `content`, and only the tool-call block itself\n> is held until it can be parsed into structured `tool_calls` (OpenCode and Zed\n> show the model thinking live). The server also emits SSE keep-alive pings\n> during a long prefill so agent clients don't hit their idle timeout and\n> abort. On the Ollama API (`/api/chat`) a tool turn is still one buffered\n> reply. Big agent system prompts (OpenCode ~8k tokens, some clients ~20k)\n> prefill slowly on weak iGPUs — a smaller model, the CPU, or trimming the\n> client's tool set all help. And **prefix caching is on by default**, so that\n> big system prompt is prefilled once, not every turn — after the first turn,\n> agent turns are fast (~47x on the cached prefix). Disable with\n> `--no-prompt-cache`.\n>\n> **Size the KV pool for your sessions.** With caching on, blocks are never\n> released, so a long coding session eventually owns the whole pool and then\n> *every* turn misses — TTFT jumps from well under a second to tens of seconds\n> and grows linearly with the prompt (82k chars → 58 s, 199k → 175 s on a\n> Panther Lake iGPU, issue #32). The auto-sizer caps the pool around 64k\n> tokens of the model's KV geometry; agent sessions that carry 50k+ tokens of\n> context want more: `--cache-size-gb 12` (16 if you routinely exceed 200k\n> chars) on a 64 GB machine. The startup line `prefix caching on (N GB KV\n> pool …)` shows what you got; if a *repeated* prompt's TTFT stays under a\n> second as the context grows, the pool is big enough. OpenCode's own\n> `compaction` settings are the other half: let the client shrink its context\n> before it outgrows the pool.\n\nThe tool prompt is rendered in Qwen3-Coder native format, and `parse_tool_calls`\nalso understands Hermes, Mistral `[TOOL_CALLS]`, Llama `<|python_tag|>`, DeepSeek,\nand bare-JSON outputs — so most instruct/coder models work.\n\n## OpenCode\n\n**`install.ps1` writes this file for you.** Pick the \"Coding agent\" use-case\nand it writes `opencode.json` for one server, with the model id NoLlama will\nactually advertise, an honest context limit, the raised timeouts and the\ntool-output caps. Manual installs can run\n`scripts/New-OpenCodeConfig.ps1` with the same arguments, and `-Mode dual`\nwrites the form for one process with two slots (`<name>@GPU` /\n`<name>@NPU`); the installer no longer offers that setup. What follows is\nwhat that file contains and why.\n\n**You do not have to copy it anywhere.** `.\\launch-agent.ps1 -Path <project>`\nstarts the server if it is down, waits for every slot to finish loading, and\nopens OpenCode with `OPENCODE_CONFIG` pointed at the generated file.\n\nThat env var **layers** on top of the user's own config rather than replacing\nit [OBSERVED 2026-09-13, opencode 1.18.30: with a project `opencode.json`\ndefining provider `testmarker` and `OPENCODE_CONFIG` pointing at ours,\n`opencode models` listed both `testmarker/*` and `nollama/*`], so nothing is\nwritten to the machine and existing providers, agents and keybinds survive.\nCopying the file into a project root still works if you prefer it.\n\nIt waits for **every** slot, not `/health`'s top-level status, which reports\nready as soon as any one slot is. That is right for a liveness probe and wrong\nhere: `small_model` traffic is routed to the NPU/CPU slot, so handing over\nearly sends the first title request at a model that is still loading.\n\nOpenCode speaks the OpenAI API and needs only a provider block in\n`opencode.json` (project root). The minimal, one-server form:\n\n```json\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"provider\": {\n    \"nollama\": {\n      \"npm\": \"@ai-sdk/openai-compatible\",\n      \"options\": { \"baseURL\": \"http://localhost:8000/v1\" },\n      \"models\": { \"Qwen3-Coder-30B-A3B-Instruct\": {} }\n    }\n  },\n  \"model\": \"nollama/Qwen3-Coder-30B-A3B-Instruct\"\n}\n```\n\nThe model key is the name NoLlama prints in its banner (`/v1/models` lists\n`<name>@<DEVICE>`; either form is accepted). Start the server with\n`--idle-timeout 0` so the prefix cache survives between turns, and size the\npool as above.\n\n### Two servers: optional, and no longer the installer's default\n\nOpenCode sends a small request (~2k chars, its `title` agent) beside the\nturn, and `small_model` can point it at a second server. **The installer no\nlonger does this** (2026-09-24): under real OpenCode traffic the side lane\ngets one such request per task, and on a single server the title took 0.7 s\non the coder with no queue behind it. The long queue that once justified a\nsecond server was a *thinking* model reasoning about a title, which NoLlama\nnow prevents. A second server costs a second model's RAM and buys nothing\nmeasurable. Measurements in `OPENCODE-PLAN.md`; the recipe below still works\nif you want it.\n\n```powershell\n# terminal 1 — the coder, on the GPU\npython nollama.py --port 8000 --device GPU --model-dir <coder-model> --idle-timeout 0\n# terminal 2 — a small chat model, on the NPU (int4-cw export, see docs/MODELS.md)\npython nollama.py --port 8002 --ollama-port 0 --device NPU --model-dir <small-npu-model> --idle-timeout 0\n```\n\n```json\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"provider\": {\n    \"nollama-gpu\": {\n      \"npm\": \"@ai-sdk/openai-compatible\",\n      \"options\": { \"baseURL\": \"http://localhost:8000/v1\" },\n      \"models\": { \"Qwen3-Coder-30B-A3B-Instruct\": { \"limit\": { \"context\": 120000, \"output\": 32000 } } }\n    },\n    \"nollama-npu\": {\n      \"npm\": \"@ai-sdk/openai-compatible\",\n      \"options\": { \"baseURL\": \"http://localhost:8002/v1\" },\n      \"models\": { \"SmolLM3-3B-int4-cw\": { \"limit\": { \"context\": 4096, \"output\": 1024 } } }\n    }\n  },\n  \"model\": \"nollama-gpu/Qwen3-Coder-30B-A3B-Instruct\",\n  \"small_model\": \"nollama-npu/SmolLM3-3B-int4-cw\"\n}\n```\n\nVerified 2026-09-11 (OpenCode 1.18.30, Core Ultra 9 285K: Qwen3-8B on the\niGPU, SmolLM3-3B on the NPU): the title request hit the NPU server and was\nanswered in 2.8 s; the turn reached the GPU in the same second and started\nprefilling immediately instead of queueing behind it. And 2026-09-12 on real\ncoder hardware: `Qwen3-Coder-30B-A3B-Instruct-int4` on an Arc Pro B60 with\nSmolLM3-3B on the box's CPU standing in for the NPU — a read-and-write\ntask over a 4,700-line file completed in **52–56 s wall clock**, seven to\neight turns, 13–20 s cold first token and 1–4 s after that, correct answer\n(`OPENCODE-PLAN.md`, \"First results\"). Two processes rather\nthan NoLlama's dual mode on purpose — each has its own lock, KV pool and\ncrash domain, so a GPU-side failure (#37, #38) leaves the NPU server up.\nDual mode (`--gpu-model-dir`) gives one port instead, addressed as\n`<name>@GPU` / `<name>@NPU`.\n\nThe `context` limit on the NPU model matters: the NPU prompt cap is 4096\ntokens, and OpenCode uses the limit to decide what it may send there.\n\n**Two OpenCode timeouts to know about** [DOCUMENTED:\n`packages/opencode/src/provider/provider.ts`, v1.18.30]: a **5-minute\nper-chunk timeout** on the raw SSE stream (`chunkTimeout`, default\n300 000 ms, reset by any received bytes — NoLlama's 15-second keep-alives do\nreset it) and a 5-minute **header timeout**. Both are per-provider `options`.\nA slow iGPU that can spend more than five minutes in one cold prefill wants\nthem raised:\n\n```json\n\"options\": { \"baseURL\": \"http://localhost:8000/v1\", \"chunkTimeout\": 1800000, \"headerTimeout\": 1800000 }\n```\n\n## Goose\n\nGoose (Block's agent, CLI and Desktop) takes an OpenAI-compatible provider:\nbase URL `http://localhost:8000/v1`, any API key, model name as printed in\nthe banner. Its system prompt and tool schemas are large, so on an iGPU\npin the KV pool (`--cache-size-gb`) before pointing it at a 26B-class MoE —\ngemma-4-26b-a4b has a 240 KB/token KV and lands on the 2 GB floor otherwise\n(issue #38).\n\n## VS Code Copilot Chat\n\nCopilot Chat (0.53+) uses the Ollama API. Start with `--vscode-compat` so\nVS Code accepts the version handshake:\n\n```powershell\npython nollama.py --gpu-model-dir gpu-coder-model --vscode-compat\n```\n\nThen set the Ollama base URL to `http://localhost:11434` and pick the GPU\nmodel. (Add `--debug` while wiring it up to see exactly what Copilot sends.)\n\n## Pre-warming\n\nWith `--idle-timeout 0` NoLlama captures the largest system prompt it sees\ninto `prewarm-<port>.json` and prefills it at the next startup, so the first\nreal turn of a session is a cache hit rather than a cold prefill. It is\nclient-agnostic — OpenCode's ~8k-token prompt shows up in the startup log as\n`pre-warmed prompt cache from prewarm-8000.json`. Disable with `--no-prewarm`.\n\n</system-reminder>",
+            "metadata": {
+              "preview": "Or *is* it? To paraphrase the greatest detective of all time, Ford\nFairlane: \"...an island in an ocean of diarrhea.\"\n\nThe point: 1.5B parameter models are for testing the plumbing, not\nfor geography. Use Qwen3-8B or larger for actual chat. The small\nmodels will catch up — they're getting smarter every month.\n\n## Muse Glimmer: now on the GenAI path\n\nMuse Glimmer graduated off the optimum backend on 2026-08-18. Intel\npublished an official **VLM-shaped** export —\n[`OpenVINO/Muse-Glimmer-30B-int4-ov`](https://huggingface.co/OpenVINO/Muse-Glimmer-30B-int4-ov)\n(2026-08-12, 17 GB, INT4_ASYM g64) — and a VLM-shaped export runs on\nGenAI's `VLMPipeline`, which feeds the language model from embeddings by\ndesign. NoLlama routes any VLM-shaped `muse_glimmer` export there\nautomatically (our own\n[`aweussom/Muse-Glimmer-30B-int4-ov`](https://huggingface.co/aweussom/Muse-Glimmer-30B-int4-ov)\nis VLM-shaped too and reroutes the same way — it is **superseded** by\nIntel's, staying published as the repro for openvino#37419). Verified raw\non the Arc Pro B60 (2026-08-18): loads, quotes the instruction back",
+              "truncated": true,
+              "loaded": [
+                "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\AGENTS.md"
+              ],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\MODELS.md",
+                "text": "Or *is* it? To paraphrase the greatest detective of all time, Ford\nFairlane: \"...an island in an ocean of diarrhea.\"\n\nThe point: 1.5B parameter models are for testing the plumbing, not\nfor geography. Use Qwen3-8B or larger for actual chat. The small\nmodels will catch up — they're getting smarter every month.\n\n## Muse Glimmer: now on the GenAI path\n\nMuse Glimmer graduated off the optimum backend on 2026-08-18. Intel\npublished an official **VLM-shaped** export —\n[`OpenVINO/Muse-Glimmer-30B-int4-ov`](https://huggingface.co/OpenVINO/Muse-Glimmer-30B-int4-ov)\n(2026-08-12, 17 GB, INT4_ASYM g64) — and a VLM-shaped export runs on\nGenAI's `VLMPipeline`, which feeds the language model from embeddings by\ndesign. NoLlama routes any VLM-shaped `muse_glimmer` export there\nautomatically (our own\n[`aweussom/Muse-Glimmer-30B-int4-ov`](https://huggingface.co/aweussom/Muse-Glimmer-30B-int4-ov)\nis VLM-shaped too and reroutes the same way — it is **superseded** by\nIntel's, staying published as the repro for openvino#37419). Verified raw\non the Arc Pro B60 (2026-08-18): loads, quotes the instruction back\nverbatim, ~14 tok/s against 8–11 on the optimum path — and the GPU\ncorruption story below **never applied to the GenAI path**. Glimmer's ATEM\nreasoning channels are translated to `<think>` blocks on this path too\n(plain-text translation — the pipeline strips the channel markers).\n\nConfirmed on an **integrated** GPU as well — the datapoint that was\nmissing, since every corrupted Glimmer result had come from the optimum\npath. Arc B390 iGPU (Core Ultra X7 358H, Fedora, nightly runtime\n`2026.4.0-22828`, Intel's export, community report in issue #29,\n2026-08-21): loads as a VLM slot, answers correctly, reasoning framed in a\n`<think>` block with no channel-marker leak, **4.5 tok/s** decode (66\ntokens in 14.6 s). Same box, same model, optimum path on 2026.3 garbled —\nso the split is the *backend*, not the GPU generation. Budget roughly a\nquarter of discrete-Battlemage decode on an iGPU: chat-grade, not\nagent-loop-grade.\n\nWhat to know before switching:\n\n- Needs **OpenVINO 2026.3.1 or newer** — the 2026.3.1 release (2026-08-26)\n  is where Intel lists it as functionally enabled, and `requirements.txt`\n  now floors there. Verified on the Arc 140V with the release wheels\n  (2026-08-30): quotes the instruction back verbatim, ~2.5 tok/s with 17 GB\n  of weights in shared memory — chat-grade on an iGPU, agent-grade on a\n  B60: **23.8 tok/s decode, ~1,160 tok/s cold prefill** (4,707 tokens in\n  4.1 s) [OBSERVED 2026-10-24, Arc Pro B60, driver 32.0.101.8976, bare\n  genai 2026.4.1, `bench-results/t016-*` on the B60 box]. It is in the\n  `install.ps1` menu as of 2026-08-30.\n- It lands on a **VLM slot** — which since 2026-08-18 means **tool calling\n  works** (structured `tool_calls` on both API surfaces, verified with\n  Glimmer on the B60) and **prefix caching works** (VLMPipeline honors\n  `scheduler_config` on 2026.3+; measured on the B60: a 33k-token prefix\n  went 54.5s → 1.3s TTFT on the repeat turn — what an agent's fixed system\n  prompt does every turn). Prewarm covers VLM slots too, so a restart\n  prefills the captured agent prompt before the first request (Glimmer/B60:\n  first turn 12.4s → 0.65s TTFT). Images are untested on Glimmer.\n- `--backend optimum` still forces the old path (needs `venv-optimum/`).\n\n## Brand-new architectures: the optimum backend\n\nSome architectures land in optimum-intel (export) before openvino_genai\n(serving) learns to run them — as of 2026-08 that's **NVIDIA Nemotron 3.5\nLightning** (`nemotron_h`); Muse Glimmer lived here until Intel's official\nexport (above), and its history fills the rest of this section. NoLlama\nserves these through optimum-intel's python runtime instead: detection is\nautomatic (`--scan` shows a `Backend` line; `--backend` overrides), tool\ncalling works, and both API surfaces behave identically. Differences from\nGenAI slots: **text-only for now** (images get a clean 400), no prefix\ncache / prewarm (a GenAI feature), no `--offload-ratio`, and no NPU. GPU\nsupport also depends on the OpenVINO GPU plugin executing the model's\ndynamic-shape graph. On OpenVINO **2026.3 and earlier, no Intel GPU runs\nGlimmer correctly on this backend — integrated or discrete** — so on a\nrelease runtime, use `--device CPU`. **Fixed in 2026.4** (verified on the\nnightly, see below):\n\n- **2026.4.0.dev20260814** (Arc Pro B60, 2026-08-15): the issue's own repro\n  script now quotes the prompt **verbatim** on GPU and reasons coherently to\n  the right answer, where 2026.3 misquoted it and answered a question that\n  was never asked. Decode also went from ~2 to **8–9 tok/s** — nine times the\n  CPU control on the same box, which turns Glimmer-on-GPU from\n  verification-only into something usable. NoLlama checks the runtime version\n  at load and downgrades its GPU warning to a note on 2026.4+.\n\n  **So Glimmer on an Intel GPU is coming, and we know it works** — but the\n  fix is only in a nightly today, and NoLlama stays leading edge rather\n  than bleeding edge. It moves into `install.ps1`/`models.json` when 2026.4\n  ships as a *release* (and the stack gate closes too — see `TODONT.md`,\n  \"nightly stack in the default install\"); until then the manual path\n  below is the honest\n  offering. Sanity-check your first reply regardless: the failure mode was\n  always silent.",
+                "lineStart": 390,
+                "lineEnd": 479,
+                "totalLines": 637,
+                "truncated": true
+              }
+            },
+            "title": "docs\\MODELS.md",
+            "time": {
+              "start": 1795732331963,
+              "end": 1795732331991
+            }
+          },
+          "id": "prt_219fcddb5001Df2nwZXLSdnbgs",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fccd4a001b8N29wqhXN7IIT"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_t5kpwl6e",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\runtime-stacks.md"
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\runtime-stacks.md</path>\n<type>file</type>\n<content>\n1: # Environment, venvs, backends\n2: \n3: Read this before installing, changing pins, or deciding which python runs\n4: a given model.\n5: \n6: ## Platform\n7: \n8: - Primary: Windows 11, Python 3.10+.\n9: - Hardware here: Intel Core Ultra (NPU) + Intel ARC 140V 16 GB (GPU);\n10:   desktop Core Ultra 9 285K; Arc Pro B60 24 GB.\n11: - OpenVINO 2026.4+ with `openvino_genai` (the floor moved from 2026.3.1 on\n12:   2026-09-23; Intel now publishes IRs built with 2026.4, and an older runtime\n13:   does not refuse them cleanly — it segfaults on load. See `TODONT.md`).\n14: - Cross-platform: scripts use `#requires -Version 7.0` and branch on\n15:   `$IsWindows`. Linux + PowerShell 7 is confirmed working (user-reported on\n16:   Core Ultra 7 258V with NPU + GPU, issue #6). **There is no install.sh** —\n17:   Linux runs the same `install.ps1` via pwsh. On Linux, NPU/GPU need the\n18:   Intel userspace drivers or only CPU is detected, and the Linux NPU stack\n19:   (`intel-npu-driver`) is less mature than Windows.\n20: \n21: ## The venvs\n22: \n23: Four, none interchangeable. Activate before running.\n24: \n25: | venv | Built by | Stack | Use for |\n26: |---|---|---|---|\n27: | `venv/` | `install.ps1` | `requirements.txt` — OpenVINO 2026.4 release + genai 2026.4, transformers `<5` (4.57.6), optimum-intel `>=1.27` | Everything normal. **Qwen3-Next conversions must use this one** — the exporter refuses to run on transformers 5.x |\n28: | `venv-nightly/` | `install.ps1 -Nightly` | `requirements-nightly.txt` + nightly OpenVINO/genai/tokenizers wheels (2026.5.x), transformers `==5.2`, optimum-intel from git | Dating an upstream fix before it reaches a release (LFM2 on NPU 4, #37501, whisper on NPU 4). No `models.json` entry needs it since 2026.3.1; kept on purpose (N-002, 2026-10-24) |\n29: | `venv-optimum/` | `scripts\\New-OptimumVenv.ps1` | transformers **and** optimum-intel from git `main`, release runtime | `NEEDS_OPTIMUM` architectures via `--backend optimum` |\n30: | `venv-optimum-nightly/` | `scripts\\New-OptimumVenv.ps1 -Nightly` | same, nightly runtime | Testing an OpenVINO GPU fix while `venv-optimum/` stays as the control |\n31: \n32: Things that keep biting:\n33: \n34: - The transformers pin in `requirements.txt` (`<5`) is the **opposite** of\n35:   the one in `requirements-nightly.txt` (`==5.2`), on purpose. Read the\n36:   comment blocks in both files before \"harmonising\" them.\n37: - `scripts\\New-OptimumVenv.ps1` tracks git `main` for two packages, so without a\n38:   same-venv, same-session CPU control run, \"the GPU plugin changed\" and\n39:   \"transformers main moved\" are indistinguishable. Keep the control.\n40: - Nightly wheels move daily and carry no reproducibility promise, which is\n41:   why `venv/` must keep pointing at `requirements.txt` (see `TODONT.md`,\n42:   \"Making the nightly OpenVINO stack the default install\").\n43: - `pip install --pre -U` picks a beta (`2026.5.0b1`) over newer `.dev`\n44:   nightlies, because pip ranks a beta above a dev release. Pin\n45:   `==2026.5.0.dev<date>` for openvino, openvino-tokenizers and\n46:   openvino-genai together.\n47: \n48: ## Two serving backends\n49: \n50: Most models run on **openvino_genai** (`LLMPipeline`/`VLMPipeline`) — the\n51: fast path, and everything else in these notes assumes it.\n52: \n53: Some architectures land in optimum-intel (export) before openvino_genai\n54: (serving) learns to run them. Those are served through **optimum-intel's\n55: python runtime** instead: `NEEDS_OPTIMUM` in `nollama.py`, currently just\n56: `{\"nemotron_h\"}`. Detection is automatic from `config.json`'s `model_type`;\n57: `--backend auto|genai|optimum` overrides, and `--scan` prints a `Backend`\n58: line.\n59: \n60: What an optimum slot does **not** get: images (clean 400), prefix cache,\n61: prewarm, `--offload-ratio`, NPU. Tool calling works, and both API surfaces\n62: behave identically.\n63: \n64: Muse Glimmer lived on this backend until Intel published a VLM-shaped\n65: export — it is now a plain GenAI VLM slot, and `muse_glimmer` is out of\n66: `NEEDS_OPTIMUM`. `--backend optimum` remains the escape hatch on a release\n67: runtime. See `docs/MODELS.md`.\n68: \n69: ## Policy: leading edge, not bleeding edge\n70: \n71: A model that needs a nightly wheel does not get a menu entry in\n72: `install.ps1`/`models.json` — the manual path is the honest offering until\n73: the runtime ships as a *release*. Docs may say we know it will work; the\n74: installer may not act on it.\n\n(End of file - total 74 lines)\n</content>",
+            "metadata": {
+              "preview": "# Environment, venvs, backends\n\nRead this before installing, changing pins, or deciding which python runs\na given model.\n\n## Platform\n\n- Primary: Windows 11, Python 3.10+.\n- Hardware here: Intel Core Ultra (NPU) + Intel ARC 140V 16 GB (GPU);\n  desktop Core Ultra 9 285K; Arc Pro B60 24 GB.\n- OpenVINO 2026.4+ with `openvino_genai` (the floor moved from 2026.3.1 on\n  2026-09-23; Intel now publishes IRs built with 2026.4, and an older runtime\n  does not refuse them cleanly — it segfaults on load. See `TODONT.md`).\n- Cross-platform: scripts use `#requires -Version 7.0` and branch on\n  `$IsWindows`. Linux + PowerShell 7 is confirmed working (user-reported on\n  Core Ultra 7 258V with NPU + GPU, issue #6). **There is no install.sh** —\n  Linux runs the same `install.ps1` via pwsh. On Linux, NPU/GPU need the\n  Intel userspace drivers or only CPU is detected, and the Linux NPU stack\n  (`intel-npu-driver`) is less mature than Windows.\n",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\docs\\dev\\runtime-stacks.md",
+                "text": "# Environment, venvs, backends\n\nRead this before installing, changing pins, or deciding which python runs\na given model.\n\n## Platform\n\n- Primary: Windows 11, Python 3.10+.\n- Hardware here: Intel Core Ultra (NPU) + Intel ARC 140V 16 GB (GPU);\n  desktop Core Ultra 9 285K; Arc Pro B60 24 GB.\n- OpenVINO 2026.4+ with `openvino_genai` (the floor moved from 2026.3.1 on\n  2026-09-23; Intel now publishes IRs built with 2026.4, and an older runtime\n  does not refuse them cleanly — it segfaults on load. See `TODONT.md`).\n- Cross-platform: scripts use `#requires -Version 7.0` and branch on\n  `$IsWindows`. Linux + PowerShell 7 is confirmed working (user-reported on\n  Core Ultra 7 258V with NPU + GPU, issue #6). **There is no install.sh** —\n  Linux runs the same `install.ps1` via pwsh. On Linux, NPU/GPU need the\n  Intel userspace drivers or only CPU is detected, and the Linux NPU stack\n  (`intel-npu-driver`) is less mature than Windows.\n\n## The venvs\n\nFour, none interchangeable. Activate before running.\n\n| venv | Built by | Stack | Use for |\n|---|---|---|---|\n| `venv/` | `install.ps1` | `requirements.txt` — OpenVINO 2026.4 release + genai 2026.4, transformers `<5` (4.57.6), optimum-intel `>=1.27` | Everything normal. **Qwen3-Next conversions must use this one** — the exporter refuses to run on transformers 5.x |\n| `venv-nightly/` | `install.ps1 -Nightly` | `requirements-nightly.txt` + nightly OpenVINO/genai/tokenizers wheels (2026.5.x), transformers `==5.2`, optimum-intel from git | Dating an upstream fix before it reaches a release (LFM2 on NPU 4, #37501, whisper on NPU 4). No `models.json` entry needs it since 2026.3.1; kept on purpose (N-002, 2026-10-24) |\n| `venv-optimum/` | `scripts\\New-OptimumVenv.ps1` | transformers **and** optimum-intel from git `main`, release runtime | `NEEDS_OPTIMUM` architectures via `--backend optimum` |\n| `venv-optimum-nightly/` | `scripts\\New-OptimumVenv.ps1 -Nightly` | same, nightly runtime | Testing an OpenVINO GPU fix while `venv-optimum/` stays as the control |\n\nThings that keep biting:\n\n- The transformers pin in `requirements.txt` (`<5`) is the **opposite** of\n  the one in `requirements-nightly.txt` (`==5.2`), on purpose. Read the\n  comment blocks in both files before \"harmonising\" them.\n- `scripts\\New-OptimumVenv.ps1` tracks git `main` for two packages, so without a\n  same-venv, same-session CPU control run, \"the GPU plugin changed\" and\n  \"transformers main moved\" are indistinguishable. Keep the control.\n- Nightly wheels move daily and carry no reproducibility promise, which is\n  why `venv/` must keep pointing at `requirements.txt` (see `TODONT.md`,\n  \"Making the nightly OpenVINO stack the default install\").\n- `pip install --pre -U` picks a beta (`2026.5.0b1`) over newer `.dev`\n  nightlies, because pip ranks a beta above a dev release. Pin\n  `==2026.5.0.dev<date>` for openvino, openvino-tokenizers and\n  openvino-genai together.\n\n## Two serving backends\n\nMost models run on **openvino_genai** (`LLMPipeline`/`VLMPipeline`) — the\nfast path, and everything else in these notes assumes it.\n\nSome architectures land in optimum-intel (export) before openvino_genai\n(serving) learns to run them. Those are served through **optimum-intel's\npython runtime** instead: `NEEDS_OPTIMUM` in `nollama.py`, currently just\n`{\"nemotron_h\"}`. Detection is automatic from `config.json`'s `model_type`;\n`--backend auto|genai|optimum` overrides, and `--scan` prints a `Backend`\nline.\n\nWhat an optimum slot does **not** get: images (clean 400), prefix cache,\nprewarm, `--offload-ratio`, NPU. Tool calling works, and both API surfaces\nbehave identically.\n\nMuse Glimmer lived on this backend until Intel published a VLM-shaped\nexport — it is now a plain GenAI VLM slot, and `muse_glimmer` is out of\n`NEEDS_OPTIMUM`. `--backend optimum` remains the escape hatch on a release\nruntime. See `docs/MODELS.md`.\n\n## Policy: leading edge, not bleeding edge\n\nA model that needs a nightly wheel does not get a menu entry in\n`install.ps1`/`models.json` — the manual path is the honest offering until\nthe runtime ships as a *release*. Docs may say we know it will work; the\ninstaller may not act on it.",
+                "lineStart": 1,
+                "lineEnd": 74,
+                "totalLines": 74,
+                "truncated": false
+              }
+            },
+            "title": "docs\\dev\\runtime-stacks.md",
+            "time": {
+              "start": 1795732332180,
+              "end": 1795732332196
+            }
+          },
+          "id": "prt_219fcde8e001f6YjEASPhvIDzr",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fccd4a001b8N29wqhXN7IIT"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "453a6d6bcce19d2e8a0695c341137bba6385e5b4",
+          "type": "step-finish",
+          "tokens": {
+            "total": 16586,
+            "input": 6710,
+            "output": 347,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 9529
+            }
+          },
+          "cost": 0,
+          "id": "prt_219fcdfc100173M0bLe2yf4975",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fccd4a001b8N29wqhXN7IIT"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_219fcbaf2001vKr2DB2TMTTyek",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 27066,
+          "input": 9578,
+          "output": 1253,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 16235
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795732332826,
+          "completed": 1795732344579
+        },
+        "finish": "stop",
+        "id": "msg_219fce11a00118MM02bMhH2jPk",
+        "sessionID": "ses_de6034513ffekQUyXSH122oaz5"
+      },
+      "parts": [
+        {
+          "snapshot": "453a6d6bcce19d2e8a0695c341137bba6385e5b4",
+          "type": "step-start",
+          "id": "prt_219fcee09001MLHy5Q7jZtmIcm",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fce11a00118MM02bMhH2jPk"
+        },
+        {
+          "type": "reasoning",
+          "text": "I have all the information I need. Let me also confirm the line number of the `--backend` argument (line 6826), the `needs_optimum` function (line 154), and the `NEEDS_OPTIMUM` set (line 151). Also, I'll check around line 1357 of the scan output. That's already there. Just to be safe, I should probably also verify the context of lines 1357 and 1365 — these are the scan/health lines. I have enough info.\n\nAlso, the OptimumSlot class is around lines 3914–3928.\n\nI'll write the report.",
+          "time": {
+            "start": 1795732336139,
+            "end": 1795732337488
+          },
+          "id": "prt_219fcee0b001sM86qqjPocue7d",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fce11a00118MM02bMhH2jPk"
+        },
+        {
+          "type": "text",
+          "text": "Research complete. Here's the report:\n\n## 1. Which architectures are forced onto the optimum backend\n\n**Currently only one: `nemotron_h`** (NVIDIA Nemotron 3.5 Lightning — a hybrid Mamba2+MoE architecture with no openvino_genai serving path).\n\n- `muse_glimmer` (Muse Glimmer) **used to** be in this set but left it on 2026-08-18, when Intel published a VLM-shaped export that runs on GenAI's `VLMPipeline`. The code comment explicitly says: \"put it back [if an LLM-shaped Glimmer export ever appears]\".\n- **LFM2, phi-3, mistral, qwen, gemma etc. are NOT on the optimum path** — they all run on the default openvino_genai pipelines. (LFM2 is special in a different way: it has an NPU-silence-of-correctness bug table, `NPU_ARCH_SUSPECT`, but that's a warning, not a backend routing decision.)\n\n## 2. Exact code locations\n\n**`nollama.py` (the decision):**\n- **`nollama.py:141-151`** — the `NEEDS_OPTIMUM = {\"nemotron_h\"}` set, with the comment block explaining *why* each architecture is/isn't there (Glimmer's graduation off the backend, the `--backend optimum` escape hatch).\n- **`nollama.py:154-165`** — `needs_optimum(model_dir)`: reads the **top-level** `model_type` from the model's `config.json` and checks membership in `NEEDS_OPTIMUM` (deliberately not `_text_config`, per its docstring).\n- **`nollama.py:6993-7001`** — the routing decision at startup, `_slot_class(mdir)`:\n  - `--backend genai` → always `DeviceSlot`\n  - `--backend optimum` → always `OptimumSlot`\n  - default (`auto`) → `OptimumSlot if needs_optimum(mdir) else DeviceSlot`\n- **`nollama.py:6826-6830`** — the `--backend` argparse definition (`auto` / `genai` / `optimum`, default `auto`).\n- **`nollama.py:3914-3928`** — the `OptimumSlot` class itself (`backend = \"optimum\"`, imports `optimum.intel` at load time, line 3922/3950).\n- **`nollama.py:1357, 1365`** — `--scan` / model-info surfaces report the backend (`\"optimum-intel (python runtime)\"`) using the same `needs_optimum()` check.\n- **`nollama.py:7021-7029`** — side effect: an optimum-backend model can never land on the NPU (hard error if user-requested, auto re-route to GPU/CPU).\n\n**Corroborating docs:**\n- **`docs/dev/runtime-stacks.md:48-67`** — \"Two serving backends\" section: states `NEEDS_OPTIMUM` in `nollama.py` is \"currently just `{\"nemotron_h\"}`\", detection is automatic from `config.json`'s `model_type`, `--backend` overrides, Glimmer history.\n- **`docs/MODELS.md:397-445`** — Muse Glimmer's graduation off the optimum backend (2026-08-18) and why `--backend optimum` remains only as a manual escape hatch (line 445).\n- **`docs/MODELS.md:447-479`** — \"Brand-new architectures: the optimum backend\" — names Nemotron 3.5 Lightning (`nemotron_h`) as the live case.\n- **`brain/next/1-now/033-...md`** — open question on whether to keep or cut the whole `OptimumSlot` path since it now serves essentially no shipped model.\n\n## One-line summary of how the decision is made\n\nThe backend is **auto-detected from the model's `config.json` top-level `model_type` at startup** (membership in the hardcoded `NEEDS_OPTIMUM = {\"nemotron_h\"}` set, `nollama.py:151,154-165`), with the CLI flag `--backend auto|genai|optimum` (`nollama.py:6826`) acting as an override — `auto` is the default, so a `nemotron_h` model is routed to the optimum-intel Python runtime (`OptimumSlot`) without any caller intervention, while `--backend optimum` forces it for any model and `--backend genai` forces the GenAI path for any model.",
+          "time": {
+            "start": 1795732337491,
+            "end": 1795732344281
+          },
+          "id": "prt_219fcf353001diuu6stwXdR9t8",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fce11a00118MM02bMhH2jPk"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "453a6d6bcce19d2e8a0695c341137bba6385e5b4",
+          "type": "step-finish",
+          "tokens": {
+            "total": 27066,
+            "input": 9578,
+            "output": 1253,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 16235
+            }
+          },
+          "cost": 0,
+          "id": "prt_219fd0e6f001ZTicXs4fBOKKa3",
+          "sessionID": "ses_de6034513ffekQUyXSH122oaz5",
+          "messageID": "msg_219fce11a00118MM02bMhH2jPk"
+        }
+      ]
+    }
+  ]
+}

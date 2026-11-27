@@ -1,0 +1,730 @@
+{
+  "info": {
+    "id": "ses_de5c6d44dffedntJ08npjh2Tvh",
+    "slug": "stellar-harbor",
+    "projectID": "04f30210bd814334c259957836f6ff91d3e8a943",
+    "directory": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+    "path": "",
+    "parentID": "ses_de5c6eadeffe6ixqUXOoG77Xm7",
+    "title": "List nollama.py HTTP routes (@explore subagent)",
+    "agent": "explore",
+    "model": {
+      "id": "qwen3.8:27b",
+      "providerID": "sub",
+      "variant": "default"
+    },
+    "version": "1.18.30",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 4644,
+      "output": 1848,
+      "reasoning": 0,
+      "cache": {
+        "read": 63439,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "todowrite",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "task",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1795736284082,
+      "updated": 1795736307787
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1795736284093
+        },
+        "agent": "explore",
+        "model": {
+          "providerID": "sub",
+          "modelID": "qwen3.8:27b"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_21a392bbc001VLthz8oJVinJFT",
+        "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "Read the file nollama.py in the current working directory (C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe). This is a Flask server. Find every HTTP route the server exposes: every @app.route(...) / @app.get / @app.post / @app.put / @app.delete / @app.options / @app.head / @app.patch decorator (and any equivalent registration, e.g. add_url_rule or routes registered on blueprints or on the socket/server object). For each route, report the URL path and its allowed HTTP method(s) (the methods=[...] list if given, otherwise infer from the decorator used; for @app.route without methods, Flask defaults to GET only, but note that Flask also adds HEAD/OPTIONS implicitly ÔÇö just report GET in that case). This is a read-only research task: do NOT edit, write, or modify any file. Return the final answer as a plain list of paths with their methods, e.g. \"/v1/chat/completions [POST]\". Include routes registered indirectly (loops, helper functions that register routes) if any.",
+          "id": "prt_21a392bbf001GveZ8G4ajgAvni",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a392bbc001VLthz8oJVinJFT"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a392bbc001VLthz8oJVinJFT",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 9759,
+          "input": 441,
+          "output": 168,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 9150
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795736284102,
+          "completed": 1795736287161
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a392bc6001kCilm5oiS7fksZ",
+        "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh"
+      },
+      "parts": [
+        {
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-start",
+          "id": "prt_21a39322d001NxsrZ4PQJwDFSV",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a392bc6001kCilm5oiS7fksZ"
+        },
+        {
+          "type": "reasoning",
+          "text": "Let me read the nollama.py file and find all the HTTP routes.",
+          "time": {
+            "start": 1795736285743,
+            "end": 1795736286153
+          },
+          "id": "prt_21a39322f001ZN7sOdi1THQweg",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a392bc6001kCilm5oiS7fksZ"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_yssmzie1",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "Test-Path -LiteralPath \"C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py\""
+            },
+            "output": "True\r\n",
+            "metadata": {
+              "output": "True\r\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "Test-Path -LiteralPath \"C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py\"",
+            "time": {
+              "start": 1795736286158,
+              "end": 1795736286457
+            }
+          },
+          "id": "prt_21a3933ca001EaU8Ty8l0o8cTO",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a392bc6001kCilm5oiS7fksZ"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_ocbstpwh",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "@app\\.(route|get|post|put|delete|options|head|patch)|add_url_rule|register_blueprint|Blueprint\\(",
+              "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+              "include": "nollama.py"
+            },
+            "output": "Found 9 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 5212: @app.route(\"/\")\n\n  Line 5218: @app.route(\"/health\", methods=[\"GET\"])\n\n  Line 5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n\n  Line 5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n\n  Line 5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n\n  Line 5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n\n  Line 5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n",
+            "metadata": {
+              "matches": 9,
+              "truncated": false
+            },
+            "title": "@app\\.(route|get|post|put|delete|options|head|patch)|add_url_rule|register_blueprint|Blueprint\\(",
+            "time": {
+              "start": 1795736286640,
+              "end": 1795736286672
+            }
+          },
+          "id": "prt_21a3935ac001LfoMtyl2HXUL7o",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a392bc6001kCilm5oiS7fksZ"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-finish",
+          "tokens": {
+            "total": 9759,
+            "input": 441,
+            "output": 168,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 9150
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a3936e00016Pr7EIPOWYw16W",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a392bc6001kCilm5oiS7fksZ"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a392bbc001VLthz8oJVinJFT",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 10133,
+          "input": 388,
+          "output": 158,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 9587
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795736287164,
+          "completed": 1795736290563
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a3937bc001VIGjxoU5iKk0zs",
+        "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh"
+      },
+      "parts": [
+        {
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-start",
+          "id": "prt_21a393e4c001ZmvL0tbwtsyCLa",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a3937bc001VIGjxoU5iKk0zs"
+        },
+        {
+          "type": "reasoning",
+          "text": "There are 9 matches. But there's also the possibility of routes registered by other methods: for example, inside a loop or via a helper function. Let me try searching for `url_rule` in general, `before_request`, `errorhandler`, and other route registration methods. I'll also check for `app.route` being called dynamically (without the @ decorator).",
+          "time": {
+            "start": 1795736288845,
+            "end": 1795736289958
+          },
+          "id": "prt_21a393e4d001UmQSIov808qfFg",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a3937bc001VIGjxoU5iKk0zs"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_26zglex0",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "add_url_rule|url_rule|route\\(|methods\\s*=",
+              "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+              "include": "nollama.py"
+            },
+            "output": "Found 24 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 4882:     def route(pieces):\n\n  Line 4908:             for f in route(splitter.feed(token)):\n\n  Line 4923:         yield from route(splitter.close())\n\n  Line 5212: @app.route(\"/\")\n\n  Line 5218: @app.route(\"/health\", methods=[\"GET\"])\n\n  Line 5251: @app.route(\"/v1/models\", methods=[\"GET\"])\n\n  Line 5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\n\n  Line 5410: @app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\n\n  Line 5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\n\n  Line 5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n\n  Line 5733: @ollama_app.route(\"/\")\n\n  Line 5740: @ollama_app.route(\"/api/version\", methods=[\"GET\"])\n\n  Line 5752: @ollama_app.route(\"/api/embed\", methods=[\"POST\"])\n\n  Line 5758: @ollama_app.route(\"/api/embeddings\", methods=[\"POST\"])\n\n  Line 5764: @ollama_app.route(\"/api/tags\", methods=[\"GET\"])\n\n  Line 5798: @ollama_app.route(\"/api/show\", methods=[\"POST\"])\n\n  Line 5845: @ollama_app.route(\"/api/chat\", methods=[\"POST\"])\n\n  Line 6079: @ollama_app.route(\"/api/generate\", methods=[\"POST\"])\n\n  Line 6209: @ollama_app.route(\"/api/pull\", methods=[\"POST\"])\n\n  Line 6216: @ollama_app.route(\"/api/delete\", methods=[\"DELETE\"])\n\n  Line 6222: @ollama_app.route(\"/api/copy\", methods=[\"POST\"])\n\n  Line 6228: @ollama_app.route(\"/v1/chat/completions\", methods=[\"POST\"])\n",
+            "metadata": {
+              "matches": 24,
+              "truncated": false
+            },
+            "title": "add_url_rule|url_rule|route\\(|methods\\s*=",
+            "time": {
+              "start": 1795736289963,
+              "end": 1795736290056
+            }
+          },
+          "id": "prt_21a3942a8001nPupXv5H7Bgo02",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a3937bc001VIGjxoU5iKk0zs"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-finish",
+          "tokens": {
+            "total": 10133,
+            "input": 388,
+            "output": 158,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 9587
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a3943e70012aPnQ0DASExyGQ",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a3937bc001VIGjxoU5iKk0zs"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a392bbc001VLthz8oJVinJFT",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 10761,
+          "input": 630,
+          "output": 160,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 9971
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795736290565,
+          "completed": 1795736293479
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a3945050016OnB4RgOzRaR7h",
+        "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh"
+      },
+      "parts": [
+        {
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-start",
+          "id": "prt_21a3948390012TIgRep63zAF0r",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a3945050016OnB4RgOzRaR7h"
+        },
+        {
+          "type": "reasoning",
+          "text": "There's a second Flask app `ollama_app` (dual port). I need to check how the server is being started, and confirm that both apps are exposed. Let me check the context around line 5733 and the app's startup. Also, I'll check other apps or sockets (e.g., Flask-SocketIO). Let me grep for Flask( and SocketIO.",
+          "time": {
+            "start": 1795736291387,
+            "end": 1795736292523
+          },
+          "id": "prt_21a39483b00144ZxMFeeUqqh1I",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a3945050016OnB4RgOzRaR7h"
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "callID": "call_bi3gjca7",
+          "state": {
+            "status": "completed",
+            "input": {
+              "pattern": "Flask\\(|SocketIO|run\\(",
+              "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+              "include": "nollama.py"
+            },
+            "output": "Found 6 matches\nC:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py:\n  Line 54:         r = subprocess.run([\"git\", \"-C\", here, \"rev-parse\", \"--short\", \"HEAD\"],\n\n  Line 4688: app = Flask(\"NoLlama\",\n\n  Line 5723: ollama_app = Flask(\"NoLlama-Ollama\")\n\n  Line 6270:     Why not app.run(): werkzeug's default server lacks the bind semantics\n\n  Line 6427:             out = subprocess.run(\n\n  Line 6441:                     out = subprocess.run(cmd, capture_output=True, text=True, timeout=10)\n",
+            "metadata": {
+              "matches": 6,
+              "truncated": false
+            },
+            "title": "Flask\\(|SocketIO|run\\(",
+            "time": {
+              "start": 1795736292527,
+              "end": 1795736292561
+            }
+          },
+          "id": "prt_21a394cac001xeuX00BH2qDbzB",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a3945050016OnB4RgOzRaR7h"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-finish",
+          "tokens": {
+            "total": 10761,
+            "input": 630,
+            "output": 160,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 9971
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a394e2c001Q6EyTcxVkDouoq",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a3945050016OnB4RgOzRaR7h"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a392bbc001VLthz8oJVinJFT",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 11173,
+          "input": 260,
+          "output": 316,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 10597
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795736293481,
+          "completed": 1795736297168
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a395069001vUbw6VTPjWMG4y",
+        "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh"
+      },
+      "parts": [
+        {
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-start",
+          "id": "prt_21a3954d700145tfDaGvsY9TQV",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a395069001vUbw6VTPjWMG4y"
+        },
+        {
+          "type": "reasoning",
+          "text": "The second Flask app, \"ollama_app\", is probably mounted on the same server at a separate port/path. Let's read around lines 5720ÔÇô5740 and lines 6260ÔÇô6300 to check how the two apps are exposed (e.g., separate ports, or whether they're mounted via url_map). Also, let's check the route registration inside a loop (e.g., `add_url_rule` inside a for loop), as well as the `route` function at line 4882 (this is a nested function, not an HTTP route ÔÇö it's a token-splitting helper).\n\nLet's read the relevant sections and confirm that there are no other registrations (e.g., WSGI mounting of `ollama_app` under a prefix).",
+          "time": {
+            "start": 1795736294617,
+            "end": 1795736296306
+          },
+          "id": "prt_21a3954d9001dbBCWOZtZHZfmu",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a395069001vUbw6VTPjWMG4y"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_z4lxoopf",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "offset": 5715,
+              "limit": 40
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n5715:     resp.headers[\"X-Model\"] = slot.model_name\n5716:     return resp\n5717: \n5718: \n5719: # ---------------------------------------------------------------------------\n5720: # Ollama-compatible API (port 11434)\n5721: # ---------------------------------------------------------------------------\n5722: \n5723: ollama_app = Flask(\"NoLlama-Ollama\")\n5724: ollama_app.config[\"MAX_CONTENT_LENGTH\"] = MAX_REQUEST_BYTES\n5725: \n5726: \n5727: @ollama_app.before_request\n5728: def _debug_ollama():\n5729:     \"\"\"Tag --debug dumps from the Ollama-port app (see _log_request).\"\"\"\n5730:     _log_request(\"Ollama\")\n5731: \n5732: \n5733: @ollama_app.route(\"/\")\n5734: def ollama_health():\n5735:     \"\"\"The exact plain-text string Ollama serves at / ÔÇö clients (and our own\n5736:     _identify_ollama) probe for it verbatim.\"\"\"\n5737:     return \"Ollama is running\"\n5738: \n5739: \n5740: @ollama_app.route(\"/api/version\", methods=[\"GET\"])\n5741: def ollama_version():\n5742:     \"\"\"Two callers, two answers. --vscode-compat gets a plausible Ollama\n5743:     version because VS Code validates the field (see VSCODE_OLLAMA_VERSION);\n5744:     everyone else gets our real version, prefixed so no client mistakes us\n5745:     for Ollama. It used to report a hardcoded \"nollama-0.1.0\" here, which\n5746:     stopped being true a long time ago.\n5747:     \"\"\"\n5748:     version = VSCODE_OLLAMA_VERSION if vscode_compat else f\"nollama-{__version__}\"\n5749:     return jsonify({\"version\": version})\n5750: \n5751: \n5752: @ollama_app.route(\"/api/embed\", methods=[\"POST\"])\n5753: def ollama_embed():\n5754:     \"\"\"Ollama batch embeddings. See _ollama_embed_body for the wire shape.\"\"\"\n\n(Showing lines 5715-5754 of 7199. Use offset=5755 to continue.)\n</content>",
+            "metadata": {
+              "preview": "    resp.headers[\"X-Model\"] = slot.model_name\n    return resp\n\n\n# ---------------------------------------------------------------------------\n# Ollama-compatible API (port 11434)\n# ---------------------------------------------------------------------------\n\nollama_app = Flask(\"NoLlama-Ollama\")\nollama_app.config[\"MAX_CONTENT_LENGTH\"] = MAX_REQUEST_BYTES\n\n\n@ollama_app.before_request\ndef _debug_ollama():\n    \"\"\"Tag --debug dumps from the Ollama-port app (see _log_request).\"\"\"\n    _log_request(\"Ollama\")\n\n\n@ollama_app.route(\"/\")\ndef ollama_health():",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "    resp.headers[\"X-Model\"] = slot.model_name\n    return resp\n\n\n# ---------------------------------------------------------------------------\n# Ollama-compatible API (port 11434)\n# ---------------------------------------------------------------------------\n\nollama_app = Flask(\"NoLlama-Ollama\")\nollama_app.config[\"MAX_CONTENT_LENGTH\"] = MAX_REQUEST_BYTES\n\n\n@ollama_app.before_request\ndef _debug_ollama():\n    \"\"\"Tag --debug dumps from the Ollama-port app (see _log_request).\"\"\"\n    _log_request(\"Ollama\")\n\n\n@ollama_app.route(\"/\")\ndef ollama_health():\n    \"\"\"The exact plain-text string Ollama serves at / ÔÇö clients (and our own\n    _identify_ollama) probe for it verbatim.\"\"\"\n    return \"Ollama is running\"\n\n\n@ollama_app.route(\"/api/version\", methods=[\"GET\"])\ndef ollama_version():\n    \"\"\"Two callers, two answers. --vscode-compat gets a plausible Ollama\n    version because VS Code validates the field (see VSCODE_OLLAMA_VERSION);\n    everyone else gets our real version, prefixed so no client mistakes us\n    for Ollama. It used to report a hardcoded \"nollama-0.1.0\" here, which\n    stopped being true a long time ago.\n    \"\"\"\n    version = VSCODE_OLLAMA_VERSION if vscode_compat else f\"nollama-{__version__}\"\n    return jsonify({\"version\": version})\n\n\n@ollama_app.route(\"/api/embed\", methods=[\"POST\"])\ndef ollama_embed():\n    \"\"\"Ollama batch embeddings. See _ollama_embed_body for the wire shape.\"\"\"",
+                "lineStart": 5715,
+                "lineEnd": 5754,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795736296311,
+              "end": 1795736296330
+            }
+          },
+          "id": "prt_21a395b73001emjZKLOxG5nYF9",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a395069001vUbw6VTPjWMG4y"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_zar5ruod",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+              "offset": 6260,
+              "limit": 90
+            },
+            "output": "<path>C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py</path>\n<type>file</type>\n<content>\n6260:             # fixed ~2 s tax that looks exactly like slow prefill and hides in\n6261:             # TTFT. The startup banner hands out localhost URLs (and the old\n6262:             # agent launcher did too), so the agent path paid it on every turn.\n6263:             self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)\n6264:         super().server_bind()\n6265: \n6266: \n6267: def _serve_app(flask_app, port):\n6268:     \"\"\"Serve one Flask app forever on the exclusive dual-stack server.\n6269: \n6270:     Why not app.run(): werkzeug's default server lacks the bind semantics\n6271:     _ExclusiveThreadedWSGIServer exists for (see its server_bind).\n6272:     \"\"\"\n6273:     # \"::\" with V6ONLY off accepts IPv4 and IPv6 alike. Fall back to IPv4-only\n6274:     # where IPv6 is disabled outright, rather than failing to start.\n6275:     try:\n6276:         server = _ExclusiveThreadedWSGIServer(\"::\", port, flask_app)\n6277:     except OSError as e:\n6278:         print(f\"  [net] IPv6 bind failed ({e}); IPv4 only ÔÇö clients using \"\n6279:               f\"'localhost' may see a ~2s per-request delay, use 127.0.0.1\",\n6280:               flush=True)\n6281:         server = _ExclusiveThreadedWSGIServer(\"0.0.0.0\", port, flask_app)\n6282:     try:\n6283:         server.serve_forever()\n6284:     finally:\n6285:         server.server_close()\n6286: \n6287: \n6288: def check_port(port):\n6289:     \"\"\"True if nothing is serving on the port.\n6290: \n6291:     Connect-test, NOT bind-test. A bind probe lies on Windows: a specific-\n6292:     address binding (Ollama's default is 127.0.0.1:11434) and a 0.0.0.0\n6293:     wildcard bind are treated as distinct, so bind(\"0.0.0.0\", 11434)\n6294:     SUCCEEDS while real Ollama is running ÔÇö and so does Flask's own bind\n6295:     right after. The result is two servers on one port: localhost clients\n6296:     reach Ollama (most-specific binding wins), LAN clients reach NoLlama,\n6297:     and which one answers depends on the caller's route. Asking \"does\n6298:     anything accept a connection on any local address?\" is the question we\n6299:     actually mean.\n6300:     \"\"\"\n6301:     addresses = {\"127.0.0.1\"}\n6302:     try:\n6303:         addresses.update(\n6304:             info[4][0]\n6305:             for info in socket.getaddrinfo(\n6306:                 socket.gethostname(), port, socket.AF_INET, socket.SOCK_STREAM\n6307:             )\n6308:             if info[4][0] != \"0.0.0.0\"\n6309:         )\n6310:     except socket.gaierror:\n6311:         pass  # loopback still catches wildcard and loopback-only listeners\n6312: \n6313:     for address in addresses:\n6314:         try:\n6315:             with socket.create_connection((address, port), timeout=0.25):\n6316:                 return False  # somebody answered\n6317:         except OSError:\n6318:             continue\n6319:     return True\n6320: \n6321: \n6322: def _identify_ollama(port):\n6323:     \"\"\"Best-effort: is the process on <port> actually Ollama? Its root\n6324:     endpoint answers the plain-text 'Ollama is running'.\"\"\"\n6325:     try:\n6326:         import urllib.request\n6327:         with urllib.request.urlopen(f\"http://127.0.0.1:{port}/\", timeout=1) as r:\n6328:             return b\"ollama\" in r.read(200).lower()\n6329:     except OSError:\n6330:         return False\n6331: \n6332: \n6333: def detect_devices(npu_platform=None):\n6334:     \"\"\"Return {kind: {\"id\": ov_id, \"name\": full_name}} of usable devices.\n6335: \n6336:     kind is the canonical category (\"NPU\", \"GPU\", \"CPU\"). For \"GPU\", \"id\"\n6337:     may be \"GPU.0\", \"GPU.1\", etc. when OpenVINO enumerates multiple GPUs;\n6338:     callers must pass \"id\" to OpenVINO, not \"kind\".\n6339: \n6340:     Non-Intel GPUs are filtered out: OpenVINO's intel_gpu plugin enumerates\n6341:     any OpenCL-capable GPU (NVIDIA, AMD), but its kernels only run on Intel\n6342:     hardware. Selecting a non-Intel GPU produces hundreds of compile errors\n6343:     and crashes at warmup with CL_INVALID_VALUE ÔÇö better not to offer it.\n6344: \n6345:     For NPU, the resolved architecture (\"3720\", \"4000\", \"5010\", ÔÇª) is added\n6346:     to the dict as ``platform`` ÔÇö from ``npu_platform`` when given, else read\n6347:     from ``DEVICE_ARCHITECTURE``. This is the value NoLlama pins as the\n6348:     ``NPU_PLATFORM`` constructor kwarg in DeviceSlot.load() so the NPU\n6349:     compiler never sees AUTO_DETECT; the [OBSERVED 2026-08-27] / 2026-08-30\n\n(Showing lines 6260-6349 of 7199. Use offset=6350 to continue.)\n</content>",
+            "metadata": {
+              "preview": "            # fixed ~2 s tax that looks exactly like slow prefill and hides in\n            # TTFT. The startup banner hands out localhost URLs (and the old\n            # agent launcher did too), so the agent path paid it on every turn.\n            self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)\n        super().server_bind()\n\n\ndef _serve_app(flask_app, port):\n    \"\"\"Serve one Flask app forever on the exclusive dual-stack server.\n\n    Why not app.run(): werkzeug's default server lacks the bind semantics\n    _ExclusiveThreadedWSGIServer exists for (see its server_bind).\n    \"\"\"\n    # \"::\" with V6ONLY off accepts IPv4 and IPv6 alike. Fall back to IPv4-only\n    # where IPv6 is disabled outright, rather than failing to start.\n    try:\n        server = _ExclusiveThreadedWSGIServer(\"::\", port, flask_app)\n    except OSError as e:\n        print(f\"  [net] IPv6 bind failed ({e}); IPv4 only ÔÇö clients using \"\n              f\"'localhost' may see a ~2s per-request delay, use 127.0.0.1\",",
+              "truncated": true,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py",
+                "text": "            # fixed ~2 s tax that looks exactly like slow prefill and hides in\n            # TTFT. The startup banner hands out localhost URLs (and the old\n            # agent launcher did too), so the agent path paid it on every turn.\n            self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)\n        super().server_bind()\n\n\ndef _serve_app(flask_app, port):\n    \"\"\"Serve one Flask app forever on the exclusive dual-stack server.\n\n    Why not app.run(): werkzeug's default server lacks the bind semantics\n    _ExclusiveThreadedWSGIServer exists for (see its server_bind).\n    \"\"\"\n    # \"::\" with V6ONLY off accepts IPv4 and IPv6 alike. Fall back to IPv4-only\n    # where IPv6 is disabled outright, rather than failing to start.\n    try:\n        server = _ExclusiveThreadedWSGIServer(\"::\", port, flask_app)\n    except OSError as e:\n        print(f\"  [net] IPv6 bind failed ({e}); IPv4 only ÔÇö clients using \"\n              f\"'localhost' may see a ~2s per-request delay, use 127.0.0.1\",\n              flush=True)\n        server = _ExclusiveThreadedWSGIServer(\"0.0.0.0\", port, flask_app)\n    try:\n        server.serve_forever()\n    finally:\n        server.server_close()\n\n\ndef check_port(port):\n    \"\"\"True if nothing is serving on the port.\n\n    Connect-test, NOT bind-test. A bind probe lies on Windows: a specific-\n    address binding (Ollama's default is 127.0.0.1:11434) and a 0.0.0.0\n    wildcard bind are treated as distinct, so bind(\"0.0.0.0\", 11434)\n    SUCCEEDS while real Ollama is running ÔÇö and so does Flask's own bind\n    right after. The result is two servers on one port: localhost clients\n    reach Ollama (most-specific binding wins), LAN clients reach NoLlama,\n    and which one answers depends on the caller's route. Asking \"does\n    anything accept a connection on any local address?\" is the question we\n    actually mean.\n    \"\"\"\n    addresses = {\"127.0.0.1\"}\n    try:\n        addresses.update(\n            info[4][0]\n            for info in socket.getaddrinfo(\n                socket.gethostname(), port, socket.AF_INET, socket.SOCK_STREAM\n            )\n            if info[4][0] != \"0.0.0.0\"\n        )\n    except socket.gaierror:\n        pass  # loopback still catches wildcard and loopback-only listeners\n\n    for address in addresses:\n        try:\n            with socket.create_connection((address, port), timeout=0.25):\n                return False  # somebody answered\n        except OSError:\n            continue\n    return True\n\n\ndef _identify_ollama(port):\n    \"\"\"Best-effort: is the process on <port> actually Ollama? Its root\n    endpoint answers the plain-text 'Ollama is running'.\"\"\"\n    try:\n        import urllib.request\n        with urllib.request.urlopen(f\"http://127.0.0.1:{port}/\", timeout=1) as r:\n            return b\"ollama\" in r.read(200).lower()\n    except OSError:\n        return False\n\n\ndef detect_devices(npu_platform=None):\n    \"\"\"Return {kind: {\"id\": ov_id, \"name\": full_name}} of usable devices.\n\n    kind is the canonical category (\"NPU\", \"GPU\", \"CPU\"). For \"GPU\", \"id\"\n    may be \"GPU.0\", \"GPU.1\", etc. when OpenVINO enumerates multiple GPUs;\n    callers must pass \"id\" to OpenVINO, not \"kind\".\n\n    Non-Intel GPUs are filtered out: OpenVINO's intel_gpu plugin enumerates\n    any OpenCL-capable GPU (NVIDIA, AMD), but its kernels only run on Intel\n    hardware. Selecting a non-Intel GPU produces hundreds of compile errors\n    and crashes at warmup with CL_INVALID_VALUE ÔÇö better not to offer it.\n\n    For NPU, the resolved architecture (\"3720\", \"4000\", \"5010\", ÔÇª) is added\n    to the dict as ``platform`` ÔÇö from ``npu_platform`` when given, else read\n    from ``DEVICE_ARCHITECTURE``. This is the value NoLlama pins as the\n    ``NPU_PLATFORM`` constructor kwarg in DeviceSlot.load() so the NPU\n    compiler never sees AUTO_DETECT; the [OBSERVED 2026-08-27] / 2026-08-30",
+                "lineStart": 6260,
+                "lineEnd": 6349,
+                "totalLines": 7199,
+                "truncated": true
+              }
+            },
+            "title": "nollama.py",
+            "time": {
+              "start": 1795736296715,
+              "end": 1795736296727
+            }
+          },
+          "id": "prt_21a395d08001M2i63gb8L05ozn",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a395069001vUbw6VTPjWMG4y"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-finish",
+          "tokens": {
+            "total": 11173,
+            "input": 260,
+            "output": 316,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 10597
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a395df4001nQv1vFvK8EhB49",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a395069001vUbw6VTPjWMG4y"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a392bbc001VLthz8oJVinJFT",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 13491,
+          "input": 2432,
+          "output": 206,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 10853
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795736297171,
+          "completed": 1795736301308
+        },
+        "finish": "tool-calls",
+        "id": "msg_21a395ed3001RN21kXJJALd4R3",
+        "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh"
+      },
+      "parts": [
+        {
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-start",
+          "id": "prt_21a396690001M1p673KM5gVnu9",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a395ed3001RN21kXJJALd4R3"
+        },
+        {
+          "type": "reasoning",
+          "text": "Let me re-check whether there are any routes registered by other means ÔÇö for example, `route` inside a loop, `url_map`, or `endpoints`. I searched for `route(` and `add_url_rule` ÔÇö the only match was line 4882, which is the function definition `def route(pieces)` (an SSE streamer, not a Flask route). To confirm that there are no other registration methods, I'll do a quick sanity check to see if there are any other occurrences of \"url_rule\" or \".route\" in the file.",
+          "time": {
+            "start": 1795736299153,
+            "end": 1795736300522
+          },
+          "id": "prt_21a396691001B5zSJ1s0qrQbp8",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a395ed3001RN21kXJJALd4R3"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_00jy7f34",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "Select-String -Path \"C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py\" -Pattern '\\.route\\(|add_url_rule|url_rules' | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }"
+            },
+            "output": "5212: @app.route(\"/\")\r\n5218: @app.route(\"/health\", methods=[\"GET\"])\r\n5251: @app.route(\"/v1/models\", methods=[\"GET\"])\r\n5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\r\n5410: @app.route(\"/api/embed\", methods=[\"POST\"])\r\n5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\r\n5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\r\n5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\r\n5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\r\n5733: @ollama_app.route(\"/\")\r\n5740: @ollama_app.route(\"/api/version\", methods=[\"GET\"])\r\n5752: @ollama_app.route(\"/api/embed\", methods=[\"POST\"])\r\n5758: @ollama_app.route(\"/api/embeddings\", methods=[\"POST\"])\r\n5764: @ollama_app.route(\"/api/tags\", methods=[\"GET\"])\r\n5798: @ollama_app.route(\"/api/show\", methods=[\"POST\"])\r\n5845: @ollama_app.route(\"/api/chat\", methods=[\"POST\"])\r\n6079: @ollama_app.route(\"/api/generate\", methods=[\"POST\"])\r\n6209: @ollama_app.route(\"/api/pull\", methods=[\"POST\"])\r\n6216: @ollama_app.route(\"/api/delete\", methods=[\"DELETE\"])\r\n6222: @ollama_app.route(\"/api/copy\", methods=[\"POST\"])\r\n6228: @ollama_app.route(\"/v1/chat/completions\", methods=[\"POST\"])\r\n",
+            "metadata": {
+              "output": "5212: @app.route(\"/\")\r\n5218: @app.route(\"/health\", methods=[\"GET\"])\r\n5251: @app.route(\"/v1/models\", methods=[\"GET\"])\r\n5357: @app.route(\"/v1/embeddings\", methods=[\"POST\"])\r\n5410: @app.route(\"/api/embed\", methods=[\"POST\"])\r\n5416: @app.route(\"/api/embeddings\", methods=[\"POST\"])\r\n5422: @app.route(\"/v1/cancel\", methods=[\"POST\"])\r\n5431: @app.route(\"/v1/audio/transcriptions\", methods=[\"POST\"])\r\n5474: @app.route(\"/v1/chat/completions\", methods=[\"POST\"])\r\n5733: @ollama_app.route(\"/\")\r\n5740: @ollama_app.route(\"/api/version\", methods=[\"GET\"])\r\n5752: @ollama_app.route(\"/api/embed\", methods=[\"POST\"])\r\n5758: @ollama_app.route(\"/api/embeddings\", methods=[\"POST\"])\r\n5764: @ollama_app.route(\"/api/tags\", methods=[\"GET\"])\r\n5798: @ollama_app.route(\"/api/show\", methods=[\"POST\"])\r\n5845: @ollama_app.route(\"/api/chat\", methods=[\"POST\"])\r\n6079: @ollama_app.route(\"/api/generate\", methods=[\"POST\"])\r\n6209: @ollama_app.route(\"/api/pull\", methods=[\"POST\"])\r\n6216: @ollama_app.route(\"/api/delete\", methods=[\"DELETE\"])\r\n6222: @ollama_app.route(\"/api/copy\", methods=[\"POST\"])\r\n6228: @ollama_app.route(\"/v1/chat/completions\", methods=[\"POST\"])\r\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "Select-String -Path \"C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe\\nollama.py\" -Pattern '\\.route\\(|add_url_rule|url_rules' | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }",
+            "time": {
+              "start": 1795736300528,
+              "end": 1795736300808
+            }
+          },
+          "id": "prt_21a396bec001dHYkWo2wGPNp6F",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a395ed3001RN21kXJJALd4R3"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-finish",
+          "tokens": {
+            "total": 13491,
+            "input": 2432,
+            "output": 206,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 10853
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a396de8001Z6sIz5tWvqhj8I",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a395ed3001RN21kXJJALd4R3"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_21a392bbc001VLthz8oJVinJFT",
+        "role": "assistant",
+        "mode": "explore",
+        "agent": "explore",
+        "path": {
+          "cwd": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe",
+          "root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\subagent-probe"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 14614,
+          "input": 493,
+          "output": 840,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 13281
+          }
+        },
+        "modelID": "qwen3.8:27b",
+        "providerID": "sub",
+        "time": {
+          "created": 1795736301311,
+          "completed": 1795736307779
+        },
+        "finish": "stop",
+        "id": "msg_21a396eff001QR3mMBsBcMvZtt",
+        "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh"
+      },
+      "parts": [
+        {
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-start",
+          "id": "prt_21a397277001EVFnzFW5z1UySb",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a396eff001QR3mMBsBcMvZtt"
+        },
+        {
+          "type": "reasoning",
+          "text": "All routes found. Both `app` (the main Flask app, OpenAI-compatible, probably port 11435) and `ollama_app` (Ollama-compatible, port 11434). No add_url_rule, no blueprints, no SocketIO. The `route(pieces)` at line 4882 is a local function inside the streaming splitter and is not a route registration.\n\nLet me double-check that there's no other app being served, and that there's no dynamic registration in a loop. I searched for `.route(` ÔÇö all 21 items are covered. Also confirmed there's no `app.add_url_rule` ÔÇö didn't find it. No blueprints either.\n\nFinal list:\n\nMain app `app` (OpenAI-compatible):\n- / [GET]\n- /health [GET]\n- /v1/models [GET]\n- /v1/embeddings [POST]\n- /api/embed [POST]\n- /api/embeddings [POST]\n- /v1/cancel [POST]\n- /v1/audio/transcriptions [POST]\n- /v1/chat/completions [POST]\n\nOllama app `ollama_app`:\n- / [GET]\n- /api/version [GET]\n- /api/embed [POST]\n- /api/embeddings [POST]\n- /api/tags [GET]\n- /api/show [POST]\n- /api/chat [POST]\n- /api/generate [POST]\n- /api/pull [POST]\n- /api/delete [DELETE]\n- /api/copy [POST]\n- /v1/chat/completions [POST]",
+          "time": {
+            "start": 1795736302200,
+            "end": 1795736304540
+          },
+          "id": "prt_21a397278001na2oB3JtDFt1Us",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a396eff001QR3mMBsBcMvZtt"
+        },
+        {
+          "type": "text",
+          "text": "Found them all. `nollama.py` defines **two Flask apps** and no blueprints, no `add_url_rule`, no SocketIO ÔÇö all 21 routes are plain decorators (verified with both grep and a full `Select-String` sweep; the only other `route(` match, line 4882, is a local function inside the streaming token splitter, not a registration).\n\n**Main app ÔÇö `app` (OpenAI-compatible server):**\n- `/` [GET] (line 5212, no methods ÔåÆ Flask default)\n- `/health` [GET]\n- `/v1/models` [GET]\n- `/v1/embeddings` [POST]\n- `/api/embed` [POST] (Ollama-style endpoint also on the main port)\n- `/api/embeddings` [POST]\n- `/v1/cancel` [POST]\n- `/v1/audio/transcriptions` [POST]\n- `/v1/chat/completions` [POST]\n\n**Ollama app ÔÇö `ollama_app` (Ollama-compatible, port 11434):**\n- `/` [GET] (line 5733, returns the plain-text \"Ollama is running\")\n- `/api/version` [GET]\n- `/api/embed` [POST]\n- `/api/embeddings` [POST]\n- `/api/tags` [GET]\n- `/api/show` [POST]\n- `/api/chat` [POST]\n- `/api/generate` [POST]\n- `/api/pull` [POST]\n- `/api/delete` [DELETE]\n- `/api/copy` [POST]\n- `/v1/chat/completions` [POST] (OpenAI passthrough on the Ollama port)\n\nNotes:\n- No routes registered via loops, helper functions, or blueprints ÔÇö every decorator appears once at module top level.\n- Per Flask semantics, every route implicitly also accepts HEAD and OPTIONS, but as requested I've reported only the declared methods (GET for the two bare `@app.route(\"/\")`/`@ollama_app.route(\"/\")`).\n- `/api/delete` is the only route using a method other than GET/POST.",
+          "time": {
+            "start": 1795736304541,
+            "end": 1795736307109
+          },
+          "id": "prt_21a397b9d001x00kAvniqXrI2P",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a396eff001QR3mMBsBcMvZtt"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "724dae5b4475f4c804846b718a8b6f04a9c95aff",
+          "type": "step-finish",
+          "tokens": {
+            "total": 14614,
+            "input": 493,
+            "output": 840,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 13281
+            }
+          },
+          "cost": 0,
+          "id": "prt_21a3986b8001XDOT5ObfERNu41",
+          "sessionID": "ses_de5c6d44dffedntJ08npjh2Tvh",
+          "messageID": "msg_21a396eff001QR3mMBsBcMvZtt"
+        }
+      ]
+    }
+  ]
+}

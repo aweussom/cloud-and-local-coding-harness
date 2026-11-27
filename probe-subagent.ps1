@@ -30,12 +30,18 @@ param(
     [string] $SourceRepo = (Join-Path $PSScriptRoot '..\NoLlama'),
     [string] $Commit = '6ad999b',
     [int] $TimeoutSec = 900,
+    # 0 leaves OpenCode's own tool-output handling alone; a value caps every tool result at that many bytes.
+    [int] $ToolOutputBytes = 0,
+    # A text file added to every agent's system prompt (OpenCode `instructions`), main and subagent alike. Empty: none.
+    [string] $InstructionsFile = '',
     [string] $WorkDir = (Join-Path ([System.IO.Path]::GetTempPath()) 'subagent-probe'),
     [string[]] $Only = @()
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+# `pwsh -File ... -Only routes,flags` binds one string, not two: split it here so both call forms work.
+$Only = @($Only | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
 
 function New-RepoFixture {
     # Clone the source repo at a pinned commit into the workdir, history included.
@@ -91,6 +97,16 @@ function Write-OpenCodeConfig {
         model     = "main/$MainModelId"
         agent     = @{ explore = @{ model = "sub/$SubModelId" }; general = @{ model = "sub/$SubModelId" } }
     }
+    # Without a cap a subagent on a 60K window read 60K chars per step and compacted three times in one task
+    # [OBSERVED 2026-11-26, verify-b60 optimum, 474 s]. Keys as in ..\NoLlama\opencode.json, written by its installer.
+    if ($ToolOutputBytes -gt 0) {
+        $cfg.tool_output = @{ max_lines = 300; max_bytes = $ToolOutputBytes }
+        $cfg.compaction = @{ prune = $true }
+    }
+    # `tool_output` does not reach `read` (TODONT), so the only way to smaller reads is to ask the model for them.
+    # An absolute path outside the fixture keeps the tracked tree clean [DOCUMENTED opencode v1.18.30,
+    # packages/opencode/src/session/instruction.ts: config.instructions, absolute paths accepted].
+    if ($InstructionsFile) { $cfg.instructions = @((Resolve-Path $InstructionsFile).Path) }
     $cfg | ConvertTo-Json -Depth 8 | Set-Content -Path (Join-Path $Dir 'opencode.json') -Encoding utf8
 }
 
@@ -167,7 +183,10 @@ function Invoke-Task {
     $task_parts = @($events | Where-Object { $_.type -eq 'tool_use' -and $_.part.tool -eq 'task' })
     # Unique: the stream can carry the same task part twice, and counting it twice doubled a session's numbers
     # [OBSERVED 2026-11-21, inkling run 2, flags].
-    $subs = @($task_parts | ForEach-Object { $_.part.state.metadata.sessionId } | Where-Object { $_ } | Sort-Object -Unique |
+    # A task call that errored has no metadata; under StrictMode reading it threw and lost the whole run's rows
+    # [OBSERVED 2026-11-27, night-B-coder-b60-nocap run 2].
+    $subs = @($task_parts | ForEach-Object { $meta = $_.part.state.PSObject.Properties['metadata']; if ($meta) { $meta.Value.sessionId } } |
+        Where-Object { $_ } | Sort-Object -Unique |
         ForEach-Object { Get-SubagentStats -SessionId $_ -Dir $WorkDir } | Where-Object { $_ })
     $sub_models = @($subs | ForEach-Object { $_.model } | Sort-Object -Unique)
 

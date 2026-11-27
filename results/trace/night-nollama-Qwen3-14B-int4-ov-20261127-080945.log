@@ -1,0 +1,51 @@
+
+  Devices:
+    CPU: AMD Ryzen 9 5950X 16-Core Processor            
+    GPU [GPU.0]: Intel(R) Arc(TM) Pro B60 Graphics (dGPU)  driver 32.0.101.8976
+  OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4, genai 2026.4.1.0-3408-ab01d1771e4, Windows-11-10.0.26300-SP0
+
+  NoLlama 2026-10-29-27bfd03 starting on port 8000...
+  Web UI (chat):  http://localhost:8000/
+  OpenAI API:     http://localhost:8000/v1
+  Ollama API:     disabled
+  Discrete GPU keepalive: ping after 60s idle (Windows evicts dGPU VRAM at ~80s)
+  OpenAI API on port 8000
+  [GPU] Detected: LLM (Qwen3-14B)
+  [GPU] KV pool 6 GB ~ 39k tokens for this model (160 KB/token)
+  [GPU] Loading...
+  [GPU] last load took 18s
+  [GPU] still loading... 5s (~27% of last run's 18s)
+  [GPU] still loading... 15s (~82% of last run's 18s)
+  [GPU] still loading... 30s (~99% of last run's 18s)
+  [GPU] still loading... 60s (~99% of last run's 18s)
+  [GPU] prefix caching on (6 GB KV pool)
+  [GPU] loaded in 75s
+  [GPU] Warmup... done (0.6s)
+
+================================================
+  NoLlama ready
+    GPU  : Qwen3-14B (LLM) -- Intel(R) Arc(TM) Pro B60 Graphics (dGPU)
+    API  : http://localhost:8000  (OpenAI)
+================================================
+
+
+08:11:05 <- [GPU] 36398 chars, max_tokens=1
+08:11:12 -> [GPU] 1 tokens in 6.5s (0.2 tok/s, TTFT 6515ms)
+
+08:11:12 <- [GPU] 93818 chars, prev 1 (0%), new 93817, max_tokens=1
+08:11:50 -> [GPU] 1 tokens in 38.8s (0.0 tok/s, TTFT 38758ms)
+
+08:11:50 <- [GPU] 152355 chars, prev 1 (0%), new 152354, max_tokens=1
+08:13:33 -> [GPU] 1 tokens in 103.1s (0.0 tok/s, TTFT 103056ms)
+
+08:13:33 <- [GPU] 36363 chars, prev 0 (0%), new 36363, max_tokens=1
+08:13:40 -> [GPU] 1 tokens in 6.2s (0.2 tok/s, TTFT 6173ms)
+
+08:13:40 <- [GPU] 93783 chars, prev 36363 (38%), new 57420, max_tokens=1
+08:14:12 -> [GPU] 1 tokens in 32.8s (0.0 tok/s, TTFT 32801ms)
+
+08:14:12 <- [GPU] 152320 chars, prev 93783 (61%), new 58537, max_tokens=1
+08:15:17 -> [GPU] 1 tokens in 64.3s (0.0 tok/s, TTFT 64322ms)
+
+08:15:17 <- [GPU] 152320 chars, prev 152320 (100%), new 0, max_tokens=1
+08:15:17 -> [GPU] 1 tokens in 0.1s (14.0 tok/s, TTFT 70ms)
