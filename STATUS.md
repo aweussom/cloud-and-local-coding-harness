@@ -105,8 +105,8 @@ to a local subagent saves cloud tokens only on the two tasks where it would othe
 
 - B60 subagent: small reads work on two tasks; all five tasks with small reads, on the B60 and as a control on
   the 5090, are not run yet.
-- T-008: the Terminal-Bench rounds are one attempt per task. Three attempts would tighten the pass counts; they
-  would not change the 18-task finding on delegation [INFERRED from the size of the gap].
+- The Terminal-Bench rounds are one attempt per task and T-008 is closed on that. Three attempts would tighten the
+  pass counts; they would not change the 18-task finding on delegation [INFERRED from the size of the gap].
 - Harbor's job directories (trajectories, the subagent sessions) are on the 5090 box only, in `harbor-bench` under
   the user profile, not copied here.
 
