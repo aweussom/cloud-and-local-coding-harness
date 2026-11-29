@@ -377,3 +377,59 @@ when a tool has not set that flag [DOCUMENTED opencode v1.18.30, `packages/openc
 Nothing for `read` short of a change in OpenCode. The setting does apply to tools that leave truncation to the
 wrapper (not measured which those are here). To make reads smaller: the `limit` argument, which only the model sets,
 so an agent prompt that asks for it.
+
+## Do Not Tell the Cloud Main Agent to Delegate Ordinary Tasks to a Local Subagent
+
+### What Was Tried
+
+OpenCode 1.18.30, glm-5.3-flash (Ollama Cloud) as main agent, qwen3.8:27b on the 5090 or the Mac Studio as
+`explore`/`general` subagent, 20 Terminal-Bench 2.1 tasks through Harbor (T-008). First as configured, then with
+`prompt-delegate.j2` around every task: hand reading and investigation to a subagent before editing.
+
+### Verdict
+
+Rejected as a way to cut cloud cost on ordinary tasks. Tested 2026-11-28/29, one attempt per task.
+
+### Why This Is Rejected
+
+- As configured the main model never delegates: 0 `task` calls in 60 trials [OBSERVED 2026-11-28,
+  `results/harbor-r2-{cloud-glm,hybrid-5090,hybrid-mac}.jsonl`].
+- Told to, it delegates in 18 and 19 of 20 trials, and on 18 of the 20 tasks that saves nothing: main-agent input
+  4.2-6.5 M tokens against 3.3-7.6 M without, output 197-216 K against 135-160 K, agent time 3,400-3,700 s against
+  990-1,480 s, passes 15 of 18 against 14-17 [OBSERVED 2026-11-29, `results/harbor-r3-*.jsonl`].
+- The total does fall to about a third (4.3-6.7 M against 12.1-20.8 M input), but all of it comes from two tasks
+  where the undelegated agent grinds to the 900 s limit; one of them no seat solves.
+
+### Would Change This Decision
+
+A workload made of long, grinding investigations rather than short tasks: there the subagent is a cheap sink. Or
+three attempts per task showing a different picture on the 18 (not expected: the gap in time is threefold). If the
+aim is no cloud cost, qwen alone on the 5090 passed 15 of 20, inside the cloud model's 15-18.
+
+## Do Not Run Harbor Against a Remote Docker Engine, or Terminal-Bench 4.x on 27B Local Models
+
+### What Was Tried
+
+Considered 2026-11-28 for T-008: Harbor on this box with `DOCKER_HOST=ssh://` to the 5090 box; and the
+Terminal-Bench 4.x task set that Artificial Analysis uses.
+
+### Verdict
+
+Both rejected before a full run.
+
+### Why This Is Rejected
+
+- Harbor bind-mounts each trial's log directories from the machine it runs on [DOCUMENTED harbor 0.27.0,
+  `harbor/environments/docker/docker.py`, host mounts]; with a remote engine they land on the remote disk and the
+  results do not come back. Run Harbor on the machine that has the Docker engine. On Windows over SSH, start it
+  through a scheduled task in the logged-on session: `docker pull` fails in the SSH session with "A specified logon
+  session does not exist" [OBSERVED 2026-11-28].
+- Terminal-Bench 4.x tasks carry 8-hour agent timeouts and expert estimates of 1.5-60 hours [DOCUMENTED task.toml,
+  `terminal-bench/terminal-bench-cpu-only`, 2026-11-28]. Not run: a round would take days and 27B models would
+  likely sit at the floor [GUESS].
+- More than two containers per chain installing OpenCode at once ran past Harbor's agent-setup timeout on the
+  32 GB box [OBSERVED 2026-11-28]; `bench-harbor.ps1` uses two and a fivefold setup timeout.
+
+### Would Change This Decision
+
+A Harbor version that copies logs instead of mounting them; a local model class that scores above the floor on 4.x.

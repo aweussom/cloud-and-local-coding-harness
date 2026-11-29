@@ -1,13 +1,41 @@
 # STATUS
 
-2026-11-27. Two harnesses are measured here against the same local hardware: Claude Code (everything on one
+2026-11-29. Two harnesses are measured here against the same local hardware: Claude Code (everything on one
 Ollama endpoint) and OpenCode 1.18.30 (a provider per agent, so a cloud main model and a local subagent need no
 router). A cloud flash model as main with `qwen3.8:27b` on the RTX 5090 as subagent passes every probe task in both.
 The Arc Pro B60 behind NoLlama works as a subagent seat but is 5-20x slower than the 5090 and not reliable yet;
-the cause is found and is not the prompt cache. The probes still do not separate the cloud models on quality; that
-needs real tasks from the owner's backlog (N-001).
+the cause is found and is not the prompt cache. On 20 Terminal-Bench 2.1 tasks graded by hidden tests, qwen alone
+on the 5090 passes as many as the cloud flash model within run-to-run noise, and telling the cloud model to delegate
+to a local subagent saves cloud tokens only on the two tasks where it would otherwise grind to the time limit.
 
 ## Verified
+
+- **Terminal-Bench 2.1 subset, OpenCode through Harbor** [OBSERVED 2026-11-28/29, `results/harbor-r{2,3}-*.jsonl`,
+  T-008]. 20 tasks chosen by rule (`harbor-subset.txt`), one attempt each, 900 s limit per task, containers on the
+  5090 box, both Ollamas 0.40.19. Tokens are the main agent's only.
+
+  | Seat | Passed | Timeouts | Agent time | Input tokens | uncached | Output |
+  |---|---|---|---|---|---|---|
+  | glm-5.3-flash alone (cloud) | 17 | 1 | 2,967 s | 20.8 M | 1.11 M | 429 K |
+  | glm-5.3-flash main, qwen sub on 5090, as configured | 15 | 1 | 2,596 s | 15.5 M | 1.00 M | 404 K |
+  | glm-5.3-flash main, qwen sub on Mac, as configured | 18 | 2 | 2,861 s | 12.1 M | 1.21 M | 486 K |
+  | qwen3.8:27b alone, 5090 | 15 | 1 | 3,430 s | 6.5 M | 0.39 M | 403 K |
+  | qwen3.8:27b alone, Mac Studio | 14 | 4 | 7,414 s | 6.7 M | 0.46 M | 346 K |
+  | inkling-2-mini alone, Mac Studio, 1M window | 12 | 4 | 6,453 s | 111.4 M | 2.45 M | 419 K |
+  | glm-5.3-flash main told to delegate, qwen on 5090 | 16 | 1 | 5,460 s | 6.7 M | 0.46 M | 260 K |
+  | glm-5.3-flash main told to delegate, qwen on Mac | 15 | 2 | 5,166 s | 4.3 M | 0.44 M | 212 K |
+
+  - As configured, the main model never calls the `task` tool (0 of 60 trials), so rows 1-3 are the same thing run
+    three times: the noise is 15-18 passes and 12-21 M input tokens.
+  - Told to delegate (`prompt-delegate.j2`), it does so in 18 and 19 of 20 trials. Cloud input tokens fall to
+    about a third, output to about half, agent time doubles, passes stay inside the noise.
+  - The whole saving is two tasks (`gcode-to-text`, failed by every seat; `cobol-modernization`) where the
+    undelegated runs spend 3-10 M tokens each up to the time limit. On the other 18 tasks delegation saves nothing:
+    4.2-6.5 M input tokens against 3.3-7.6 M, 197-216 K output against 135-160 K, 3,400-3,700 s against 990-1,480 s.
+  - qwen alone on the 5090 is inside the cloud model's range at no cloud cost. The same model on the Mac takes
+    about twice as long and loses three more tasks to the time limit. Inkling's 1M window means no compaction and
+    17 times qwen's input tokens, for the fewest passes.
+  - Not comparable with the Artificial Analysis index: that runs Terminal-Bench 4.x with mini-SWE-agent.
 
 - **Cloud main model, 5090 subagent, OpenCode** [OBSERVED 2026-11-27, `results/subagent-probe-night-A-*.jsonl`].
   Five read-only tasks on a clone of NoLlama, subagent `qwen3.8:27b` on the 5090's Ollama 0.40.18, two runs each.
@@ -69,7 +97,7 @@ needs real tasks from the owner's backlog (N-001).
 - `probe-subagent.ps1`: a subagent call that errored no longer crashes the run (it lost run 2 of the uncapped B60
   config); fixed, not rerun.
 - NoLlama request log now prints how much of a prompt an earlier request already had (`prev`, `best`, `new`);
-  seen working on the B60 2026-11-27. Uncommitted in the NoLlama repo.
+  seen working on the B60 2026-11-27.
 - The `flags` judge still counts flags mentioned in prose in some answers (run 2 above); not fixed.
 - Smoke test 5: `/model` unchanged after subagent use in an interactive Claude Code session (T-002).
 
@@ -77,10 +105,14 @@ needs real tasks from the owner's backlog (N-001).
 
 - B60 subagent: small reads work on two tasks; all five tasks with small reads, on the B60 and as a control on
   the 5090, are not run yet.
-- Nothing from 2026-11-26/27 is committed: probes, traces, this file, the `RESULTS-inkling.md` rewrite. Result
-  files carry host addresses and user paths and need redacting first.
+- T-008: the Terminal-Bench rounds are one attempt per task. Three attempts would tighten the pass counts; they
+  would not change the 18-task finding on delegation [INFERRED from the size of the gap].
+- Harbor's job directories (trajectories, the subagent sessions) are on the 5090 box only, in `harbor-bench` under
+  the user profile, not copied here.
 
 ## Known and accepted
+
+- The Terminal-Bench summaries count the main agent's tokens. The subagent's local tokens are not in them.
 
 - Keep-alive is the 5090 server default, 5 min. A subagent after idle pays a reload, about 20 s seen once (T-004).
 - NoLlama reports no cached-token count (genai exposes none on the pipelines it uses), so cache behaviour on the

@@ -3,3 +3,5 @@
 results/window-probe/
 # trace-proxy.py traces hold every prompt in full (up to 20 MB each); the logs beside them are tracked
 results/trace/*.jsonl
+# Harbor job directories: full trajectories and the job config with the Ollama URLs
+results/harbor/
