@@ -12,9 +12,13 @@ A seat is who answers as main agent and who answers as subagent (explore, genera
   local-5090        qwen3.8:27b on the 5090 for everything
   hybrid-5090       glm-5.3-flash (Ollama Cloud) main, qwen3.8:27b on the 5090 as subagent
   cloud-glm         glm-5.3-flash for everything: the baseline the hybrid seats must beat
+  cloud-beam        beam (501B, Ollama Cloud) for everything
+  cloud-inkling-small  inkling-2-small (Ollama Cloud) for everything
   local-mac-inkling inkling-2-mini on the Mac Studio for everything
   local-mac-qwen    qwen3.8:27b on the Mac Studio for everything
   hybrid-mac        glm-5.3-flash main, qwen3.8:27b on the Mac Studio as subagent
+  local-mac-mlx-122b  Qwen3.5-122B-A10B 4-bit on the Mac Studio through the MLX gateway ($env:MLX_GATEWAY_URL,
+                    $env:MLX_GATEWAY_KEY), for everything
 
     .\bench-harbor.ps1 -Seats local-5090,hybrid-5090,cloud-glm
     .\bench-harbor.ps1 -Seats local-mac-inkling,hybrid-mac -Round r1
@@ -73,10 +77,11 @@ function Write-Bench {
 function New-Provider {
     # One OpenCode provider block for an OpenAI-compatible endpoint with a single model.
     # Why the long timeouts: a local model can take minutes before its first token on a deep prompt (STATUS.md).
-    # In: Ollama base URL without /v1, model id, context limit in tokens. Out: the provider hashtable.
-    param([string]$BaseUrl, [string]$ModelId, [int]$Context)
+    # In: base URL without /v1, model id, context limit in tokens, API key (Ollama ignores it; the MLX gateway on
+    # the Mac checks it). Out: the provider hashtable.
+    param([string]$BaseUrl, [string]$ModelId, [int]$Context, [string]$ApiKey = 'ollama')
     @{ npm = '@ai-sdk/openai-compatible'
-        options = @{ baseURL = "$BaseUrl/v1"; apiKey = 'ollama'; chunkTimeout = 1800000; headerTimeout = 1800000 }
+        options = @{ baseURL = "$BaseUrl/v1"; apiKey = $ApiKey; chunkTimeout = 1800000; headerTimeout = 1800000 }
         models = @{ $ModelId = @{ limit = @{ context = $Context; output = 16384 } } } }
 }
 
@@ -97,7 +102,17 @@ function Get-SeatConfig {
         'local-mac-qwen' { $model = "sub/$qwen"; $overlay = @{ provider = @{ sub = New-Provider $UrlMac $qwen 65536 } } }
         # 1M: the window RESULTS-inkling.md section 12 measured on the Mac with Ollama 0.40.18.
         'local-mac-inkling' { $model = "sub/$inkling"; $overlay = @{ provider = @{ sub = New-Provider $UrlMac $inkling 1000000 } } }
+        # mlx_lm.server behind the owner's API-key gateway on the Mac; URL and key come from the environment only.
+        'local-mac-mlx-122b' {
+            if (-not $env:MLX_GATEWAY_URL -or -not $env:MLX_GATEWAY_KEY) { throw "seat $Seat needs MLX_GATEWAY_URL and MLX_GATEWAY_KEY" }
+            $big = 'mlx-community/Qwen3.5-122B-A10B-4bit'
+            $model = "sub/$big"; $overlay = @{ provider = @{ sub = New-Provider $env:MLX_GATEWAY_URL $big 65536 $env:MLX_GATEWAY_KEY } }
+        }
         'cloud-glm' { $model = "main/$glm"; $overlay = @{ provider = @{ main = New-Provider $Url5090 $glm 128000 } } }
+        # Two large cloud models as upper marks: Beam 501B (is a 1-bit local build worth trying on the Mac?) and
+        # Inkling 2 Small, the big sibling of the local Mini. Same 128K limit as cloud-glm so OpenCode compacts alike.
+        'cloud-beam' { $model = 'main/beam:cloud'; $overlay = @{ provider = @{ main = New-Provider $Url5090 'beam:cloud' 128000 } } }
+        'cloud-inkling-small' { $model = 'main/inkling-2-small:cloud'; $overlay = @{ provider = @{ main = New-Provider $Url5090 'inkling-2-small:cloud' 128000 } } }
         'hybrid-5090' {
             $model = "main/$glm"
             $overlay = @{ provider = @{ main = New-Provider $Url5090 $glm 128000; sub = New-Provider $Url5090 $qwen 65536 }; agent = $sub_agents }

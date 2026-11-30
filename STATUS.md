@@ -1,6 +1,6 @@
 # STATUS
 
-2026-11-29. Two harnesses are measured here against the same local hardware: Claude Code (everything on one
+2026-11-30. Two harnesses are measured here against the same local hardware: Claude Code (everything on one
 Ollama endpoint) and OpenCode 1.18.30 (a provider per agent, so a cloud main model and a local subagent need no
 router). A cloud flash model as main with `qwen3.8:27b` on the RTX 5090 as subagent passes every probe task in both.
 The Arc Pro B60 behind NoLlama works as a subagent seat but is 5-20x slower than the 5090 and not reliable yet;
@@ -22,6 +22,9 @@ to a local subagent saves cloud tokens only on the two tasks where it would othe
   | qwen3.8:27b alone, 5090 | 15 | 1 | 3,430 s | 6.5 M | 0.39 M | 403 K |
   | qwen3.8:27b alone, Mac Studio | 14 | 4 | 7,414 s | 6.7 M | 0.46 M | 346 K |
   | inkling-2-mini alone, Mac Studio, 1M window | 12 | 4 | 6,453 s | 111.4 M | 2.45 M | 419 K |
+  | beam (501B, cloud) | 17 | 0 | 2,967 s | 8.6 M | 1.50 M | 159 K |
+  | inkling-2-small (594B, cloud) | 18 | 1 | 1,952 s | 12.6 M | 1.35 M | 321 K |
+  | Qwen3.5-122B-A10B 4-bit, Mac Studio, mlx_lm.server behind the owner's gateway | 13 | 1 | 4,232 s | 7.2 M | 0.31 M | 120 K |
   | glm-5.3-flash main told to delegate, qwen on 5090 | 16 | 1 | 5,460 s | 6.7 M | 0.46 M | 260 K |
   | glm-5.3-flash main told to delegate, qwen on Mac | 15 | 2 | 5,166 s | 4.3 M | 0.44 M | 212 K |
 
@@ -35,6 +38,14 @@ to a local subagent saves cloud tokens only on the two tasks where it would othe
   - qwen alone on the 5090 is inside the cloud model's range at no cloud cost. The same model on the Mac takes
     about twice as long and loses three more tasks to the time limit. Inkling's 1M window means no compaction and
     17 times qwen's input tokens, for the fewest passes.
+  - The two large cloud models land where the flash model does (17 and 18 against 15-18), and every seat fails
+    `gcode-to-text`: the subset separates local from cloud, not cloud from cloud. A 1.6-bit Beam build on the Mac
+    (103 GB, `unsloth/Beam-1.0-501B-A23B-GGUF` UD-IQ1_S) was not tried for that reason.
+  - The 122B model on the Mac passes no more than the 27B one (13 against 14) in about half the time. It alone
+    fails `build-cython-ext`, `build-pmars` and `log-summary-date-ranges`; whether that is the model or the
+    MLX serving path is not known. The server answered every request with 200 [OBSERVED 2026-11-29, its log].
+  - In these three seats 11 trials died in container setup (Ubuntu mirrors failing, 2026-11-29 about 09:30-10:30)
+    and were rerun the same day; the rerun rows carry `rerun_of`.
   - Not comparable with the Artificial Analysis index: that runs Terminal-Bench 4.x with mini-SWE-agent.
 
 - **Cloud main model, 5090 subagent, OpenCode** [OBSERVED 2026-11-27, `results/subagent-probe-night-A-*.jsonl`].
@@ -102,6 +113,9 @@ to a local subagent saves cloud tokens only on the two tasks where it would othe
 - Smoke test 5: `/model` unchanged after subagent use in an interactive Claude Code session (T-002).
 
 ## In flight
+
+- Qwen3.5-122B on the Mac: its three odd failures are unread; a control run of the same model behind Ollama
+  (`qwen3.5:122b-a10b`, 81 GB) would separate the model from the MLX serving path.
 
 - B60 subagent: small reads work on two tasks; all five tasks with small reads, on the B60 and as a control on
   the 5090, are not run yet.
