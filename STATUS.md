@@ -25,6 +25,7 @@ to a local subagent saves cloud tokens only on the two tasks where it would othe
   | beam (501B, cloud) | 17 | 0 | 2,967 s | 8.6 M | 1.50 M | 159 K |
   | inkling-2-small (594B, cloud) | 18 | 1 | 1,952 s | 12.6 M | 1.35 M | 321 K |
   | Qwen3.5-122B-A10B 4-bit, Mac Studio, mlx_lm.server behind the owner's gateway | 13 | 1 | 4,232 s | 7.2 M | 0.31 M | 120 K |
+  | qwen3.5:122b-a10b Q4_K_M, Mac Studio, Ollama | 11 | 0 | 4,637 s | 9.0 M | 0.45 M | 89 K |
   | glm-5.3-flash main told to delegate, qwen on 5090 | 16 | 1 | 5,460 s | 6.7 M | 0.46 M | 260 K |
   | glm-5.3-flash main told to delegate, qwen on Mac | 15 | 2 | 5,166 s | 4.3 M | 0.44 M | 212 K |
 
@@ -41,11 +42,11 @@ to a local subagent saves cloud tokens only on the two tasks where it would othe
   - The two large cloud models land where the flash model does (17 and 18 against 15-18), and every seat fails
     `gcode-to-text`: the subset separates local from cloud, not cloud from cloud. A 1.6-bit Beam build on the Mac
     (103 GB, `unsloth/Beam-1.0-501B-A23B-GGUF` UD-IQ1_S) was not tried for that reason.
-  - The 122B model on the Mac passes no more than the 27B one (13 against 14) in about half the time. It alone
-    fails `build-cython-ext`, `build-pmars` and `log-summary-date-ranges`; whether that is the model or the
-    MLX serving path is not known. The server answered every request with 200 [OBSERVED 2026-11-29, its log].
-  - In these three seats 11 trials died in container setup (Ubuntu mirrors failing, 2026-11-29 about 09:30-10:30)
-    and were rerun the same day; the rerun rows carry `rerun_of`.
+  - Qwen3.5-122B on the Mac passes fewer than qwen3.8:27b there (13 through MLX, 11 through Ollama, against 14)
+    in about half the agent time. Both serving paths fail the same six tasks, so it is the model and not the
+    owner's MLX gateway; both generate about 63 tokens/s. Both builds were removed from the Mac on 2026-11-30.
+  - In these four seats 13 trials died in container setup (Ubuntu mirrors failing or the setup timing out)
+    and were rerun; the rerun rows carry `rerun_of`.
   - Not comparable with the Artificial Analysis index: that runs Terminal-Bench 4.x with mini-SWE-agent.
 
 - **Cloud main model, 5090 subagent, OpenCode** [OBSERVED 2026-11-27, `results/subagent-probe-night-A-*.jsonl`].
@@ -114,13 +115,6 @@ to a local subagent saves cloud tokens only on the two tasks where it would othe
 
 ## In flight
 
-- Qwen3.5-122B on the Mac: its three odd failures are unread; a control run of the same model behind Ollama
-  (`qwen3.5:122b-a10b`, 81 GB) would separate the model from the MLX serving path.
-
-- B60 subagent: small reads work on two tasks; all five tasks with small reads, on the B60 and as a control on
-  the 5090, are not run yet.
-- The Terminal-Bench rounds are one attempt per task and T-008 is closed on that. Three attempts would tighten the
-  pass counts; they would not change the 18-task finding on delegation [INFERRED from the size of the gap].
 - Harbor's job directories (trajectories, the subagent sessions) are on the 5090 box only, in `harbor-bench` under
   the user profile, not copied here.
 

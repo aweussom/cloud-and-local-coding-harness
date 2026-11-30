@@ -433,3 +433,31 @@ Both rejected before a full run.
 ### Would Change This Decision
 
 A Harbor version that copies logs instead of mounting them; a local model class that scores above the floor on 4.x.
+
+## Do Not Use Qwen3.5-122B-A10B on the Mac Studio as the Local Coding Model
+
+### What Was Tried
+
+The 20-task Terminal-Bench 2.1 subset (T-008 setup, OpenCode 1.18.30, 64K context limit) with Qwen3.5-122B-A10B
+4-bit on the M5 Max 128 GB, served two ways: mlx_lm.server 0.32.2 behind the owner's API-key gateway
+(`mlx-community/Qwen3.5-122B-A10B-4bit`, 70 GB) and Ollama 0.40.19 (`qwen3.5:122b-a10b`, Q4_K_M, 81 GB).
+
+### Verdict
+
+Rejected in favour of qwen3.8:27b. Tested 2026-11-29/30, one attempt per task.
+
+### Why This Is Rejected
+
+- 13 of 20 through MLX and 11 of 20 through Ollama, against 14 for qwen3.8:27b on the same machine and 15 on the
+  5090 [OBSERVED, `results/harbor-r2-local-mac-{mlx-122b,ollama-122b,qwen}.jsonl`, `harbor-r2-local-5090.jsonl`].
+- Both serving paths fail the same six tasks (`build-cython-ext`, `db-wal-recovery`, `gcode-to-text`,
+  `headless-terminal`, `log-summary-date-ranges`, `regex-log`), so the weakness follows the model. The verifier
+  output on three of them shows ordinary task mistakes (a wrong count, an unfinished fix, an instruction not
+  followed), not broken tool calls [OBSERVED 2026-11-30].
+- It is fast: about 63 tokens/s on either path (10B active parameters) and 4,200-4,600 s agent time against
+  7,414 s for the 27B model. Speed is its only advantage, and it costs 70-81 GB of memory.
+
+### Would Change This Decision
+
+A workload where time matters more than three tasks in twenty; or three attempts per task showing the gap is
+noise (the seats differ by 1-3 passes, the same size as run-to-run differences seen elsewhere in this round).

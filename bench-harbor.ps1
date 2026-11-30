@@ -17,6 +17,7 @@ A seat is who answers as main agent and who answers as subagent (explore, genera
   local-mac-inkling inkling-2-mini on the Mac Studio for everything
   local-mac-qwen    qwen3.8:27b on the Mac Studio for everything
   hybrid-mac        glm-5.3-flash main, qwen3.8:27b on the Mac Studio as subagent
+  local-mac-ollama-122b  qwen3.5:122b-a10b (Q4_K_M) on the Mac Studio's Ollama, for everything
   local-mac-mlx-122b  Qwen3.5-122B-A10B 4-bit on the Mac Studio through the MLX gateway ($env:MLX_GATEWAY_URL,
                     $env:MLX_GATEWAY_KEY), for everything
 
@@ -94,11 +95,13 @@ function Get-SeatConfig {
     $glm = 'glm-5.3-flash:cloud'
     $qwen = 'qwen3.8:27b'
     $inkling = 'inkling-2-mini:latest'
-    $needs_mac = $Seat -in 'local-mac-inkling', 'local-mac-qwen', 'hybrid-mac'
+    $needs_mac = $Seat -in 'local-mac-inkling', 'local-mac-qwen', 'hybrid-mac', 'local-mac-ollama-122b'
     if ($needs_mac -and -not $UrlMac) { throw "seat $Seat needs -UrlMac or OLLAMA_MAC_URL" }
     $sub_agents = @{ explore = @{ model = "sub/$qwen" }; general = @{ model = "sub/$qwen" } }
     switch ($Seat) {
         'local-5090' { $model = "sub/$qwen"; $overlay = @{ provider = @{ sub = New-Provider $Url5090 $qwen 65536 } } }
+        # The control for local-mac-mlx-122b: same model and quantization class, served by Ollama instead of MLX.
+        'local-mac-ollama-122b' { $model = 'sub/qwen3.5:122b-a10b'; $overlay = @{ provider = @{ sub = New-Provider $UrlMac 'qwen3.5:122b-a10b' 65536 } } }
         'local-mac-qwen' { $model = "sub/$qwen"; $overlay = @{ provider = @{ sub = New-Provider $UrlMac $qwen 65536 } } }
         # 1M: the window RESULTS-inkling.md section 12 measured on the Mac with Ollama 0.40.18.
         'local-mac-inkling' { $model = "sub/$inkling"; $overlay = @{ provider = @{ sub = New-Provider $UrlMac $inkling 1000000 } } }
